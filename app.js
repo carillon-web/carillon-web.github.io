@@ -214,6 +214,11 @@
     return plan.songs.filter(s=>(title(s.path)+' '+s.group).toLowerCase().includes(q))
       .sort((a,b)=>a.group.localeCompare(b.group)||title(a.path).localeCompare(title(b.path)));
   }
+  $('groupPicker').onchange=()=>{
+    $('group').value=$('groupPicker').value;
+    dirty=true;
+  };
+  $('group').oninput=()=>{$('groupPicker').value=$('group').value;};
   function fillEditor(){
     dirty=false;$('selectedTitle').textContent=selected?(selected.path===starter?Language.text('Starter chime'):title(selected.path)):Language.text('Select a song');
     prepareManual();
@@ -221,6 +226,13 @@
     slots.forEach((t,i)=>t.value=selected&&selected.times[i]||'');
     $('fromDate').value=selected&&selected.from||'';$('toDate').value=selected&&selected.to||'';
     $('group').value=selected&&selected.group||'';$('repeat').value=selected&&selected.repeats||1;
+    const names=new Map([['daily list','Daily List']]);
+    for(const value of [...(plan.groups||[]).map(g=>g.name),...plan.songs.map(s=>s.group)]){
+      const name=(value||'').trim(),key=name.toLowerCase();
+      if(name&&!names.has(key))names.set(key,name);
+    }
+    $('groupPicker').replaceChildren(...Array.from(names.values(),name=>new Option(name,name)));
+    $('groupPicker').value=names.get($('group').value.trim().toLowerCase())||'';
     controls();
   }
   function canLeave(){return !dirty||window.confirm(Language.text('Discard the unsaved changes to this song?'));}
@@ -289,8 +301,9 @@
     $('play').disabled=!db||busy||editingLocked||!selected||(savedAudio.has(key)&&!media.has(key));$('pause').disabled=!busy||!player.getAttribute('src');
     $('stopAudio').disabled=!busy;$('pause').textContent=Language.text(busy&&player.paused?'Resume playback':'Pause playback');
   }
-  function stop(msg){
-    generation++;armed=false;busy=false;repeats=0;activeEvent=null;player.pause();player.removeAttribute('src');player.load();
+  function stop(msg,keepSchedule=false){
+    generation++;if(!keepSchedule)armed=false;
+    busy=false;repeats=0;activeEvent=null;player.pause();player.removeAttribute('src');player.load();
     if(activeUrl){URL.revokeObjectURL(activeUrl);activeUrl='';}
     status(msg);controls();resumeHint();lastSecond='';
   }
@@ -322,11 +335,11 @@
     store.delete(IDBKeyRange.upperBound(JSON.stringify([S.dateKey(cutoff)]).slice(0,-2),true));
   }
   async function dispatch(event){
-    const stamp=generation;busy=true;controls();
+    const stamp=++generation;busy=true;controls();
     try{
       if(!await claim(event)||stamp!==generation){if(stamp===generation){busy=false;controls();}return;}
       if(S.silence(plan,new Date())){busy=false;controls();history('Skipped scheduled song during silence: '+title(event.song.path));return;}
-      if(activeUrl){URL.revokeObjectURL(activeUrl);activeUrl='';}
+      if(activeUrl){player.removeAttribute('src');player.load();URL.revokeObjectURL(activeUrl);activeUrl='';}
       const key=playKey(event.song);
       await restoreFile(key);
       if(stamp!==generation)return;
@@ -334,7 +347,7 @@
       activeEvent=event;player.src=songUrl(event.song,key);activeSong=recordingTitle(event.song,key);repeats=event.song.repeats;
       await player.play();
       if(stamp===generation){const started=Date.now();noteEvent(event,{start:started});rememberPlayback(activeSong,started);status('Playing {song}',{song:activeSong});history('Played Song: '+activeSong);
-        if(!checkMode){operatorApi.email.clearAlert('scheduled-playback');operatorApi.email.clearAlert('audio-read');if(OperatorTools.randomSong(event.song))operatorApi.email.clearAlert('random-music');}
+        if(!checkMode){operatorApi.email.clearAlert('scheduled-playback');if(OperatorTools.randomSong(event.song))operatorApi.email.clearAlert('random-music');}
       }
     }catch(e){if(stamp===generation){noteEvent(event,{error:e.message});activeEvent=null;history('ERROR: '+e.message);status(e.message);busy=false;repeats=0;controls();if(!checkMode){
       const random=OperatorTools.randomSong(event.song),row=random?OperatorTools.activeSlot(plan,new Date()):null;
@@ -342,10 +355,15 @@
     }}}
   }
   player.onended=()=>{
-    if(!busy)return;
+    if(!busy||!player.ended)return;
     if(repeats>1 && !S.silence(plan,new Date())){
       repeats--;player.currentTime=0;const stamp=generation;
-      player.play().then(()=>{if(stamp!==generation)return;rememberPlayback(activeSong);history('Played Song: '+activeSong);if(!checkMode)operatorApi.email.clearAlert('repeated-playback');}).catch(e=>{if(stamp===generation){stop(e.message);history('ERROR: '+e.message);if(!checkMode)operatorApi.email.alert('Repeated playback failed: '+e.message,'repeated-playback');}});return;
+      player.play().then(()=>{if(stamp!==generation)return;rememberPlayback(activeSong);history('Played Song: '+activeSong);if(!checkMode)operatorApi.email.clearAlert('repeated-playback');}).catch(e=>{
+        if(stamp!==generation)return;
+        const message='Repeated playback failed: '+activeSong+' — '+e.message;
+        stop(message,!checkMode);history('ERROR: '+message);
+        if(!checkMode)operatorApi.email.alert(message,'repeated-playback');
+      });return;
     }
     const ended=activeEvent;activeEvent=null;
     if(ended){
@@ -354,9 +372,19 @@
     if(checkMode && ended && ended.at===plan.checkpoints[plan.checkpoints.length-1]){
       stop('Check finished. Review the recorded results below.');return;
     }
+    if(!checkMode&&repeats)operatorApi.email.clearAlert('audio-read');
     repeats=0;busy=false;prepareManual();controls();status(armed?'Bells are on.':'Bells stopped.');
   };
-  player.onerror=()=>{if(!busy)return;noteEvent(activeEvent,{error:'Audio could not be read'});stop('Audio could not be read. Bells stopped.');history('ERROR: Audio could not be read.');if(!checkMode)operatorApi.email.alert('Audio could not be read. Bells stopped.','audio-read');};
+  player.onerror=()=>{
+    if(!busy||!player.error||!player.getAttribute('src'))return;
+    // Keep the schedule armed after a song error. A failed startup chime still stops arming.
+    const songFailure=!checkMode&&(activeEvent!==null||repeats>0);
+    const message=songFailure
+      ? (activeEvent?'Scheduled playback failed: ':'Manual playback failed: ')+activeSong+' (MediaError '+player.error.code+')'
+      : 'Audio could not be read. Bells stopped.';
+    noteEvent(activeEvent,{error:message});stop(message,songFailure);history('ERROR: '+message);
+    if(!checkMode)operatorApi.email.alert(message,'audio-read');
+  };
   $('arm').onclick=async()=>{
     if(!armed && dirty){
       if(ipadLayout&&$('scheduleEditor').hidden)$('tabletPlaylist').click();
@@ -383,22 +411,31 @@
   };
   async function playSelected(){
     if(!selected||busy||S.silence(plan,new Date())){status('Playback unavailable during a silence window.');return;}
-    const stamp=++generation;
+    const song=selected,key=manualKey(song),stamp=++generation;
     try{
-      if(activeUrl){URL.revokeObjectURL(activeUrl);activeUrl='';}
-      const key=manualKey(selected);
-      player.src=songUrl(selected,key);player.muted=userMuted;repeats=selected.repeats||1;activeSong=recordingTitle(selected,key);busy=true;controls();
-      await player.play();if(stamp===generation){rememberPlayback(activeSong);status('Playing {song}',{song:activeSong});history('Played Song: '+activeSong);controls();if(!checkMode){operatorApi.email.clearAlert('audio-read');if(OperatorTools.randomSong(selected))operatorApi.email.clearAlert('random-music');}}
+      if(activeUrl){player.removeAttribute('src');player.load();URL.revokeObjectURL(activeUrl);activeUrl='';}
+      // A fast double-click can beat the background read started by the first click.
+      if(!media.has(key)&&savedAudio.has(key)){
+        busy=true;controls();await restoreFile(key);
+        if(stamp!==generation)return;
+        if(song!==selected||S.silence(plan,new Date())){busy=false;controls();return;}
+      }
+      player.src=songUrl(song,key);player.muted=userMuted;repeats=song.repeats||1;activeSong=recordingTitle(song,key);busy=true;controls();
+      await player.play();if(stamp===generation){rememberPlayback(activeSong);status('Playing {song}',{song:activeSong});history('Played Song: '+activeSong);controls();if(!checkMode&&OperatorTools.randomSong(song))operatorApi.email.clearAlert('random-music');}
     }catch(e){if(stamp===generation){busy=false;repeats=0;status(e.message);history('ERROR: Manual playback failed: '+e.message);controls();}}
   }
   $('play').onclick=playSelected;
-  $('stopAudio').onclick=()=>{
-    generation++;activeEvent=null;repeats=0;busy=false;player.pause();player.removeAttribute('src');player.load();
-    status(armed?'Schedule enabled.':'Playback stopped.');controls();
-  };
+  $('stopAudio').onclick=()=>stop(armed?'Schedule enabled.':'Playback stopped.',true);
   $('pause').onclick=async()=>{
     if(!busy)return;
-    if(player.paused){try{await player.play();}catch(e){status(e.message);history('ERROR: Could not resume playback: '+e.message);}}else player.pause();
+    if(player.paused){
+      const stamp=generation;
+      try{await player.play();}catch(e){
+        if(stamp!==generation)return;
+        const message='Could not resume playback: '+activeSong+' — '+e.message;
+        stop(message,!checkMode);history('ERROR: '+message);
+      }
+    }else player.pause();
     controls();
   };
   player.ontimeupdate=()=>{$('progress').value=player.duration>0?player.currentTime/player.duration:0;};
@@ -996,9 +1033,42 @@
   const restored=new Set();
   async function restoreFile(key){
     if(media.has(key)||!savedAudio.has(key))return;
-    const file=await read('profile',['audio',key]);
+    const info=savedAudio.get(key);
+    let file=await read('profile',['audio',key]);
     if(file instanceof Blob){
-      if(media.has(key))return;
+      if(media.has(key)||info!==savedAudio.get(key))return;
+      // Some older mono MPEG-2 Layer III encoders request scale factors even
+      // when the frame contains zero audio bits. Chrome rejects these frames.
+      // Only adjust the playback copy. Preserve timing, tags and bit reservoir.
+      let header=new Uint8Array(await file.slice(0,10).arrayBuffer()),start=0;
+      // Skip an ID3v2 tag by its declared size, without searching its artwork for frame markers.
+      if(header.length===10&&header[0]===73&&header[1]===68&&header[2]===51&&
+          header[3]>=2&&header[3]<=4&&header.subarray(6).every(v=>v<128)){
+        start=10+header.subarray(6).reduce((size,v)=>size*128+v,0);
+        if(header[3]===4&&(header[5]&16))start+=10;
+        header=new Uint8Array(await file.slice(start,start+4).arrayBuffer());
+      }
+      if(header[0]===0xff&&header[1]===0xf3&&(header[3]&0xc0)===0xc0){
+        const bytes=new Uint8Array(await file.arrayBuffer());
+        const rates=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160];
+        const frequency=[22050,24000,16000][(header[2]>>2)&3];
+        let changed=false;
+        for(let i=start;frequency&&i+13<=bytes.length;){
+          const flags=bytes[i+2],rate=rates[flags>>4];
+          if(bytes[i]!==0xff||bytes[i+1]!==0xf3||(bytes[i+3]&0xc0)!==0xc0||!rate||(flags&12)!==(header[2]&12))break;
+          const length=Math.floor(72000*rate/frequency)+((flags>>1)&1);
+          if(i+length>bytes.length)break;
+          // Require zero part2_3_length, big_values and global_gain before
+          // clearing just the nine scalefac_compress bits. No CRC is present.
+          if(!(bytes[i+5]&127)&&!bytes[i+6]&&!bytes[i+7]&&!(bytes[i+8]&252)&&
+              ((bytes[i+8]&3)||(bytes[i+9]&254))){
+            bytes[i+8]&=252;bytes[i+9]&=1;changed=true;
+          }
+          i+=length;
+        }
+        if(changed)file=new Blob([bytes],{type:'audio/mpeg'});
+      }
+      if(media.has(key)||info!==savedAudio.get(key))return;
       media.set(key,file);restored.add(key);
       if(restored.size>8){
         for(const old of restored){
