@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Westminster Chimes and Carillon Bells · Playlist</title><link rel="stylesheet" href="style.css"></head>
+<body><main><section><h1>Playlist</h1><p id="message" role="status">Opening the playlist…</p></section></main>
+<script>
+(async function(){
+  const message=document.getElementById('message');
+  try{
+    const sw=navigator.serviceWorker;
+    if(!sw)throw Error('Open this page in Chrome or Edge to open the playlist.');
+    function check(){
+      if(!sw.controller)return;
+      const channel=new MessageChannel();
+      channel.port1.onmessage=function(event){
+        channel.port1.close();
+        if(event.data.songScroll && event.data.ready)location.replace('./?open=system');
+      };
+      sw.controller.postMessage('check',[channel.port2]);
+    }
+    sw.addEventListener('controllerchange',check);
+    const registration=await sw.register('sw.js');
+    check();
+    registration.update().catch(function(){});
+    setTimeout(function(){message.textContent='Connect to Wi-Fi for the first setup, then reopen this link.';},15000);
+  }catch(error){message.textContent=error.message;}
+})();
+</script></body></html>

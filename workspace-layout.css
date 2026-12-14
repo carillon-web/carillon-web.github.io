@@ -1,0 +1,233 @@
+/* Windows workspace: shared dialog frame and song-editing controls. */
+.songsHeading {display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem;}
+.songCount {font:400 1rem var(--body-font,Bahnschrift,"Segoe UI",Arial,sans-serif);white-space:nowrap;}
+.songActions {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;flex:none;padding-top:.35rem;}
+.songActions .pager,.songActions .editActions {margin:0;flex:none;gap:.4rem;}
+.songActions .editActions {justify-content:flex-start;max-width:100%;min-width:0;flex-wrap:wrap;}
+.songActions button {min-height:32px;}
+.editor {gap:.65rem;}
+.editor #selectedTitle {margin-top:.35rem;line-height:1.35;overflow-wrap:anywhere;}
+#fields {gap:clamp(8px,1.35vh,1.05rem);padding:0 0 .25rem;}
+/* Use only spare space above the schedule so the play times take priority. */
+@media (min-width:711px) {
+  .editor {gap:0;}
+  .editor::before {content:"";flex:1 0 0;max-height:1.5rem;}
+  #editSong {flex:0 1 auto;margin-top:.65rem;}
+  #fields {flex-basis:auto;}
+  html:fullscreen .editor::before {max-height:2.4cm;}
+}
+@media (min-width:711px) and (display-mode:fullscreen) {
+  .editor::before {max-height:2.4cm;}
+}
+#fields .week {margin-top:.4rem;}
+#fields .week label {gap:.4rem;}
+#fields .pair input {margin-top:.4rem;}
+#repeat {width:clamp(52px,3.75em,100%);}
+#fields input {min-height:34px;}
+#fields .timeGrid {gap:.45rem .5rem;margin-top:.4rem;}
+
+/* Keep dialog headings and action buttons visible; long content scrolls inside. */
+#overlay {padding:.5rem;}
+#overlay>.dialog {display:flex;flex-direction:column;gap:.45rem;max-height:calc(100dvh - 1rem);overflow:hidden;}
+#overlay>.dialog>h2,#adminTabs,#adminFooter,#pendingClose,#gridNav,#toolsMessage,#adminPaused {flex:none;}
+#overlay>.dialog>h2 {margin:0;}
+#overlay>.dialog>section:not([hidden]) {flex:1 1 auto;min-height:0;overflow:auto;margin:0;}
+#overlay>.adminWindow [role=tabpanel] {min-height:0;padding:.65rem;}
+#overlay>.adminWindow #adminTabs {margin:0;}
+#overlay #adminFooter {gap:.6rem;margin-top:.2rem;padding-top:.35rem;}
+#overlay #adminFooter button,#overlay #pendingClose button {margin:0;}
+#pendingChanges {min-width:0;overflow-wrap:anywhere;}
+#pendingClose {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;}
+#pendingClose p {flex:1 1 18rem;margin:.25rem 0;}
+#toolsMessage,#adminPaused {margin:.2rem 0;}
+@media(max-width:800px) {
+  .songActions {gap:.5rem;}
+  .songActions .editActions {gap:.25rem;}
+  #overlay>.dialog {padding:.65rem;}
+}
+
+/* Keep the three header controls distinct on light and dark backgrounds. */
+#pageHeader #blackout {background:#122c43;color:#fff;border-color:var(--ink);}
+#pageHeader [data-panel="themePanel"] {background:#17669e;color:#fff;border-color:var(--ink);}
+#pageHeader .topActions .toggle {
+  display:inline-flex;align-items:center;gap:max(8px,.55rem);
+  background:#fff0dc;color:#723408;border-color:#bc590e;
+}
+#pageHeader .topActions .toggle input {flex:none;margin:0;accent-color:#122c43;}
+#pageHeader .topActions .toggle:has(#arm:checked) {background:#ffac53;color:#122c43;border-color:var(--ink);}
+#pageHeader .topActions :is(#blackout,[data-panel="themePanel"]):focus-visible,
+#pageHeader .topActions .toggle:has(#arm:focus-visible) {outline:2px solid var(--ink);outline-offset:1px;}
+#pageHeader #uptime {display:flex;align-items:baseline;justify-content:flex-end;gap:.35rem;}
+
+/* Explicit groups keep translated labels separate without relying on spaces. */
+#count {display:flex;align-items:baseline;flex-wrap:wrap;gap:.15em .4em;}
+#count .countGroup {display:inline-flex;align-items:baseline;gap:.3em;min-width:0;}
+#count .countGroup>span {min-width:0;overflow-wrap:anywhere;}
+#count .countSeparator {flex:none;}
+#operator .buttons {display:flex;gap:max(6px,.45rem);min-width:0;max-width:100%;}
+html:lang(en) .buttons button {text-transform:capitalize;}
+#operator .transport>div {min-width:0;}
+#operator .volume>div {flex-wrap:wrap;min-width:0;}
+#operator .volume input {flex:1 1 5rem;width:auto;max-width:100%;}
+#operator .volume button {flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+#operator .paneTitle {flex-wrap:wrap;gap:.4rem;}
+#operator .paneTitle>div {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;max-width:100%;}
+#operator .songActions button,#pageHeader .topActions button {width:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+#pageHeader .topActions .toggle {white-space:normal;min-width:0;max-width:100%;}
+#pageHeader #armLabel {min-width:0;overflow-wrap:anywhere;line-height:1.2;}
+#operator nav button {white-space:normal;overflow-wrap:anywhere;}
+#operator footer {flex-wrap:wrap;min-width:0;gap:.3rem .75rem;}
+#operator footer>span {min-width:0;overflow-wrap:anywhere;}
+#count #todayCountValue,#count #queuedCountValue {flex:none;}
+#operator .songsPane {overflow:auto;}
+#operator .songViewport {min-height:6rem;}
+
+/* Full weekday names must keep their meaning in every translated editor. */
+#fields .week {display:flex;flex-wrap:wrap;gap:.4rem;}
+#fields .week label {flex:1 1 5.5em;min-width:min-content;max-width:100%;overflow-wrap:normal;}
+.listLabels {grid-template-columns:minmax(0,1fr) minmax(5em,auto);}
+
+/* Keep translated transport and song actions compact; wrap text inside buttons. */
+#operator .buttons button,#operator .songActions .editActions button,#operator .volume button {font-size:min(.85rem,14px);line-height:1.15;min-height:max(32px,3em);height:auto;padding:.3em .45em;white-space:normal;overflow-wrap:anywhere;}
+#operator .buttons button {flex:0 1 8em;width:8em;min-width:0;padding-inline:.2em;}
+#operator .songActions .editActions button {flex:0 1 7.5em;width:7.5em;max-width:100%;}
+#operator .volume button {flex:0 0 10em;width:10em;max-width:100%;}
+html:not(.ipad-layout) #pageHeader .topActions #tabletFullscreen {
+  font-size:clamp(12px,.85rem,14px);line-height:1.1;padding:.15em .55em;border-color:#6892b2;
+}
+@media (min-width:1101px) {
+  /* Use the space below File without taking width from the existing header controls. */
+  html:not(.ipad-layout) #pageHeader {position:relative;--full-screen-font:clamp(11px,.93vw,13px);}
+  html:not(.ipad-layout) #pageHeader:has(#tabletFullscreen:not([hidden])) .menubar {
+    margin-bottom:calc(2 * var(--full-screen-font) + 4px - .3rem);
+  }
+  html:not(.ipad-layout) #pageHeader:has(#tabletFullscreen:not([hidden])) #fileMenu:not([open]) summary {padding-bottom:0;}
+  html:not(.ipad-layout) #pageHeader .topActions #tabletFullscreen {
+    position:absolute;inset-inline-start:.65rem;bottom:2px;min-height:22px;
+    font-size:var(--full-screen-font);line-height:1;padding:0 .25em;
+    max-width:calc(clamp(142px,12.4vw,198px) - 4px);
+  }
+}
+
+/* Tablet overrides apply only to the Windows web player. The administration
+   dialogs live outside #operator and retain their own responsive layout. */
+.ipad-layout #operator { -webkit-text-size-adjust:100%; }
+.ipad-layout #operator #languagePicker {font-size:16px;}
+.ipad-layout #operator aside>strong {display:none;}
+.ipad-layout #tabletPlaylist {
+  width:100%;min-height:38px;padding:5px 4px;background:#205884;color:white;
+  border-color:#79afd1;font-weight:600;font-size:clamp(12px,.92rem,16px);overflow-wrap:anywhere;
+}
+.ipad-layout #tabletPlaylist[aria-expanded=false] {background:#fff0dc;color:#723408;border-color:#bc590e;}
+.ipad-layout #tabletFullscreen {border-color:#6892b2;min-height:32px;}
+/* Leave the browser's full-screen exit control clear of the entire File menu. */
+.ipad-layout.ipad-fullscreen #pageHeader {padding-left:calc(72px + env(safe-area-inset-left,0px));}
+.ipad-layout #operator .work.playlistOnly {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);}
+.ipad-layout #operator .playlistOnly .songActions .editActions {display:none;}
+.ipad-layout #operator .playlistOnly .songActions {display:flex;justify-content:center;}
+.ipad-layout #fields {min-inline-size:0;}
+.ipad-layout #fields .week {
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:2px;
+}
+.ipad-layout #fields .week label {
+  flex-direction:column;min-width:0;min-height:44px;justify-content:center;gap:4px;
+  font-size:clamp(12px,.85rem,14px);line-height:1.1;white-space:nowrap;
+}
+.ipad-layout #fields .week input {width:19px;height:19px;min-height:0;}
+.ipad-layout #fields input:not([type=checkbox]),.ipad-layout #operator #search {
+  font-size:max(16px,1rem);min-width:0;min-height:34px;padding:4px 5px;
+}
+.ipad-layout #fields .pair {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.ipad-layout #fields .groupPair {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);}
+.ipad-layout #fields .pair label {min-width:0;}
+.ipad-layout #fields .pair input {margin-top:5px;}
+.ipad-layout #fields .timeGrid {margin-top:5px;gap:7px;}
+.ipad-layout #operator #fields :is(input[type=date],.timeGrid input) {font-size:clamp(16px,min(1rem,1.6vw),20px);}
+.ipad-layout #operator #fields {gap:clamp(5px,1.1dvh,13px);padding:0 0 2px;}
+.ipad-layout #operator #selectedTitle {margin-top:5px;line-height:1.2;}
+.ipad-layout #operator #editSong {margin-top:9px;}
+.ipad-layout #operator .editor::before {max-height:clamp(8px,2dvh,22px);}
+.ipad-layout #songs :is(summary,.songRow) {
+  height:var(--song-height);padding-block:0;
+}
+.ipad-layout #songs summary {line-height:var(--song-height);}
+.ipad-layout #songs summary,.ipad-layout #songs .songRow span:first-child {
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@media (min-width:711px) {
+  .ipad-layout #pageHeader {grid-template-columns:minmax(5.5rem,9%) minmax(0,1fr) minmax(0,44%);padding:4px 7px;}
+  .ipad-layout #pageHeader .headerActions {grid-column:3;grid-row:1;padding:0;}
+  .ipad-layout #pageHeader .topActions {gap:4px;font-size:clamp(12px,.85rem,14px);}
+  .ipad-layout #pageHeader .topActions :is(button,.toggle) {min-height:34px;padding:4px 6px;}
+  .ipad-layout #pageHeader .menubar summary {padding:7px 3px;font-size:clamp(12px,.9rem,15px);}
+  .ipad-layout #pageHeader .headerDetails {column-gap:.7rem;}
+  .ipad-layout #pageHeader #heading,.ipad-layout #pageHeader #clock {font-size:clamp(12px,.84rem,15px);}
+  .ipad-layout #operator aside {grid-template-rows:auto minmax(0,1fr) auto auto;row-gap:5px;}
+  .ipad-layout #operator nav {gap:clamp(4px,.72dvh,8px);}
+  .ipad-layout #operator nav button {min-height:33px;}
+  .ipad-layout #operator main {padding:5px 6px 3px;gap:5px;}
+  .ipad-layout #operator .cards {grid-template-columns:minmax(0,2.5fr) repeat(2,minmax(0,1fr));gap:5px;}
+  .ipad-layout #operator .cards section {padding:4px 6px;}
+  .ipad-layout #operator .work {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:6px;}
+  .ipad-layout #operator .pane {padding:6px;}
+  .ipad-layout #operator .songsPane {gap:3px;}
+  .ipad-layout #operator .playlistOnly .songsPane {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto;
+    grid-template-rows:auto auto minmax(0,1fr);gap:4px 8px;
+  }
+  .ipad-layout #operator .playlistOnly .songActions {grid-area:1/3;padding:0;}
+  .ipad-layout #operator .playlistOnly #search {align-self:center;}
+  .ipad-layout #operator .playlistOnly :is(.listLabels,.songViewport) {grid-column:1/-1;}
+  .ipad-layout #operator .listLabels {padding:3px 5px;}
+  .ipad-layout #operator .songActions {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding-top:3px;}
+  .ipad-layout #operator .songActions .pager {gap:4px;}
+  .ipad-layout #operator .songActions .pager button {min-width:33px;min-height:36px;padding:3px;}
+  .ipad-layout #operator .songActions .editActions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
+  .ipad-layout #operator .songActions .editActions button {width:100%;min-width:0;min-height:36px;padding:3px 2px;font-size:clamp(12px,1.21vw,14px);}
+  .ipad-layout #operator .transport {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:4px;padding-block:4px;}
+  .ipad-layout #operator .playerRow {grid-template-columns:auto minmax(0,1fr);column-gap:8px;}
+  .ipad-layout #operator #audioPlayerLabel {max-width:9em;}
+  .ipad-layout #operator .volume {width:100%;}
+  .ipad-layout #operator .volume>div {flex-wrap:nowrap;}
+  .ipad-layout #operator #hardwareVolume {min-width:0;font-size:clamp(12px,.88rem,15px);overflow-wrap:anywhere;}
+  .ipad-layout #operator #mute {flex:0 0 min(45%,10em);}
+}
+@media (min-width:951px) {
+  /* Share the spare room among the four groups. Auto margins give it back on short screens. */
+  .ipad-layout #operator #editSong {flex:1 1 auto;}
+  .ipad-layout #operator #fields>div {margin-block:auto;}
+}
+@media (min-width:951px) and (min-height:750px) {
+  .ipad-layout #operator #fields input:not([type=checkbox]) {min-height:clamp(36px,5dvh,44px);}
+  .ipad-layout #operator #fields .timeGrid {gap:8px;}
+}
+@media (min-width:711px) and (max-height:740px) {
+  .ipad-layout #pageHeader {grid-template-columns:minmax(74px,8%) minmax(0,1fr) minmax(0,48%);}
+  .ipad-layout #pageHeader .topActions,.ipad-layout #pageHeader #uptime {font-size:12px;}
+  .ipad-layout #operator .cards {font-size:min(1rem,16px);}
+  .ipad-layout #operator #selectedTitle {font-size:min(.92rem,16px);}
+  .ipad-layout #operator #fields :is(small,label) {font-size:clamp(11px,.8rem,12px);}
+  .ipad-layout #operator #fields {gap:6px;}
+  .ipad-layout #operator nav {gap:4px;}
+}
+@media (min-width:711px) and (max-width:950px) {
+  .ipad-layout #operator .work {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;}
+  .ipad-layout #operator .playlistOnly .songsPane {
+    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr);
+  }
+  .ipad-layout #operator .playlistOnly .paneTitle {grid-column:1/-1;}
+  .ipad-layout #operator .playlistOnly .songActions {grid-area:2/2;}
+  .ipad-layout #operator .editor {max-height:45dvh;}
+  .ipad-layout #operator .editor::before {display:none;}
+  .ipad-layout #operator #fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:end;}
+  .ipad-layout #fields>div:first-child,.ipad-layout #fields>div:last-child {grid-column:1/-1;}
+  .ipad-layout #fields .timeGrid {grid-template-columns:repeat(6,minmax(0,1fr));}
+  .ipad-layout #operator .playerRow {grid-template-columns:1fr;row-gap:2px;}
+  .ipad-layout #operator #audioPlayerLabel {justify-self:center;max-width:none;}
+}
+@media (max-width:710px) {
+  .ipad-layout #operator aside {display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;}
+  .ipad-layout #tabletPlaylist {max-width:9rem;}
+  .ipad-layout #operator .languagePicker {grid-column:1/-1;}
+  .ipad-layout #operator .playlistOnly .songsPane {height:60dvh;}
+}

@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#15354f"><title>Westminster Chimes and Carillon Bells</title><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="workspace-layout.css"><link rel="stylesheet" href="email-layout.css"><link rel="stylesheet" href="settings-layout.css"><link rel="stylesheet" href="languages.css"></head><body>
+<div id="operator">
+<header id="pageHeader"><div class="menubar"><details id="fileMenu"><summary>File menu</summary><button data-panel="databasePanel">Database</button><button data-panel="systemPanel">System</button><button data-exit>Exit</button></details></div><div class="headerBrand"><h1 class="notranslate" translate="no">Westminster Chimes and Carillon Bells</h1><div class="headerDetails"><div id="heading" class="notranslate" translate="no"></div><time id="clock" class="notranslate" translate="no"></time></div></div><div class="headerActions"><div class="topActions"><button id="tabletFullscreen" type="button" hidden></button><button id="blackout" type="button" disabled title="Black out the screen. Tap it to return.">Blackout</button><button data-panel="themePanel">Color themes</button><button id="resumeSchedule" hidden>Resume bells</button><label class="toggle"><input id="arm" type="checkbox"><span id="armLabel">Schedule enabled</span></label></div><span id="uptime"><span id="uptimeLabel">Uptime</span> <span id="uptimeValue" class="notranslate" translate="no">00:00:00</span></span></div></header>
+<div class="layout"><aside><strong>Playlist</strong><button id="tabletPlaylist" type="button" hidden aria-controls="scheduleEditor" aria-expanded="true"></button><nav aria-label="Playlist"><button class="todayButton" data-panel="schedulePanel">Today’s schedule</button>
+<button data-panel="silencePanel">Silence periods</button><button data-panel="groupsPanel">Playlist groups</button><button data-panel="randomPanel">Random music</button><button data-panel="systemPanel">System</button><button data-panel="reportsPanel">Email / reports</button><button data-panel="clockPanel">Clock</button><button data-panel="handsPanel">Clock hand styles</button><button data-panel="history">Activity log</button><button data-panel="themePanel">Color themes</button><button data-panel="databasePanel">Database</button><button data-panel="helpPanel">Help</button><button data-exit>Exit</button></nav><div class="sidefoot"><span id="sideOrg" class="notranslate" translate="no"></span><small>Windows web edition</small></div>
+<label class="languagePicker"><span>Language</span><select id="languagePicker" dir="ltr" translate="no">
+<option value="ar">Arabic (العربية)</option>
+<option value="bn">Bangla (বাংলা)</option>
+<option value="bg">Bulgarian (български)</option>
+<option value="zh-CN">Chinese, Simplified (简体中文)</option>
+<option value="zh-TW">Chinese, Traditional (繁體中文)</option>
+<option value="hr">Croatian (hrvatski)</option>
+<option value="cs">Czech (čeština)</option>
+<option value="en">English</option>
+<option value="tl">Filipino</option>
+<option value="fi">Finnish (suomi)</option>
+<option value="fr">French (français)</option>
+<option value="de">German (Deutsch)</option>
+<option value="el">Greek (Ελληνικά)</option>
+<option value="he">Hebrew (עברית)</option>
+<option value="hi">Hindi (हिन्दी)</option>
+<option value="hu">Hungarian (magyar)</option>
+<option value="id">Indonesian (Indonesia)</option>
+<option value="it">Italian (italiano)</option>
+<option value="ja">Japanese (日本語)</option>
+<option value="ko">Korean (한국어)</option>
+<option value="ps">Pashto (پښتو)</option>
+<option value="fa">Persian (فارسی)</option>
+<option value="pl">Polish (polski)</option>
+<option value="pt">Portuguese (português)</option>
+<option value="ro">Romanian (română)</option>
+<option value="ru">Russian (русский)</option>
+<option value="sr">Serbian (српски)</option>
+<option value="sk">Slovak (slovenčina)</option>
+<option value="es">Spanish (español)</option>
+<option value="sv">Swedish (svenska)</option>
+<option value="th">Thai (ไทย)</option>
+<option value="tr">Turkish (Türkçe)</option>
+<option value="uk">Ukrainian (українська)</option>
+<option value="ur">Urdu (اردو)</option>
+<option value="vi">Vietnamese (Tiếng Việt)</option>
+</select></label></aside>
+<main>
+<div class="cards"><section><small>Next song</small><span id="next" class="notranslate" translate="no">Schedule paused</span><div class="lastPlayback"><small>Last played</small><span id="lastPlayed" class="notranslate" translate="no">—</span><time id="lastPlayedTime" class="notranslate" translate="no" dir="ltr" hidden></time></div></section><section><small>Today’s schedule</small><span id="count"><span class="countGroup"><span id="todayCountValue" class="notranslate" translate="no">0</span> <span id="todayCountLabel">today</span></span> <span class="countSeparator notranslate" translate="no">/</span> <span class="countGroup"><span id="queuedCountValue" class="notranslate" translate="no">0</span> <span id="queuedCountLabel">queued</span></span></span></section><section><small>Silence period</small><span id="silence">No active silence</span></section></div>
+<div class="work"><section class="pane songsPane"><div class="paneTitle"><h2 class="songsHeading">Songs <span id="libraryCount" class="songCount">(0 songs)</span></h2><div><button id="expand">Expand</button> <button id="collapse">Collapse</button></div></div>
+<input type="search" id="search" aria-label="Search songs or groups" placeholder="Search songs or groups…"><div class="listLabels"><small>Song name</small><small>Song duration</small></div>
+<div class="songViewport"><div id="songs" role="region" aria-label="Songs" tabindex="0"><div id="songGroups" class="notranslate" translate="no"></div></div><div id="songScrollbar" role="scrollbar" aria-label="Scroll songs" aria-controls="songs" aria-orientation="vertical" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0" tabindex="0" hidden><span></span></div></div><div class="songActions"><div class="pager" role="group" aria-label="Song list navigation"><button data-jump="first" aria-label="First song">|‹</button><button data-jump="prev" aria-label="Previous song">‹</button><button data-jump="next" aria-label="Next song">›</button><button data-jump="last" aria-label="Last song">›|</button></div><div class="editActions" role="group" aria-label="Song actions"><button id="addFiles" type="button">Add files</button><input hidden type="file" id="files" accept=".mp3,audio/mpeg" multiple><button type="button" id="deleteSong">Delete</button><button type="button" id="cancelEdit">Cancel</button><button class="primary" id="saveSong" type="submit" form="editSong">Save</button></div></div></section>
+<section class="pane editor" id="scheduleEditor"><div><h2>Song schedule</h2><div id="selectedTitle" class="notranslate" translate="no"></div></div><form id="editSong"><fieldset id="fields"><div><small>Play on these days</small><div class="week"><label><input type="checkbox">Monday</label><label><input type="checkbox">Tuesday</label><label><input type="checkbox">Wednesday</label><label><input type="checkbox">Thursday</label><label><input type="checkbox">Friday</label><label><input type="checkbox">Saturday</label><label><input type="checkbox">Sunday</label></div></div>
+<div class="pair"><label>Start date<input id="fromDate" type="date"></label><label>End date<input id="toDate" type="date"></label></div>
+<div class="pair groupPair"><label>Playlist group<input id="group" required maxlength="160"></label><label>Times to play<input id="repeat" type="number" min="1" max="5" required></label></div>
+<div><small>Play times</small><div class="timeGrid"><input aria-label="Play time 1" placeholder="" maxlength="12"><input aria-label="Play time 2" placeholder="" maxlength="12"><input aria-label="Play time 3" placeholder="" maxlength="12"><input aria-label="Play time 4" placeholder="" maxlength="12"><input aria-label="Play time 5" placeholder="" maxlength="12"><input aria-label="Play time 6" placeholder="" maxlength="12"><input aria-label="Play time 7" placeholder="" maxlength="12"><input aria-label="Play time 8" placeholder="" maxlength="12"><input aria-label="Play time 9" placeholder="" maxlength="12"><input aria-label="Play time 10" placeholder="" maxlength="12"><input aria-label="Play time 11" placeholder="" maxlength="12"><input aria-label="Play time 12" placeholder="" maxlength="12"></div></div></fieldset>
+</form></section></div>
+<section class="transport"><div class="playback">
+<div class="playerRow"><small id="audioPlayerLabel">Audio player</small>
+<div class="buttons" role="group" aria-labelledby="audioPlayerLabel"><button id="play" class="primary">Play song</button><button id="pause">Pause playback</button><button id="stopAudio">Stop playback</button></div></div>
+<progress id="progress" value="0" max="1" aria-label="Playback progress"></progress></div>
+<div class="volume"><small>Volume</small><div><input type="range" id="volume" aria-label="Playback volume" min="0" max="100" value="100"><span id="hardwareVolume" hidden>Use computer volume controls</span><button id="mute">Mute</button></div></div></section>
+<footer><span id="state" role="status">Ready</span><span id="offline" role="status">Preparing offline access…</span></footer></main></div></div>
+<div id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="panelTitle"><div class="dialog"><h2 id="panelTitle"></h2>
+<div id="adminTabs" role="tablist" aria-label="Administration" hidden>
+<button type="button" role="tab" id="tab-groupsPanel" aria-controls="groupsPanel" aria-selected="false" tabindex="-1">Playlist groups</button>
+<button type="button" role="tab" id="tab-systemPanel" aria-controls="systemPanel" aria-selected="false" tabindex="-1">System</button>
+<button type="button" role="tab" id="tab-reportsPanel" aria-controls="reportsPanel" aria-selected="false" tabindex="-1">Email / reports</button>
+<button type="button" role="tab" id="tab-randomPanel" aria-controls="randomPanel" aria-selected="false" tabindex="-1">Random music</button>
+<button type="button" role="tab" id="tab-silencePanel" aria-controls="silencePanel" aria-selected="false" tabindex="-1">Silence periods</button>
+<button type="button" role="tab" id="tab-themePanel" aria-controls="themePanel" aria-selected="false" tabindex="-1">Color themes</button>
+<button type="button" role="tab" id="tab-fontsPanel" aria-controls="fontsPanel" aria-selected="false" tabindex="-1">Fonts</button>
+<button type="button" role="tab" id="tab-handsPanel" aria-controls="handsPanel" aria-selected="false" tabindex="-1">Clock hand styles</button>
+<button type="button" role="tab" id="tab-databasePanel" aria-controls="databasePanel" aria-selected="false" tabindex="-1">Database</button>
+</div>
+<p id="adminPaused" hidden>Stop playback and the schedule to edit settings.</p>
+<section id="schedulePanel" hidden><label for="scheduleView">Show</label><select id="scheduleView" aria-describedby="scheduleViewNote"><option value="remaining" selected>Remaining songs</option><option value="full">Full schedule</option></select><p id="scheduleViewNote">Upcoming songs and active or upcoming silence periods.</p><ol id="today" class="notranslate" translate="no"></ol></section><section id="history" class="notranslate" translate="no" hidden><ul id="log" aria-label="Activity log, newest first" class="notranslate" translate="no"></ul></section><section id="groupsPanel" role="tabpanel" aria-labelledby="tab-groupsPanel" hidden><button id="calcGroups">Recalculate dates for upcoming year</button> Custom group names and dates are preserved.<div class="gridScroll"><table class="editGrid"><thead><tr><th scope="col">Playlist group</th><th scope="col">From</th><th scope="col">Until</th><th scope="col">Scheduled playback time</th></tr></thead><tbody id="groupRows"></tbody></table></div></section><section id="silencePanel" role="tabpanel" aria-labelledby="tab-silencePanel" hidden>
+<div id="silenceEditor"><div class="silenceFields">
+<div class="silenceIdentity">
+<label for="silenceWindow">Silence period<select id="silenceWindow"></select></label>
+<label for="silencePurpose">Purpose<input id="silencePurpose" type="text" maxlength="160"></label>
+</div>
+<label class="silenceEnable" for="silenceEnabled"><input id="silenceEnabled" type="checkbox"> Enable this silence period</label>
+<div class="silenceTimes">
+<label for="silenceStart">Start time<input id="silenceStart" type="time" step="1"></label>
+<label for="silenceEnd">End time<input id="silenceEnd" type="time" step="1"></label>
+</div>
+<button id="clearRule" type="button">Reset silence period settings</button></div><div class="silenceGuide"><fieldset class="silenceDays"><legend>Silence Days</legend>
+<div>
+<button type="button" data-silence-day="0" aria-pressed="false">Monday</button>
+<button type="button" data-silence-day="1" aria-pressed="false">Tuesday</button>
+<button type="button" data-silence-day="2" aria-pressed="false">Wednesday</button>
+<button type="button" data-silence-day="3" aria-pressed="false">Thursday</button>
+<button type="button" data-silence-day="4" aria-pressed="false">Friday</button>
+<button type="button" data-silence-day="5" aria-pressed="false">Saturday</button>
+<button type="button" data-silence-day="6" aria-pressed="false">Sunday</button>
+</div></fieldset>
+<p id="silenceSummary" role="status"></p>
+<p class="hint">For overnight silence periods, Silence Days are the days silence begins. Equal start and end times are inactive. Save applies your changes to all silence periods.</p>
+</div></div>
+</section>
+
+<section id="randomPanel" role="tabpanel" aria-labelledby="tab-randomPanel" hidden><p>Slot 1 is the fallback. Slots 2–7 repeat every year. The first matching slot wins. Scheduled recordings in the matching folder are reused automatically.</p><p id="randomStatus" role="status"></p><div class="gridScroll randomTable"><table class="editGrid"><thead><tr><th scope="col">Music selection</th><th scope="col">Collection / folder</th><th scope="col">Add recordings</th><th scope="col">From (month/day)</th><th scope="col">Until (month/day)</th></tr></thead><tbody id="randomRows"></tbody></table></div><input hidden id="poolFiles" type="file" multiple accept=".mp3,audio/mpeg"><div class="randomActions"><p id="poolCount"></p><button id="addGenerator">Add Random Music Generator to playlist</button></div></section>
+<section id="reportsPanel" role="tabpanel" aria-labelledby="tab-reportsPanel" hidden>
+<div id="emailFields" class="emailPages">
+<section id="emailHomePage" data-email-page="home" aria-labelledby="emailHomeTitle">
+<h3 id="emailHomeTitle">Email / reports</h3>
+<p id="emailConnectionStatus" role="status">Checking email connection settings…</p>
+<div class="emailCard emailAutomatic"><h4>Automatic email</h4><div class="emailOperating">
+<label class="check"><input type="checkbox" id="email_enabled"> Enable email</label>
+<div class="morningReportTime"><label for="morning_time">Morning report time on this computer</label><input id="morning_time" type="time" step="60" value="05:00" aria-describedby="morningTimeHelp"><p id="morningTimeHelp">Leave the time blank to disable morning delivery.</p></div>
+<button type="button" data-email-save="home">Save email settings</button></div><p class="emailHint">Keep Westminster Chimes and Carillon Bells open and the computer awake when messages are due. Messages can send while another tab or window is in front, but browser power-saving features may delay delivery. Saved pending messages retry when the app is online.</p></div>
+<div class="emailActions" aria-label="Email settings pages">
+<button id="emailOpenSetup" type="button" data-email-open="setup"><strong>Set up email</strong><span>Connect this Windows browser to the sending service.</span></button>
+<button id="emailOpenRecipients" type="button" data-email-open="recipients"><strong>Edit email recipient addresses</strong><span>Add, remove or replace alert and morning report recipients.</span></button>
+<button id="emailOpenSender" type="button" data-email-open="sender"><strong>Edit sending account</strong><span>Review and update the sending account used by the service.</span></button>
+<button id="emailOpenTest" type="button" data-email-open="test"><strong>Send test email</strong><span>Choose the message and review its destination before sending.</span></button>
+</div>
+<div class="emailCard emailSection emailRecent"><h4>Recent email delivery</h4><p id="emailDeliveryStatus" role="status">Email delivery is not configured.</p><ul id="emailDeliveryList" class="notranslate" translate="no" aria-label="Recent email delivery"></ul><button id="retryEmail" type="button">Retry pending email</button></div>
+<details id="reportPreview" class="emailSection"><summary>Daily report</summary><h3>Daily report</h3>
+<button id="previewReport" type="button">Preview report</button><button id="refreshReport">Refresh report</button> <button id="saveReport" disabled>Save daily report</button>
+<button id="htmlReport" disabled>Save HTML daily report</button> <button id="mailReport" type="button">Send report as email text…</button>
+<p id="reportNote">Today's schedule and recent activity are included in the email body. No attachment is needed.</p><pre id="reportText" class="notranslate" translate="no" style="font:20px/1.55 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+</section>
+<section id="emailSetupPage" data-email-page="setup" aria-labelledby="emailSetupTitle" hidden>
+<button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailSetupTitle">Set up email</h3>
+<p>Connect this Windows browser to an existing sending service using the service address and private access key supplied by its owner. The connection is shared by song databases in this browser installation; recipients and morning settings belong to each database.</p>
+<div class="emailSetupGrid"><div id="emailConnectionSetup" class="emailCard"><h4>Existing service connection</h4>
+<label for="gateway_url">Sending gateway URL</label><input id="gateway_url" type="url" autocomplete="off" value="https://carillon-ipad-email.carillon-ipad-email-gateway.workers.dev">
+<label for="gateway_key">Gateway access key</label><input id="gateway_key" type="password" autocomplete="off" minlength="32">
+<p class="emailHint">Paste the private gateway access key supplied for this installation. The Gmail app password is stored in the sending service and is a different value.</p></div>
+<div class="emailCard emailSection"><h4>Creating a service for the first time</h4><p>The service owner first prepares the Cloudflare account and Gmail sender on a computer. Follow the illustrated setup guide, then return here with the service address and private connection key.</p><a class="emailGuideLink" href="./docs/pdf/Westminster-Chimes-and-Carillon-Bells-iPad-Cloudflare-Setup-Guide.pdf" target="_blank" rel="noopener">Open the shared Cloudflare Email Setup Guide</a></div>
+</div><details class="emailSection"><summary>Imported SMTP reference information</summary><p>These values came from the song database. They do not show the sending service's current configuration. Use Edit sending account to read the service settings with owner authorization.</p><div class="emailGrid"><div><label for="smtp_host">SMTP host</label><input id="smtp_host" type="text" readonly><label for="smtp_port">SMTP port (STARTTLS)</label><input id="smtp_port" type="number" readonly></div><div><label for="email_user">Sender email</label><input id="email_user" type="text" readonly><label for="from_address">Sender display name</label><input id="from_address" type="text" readonly></div></div></details>
+<div class="emailPageActions"><button type="button" data-email-save="setup">Save connection</button><button type="button" data-email-back>Cancel</button></div>
+</section>
+<section id="emailRecipientsPage" data-email-page="recipients" aria-labelledby="emailRecipientsTitle" hidden>
+<button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailRecipientsTitle">Edit email recipient addresses</h3>
+<p>Enter the complete replacement list. Keep an existing person in the list when adding someone new. Separate people with semicolons; an empty list removes its recipients. Recipient changes do not require separate Cloudflare approval.</p>
+<div class="emailGrid"><div class="emailCard"><h4>Alert recipients</h4><p class="emailHint">Current saved list</p><p id="emailCurrentAlerts" class="emailCurrent">No saved recipients.</p><label for="email_recipients">Replace the list with</label><textarea id="email_recipients" rows="4" spellcheck="false" placeholder="Smith, John &lt;john.smith@example.com&gt;; Green, Joe &lt;joe.green@example.com&gt;"></textarea><p class="emailHint">Alert recipients receive system alerts, including silence-start and silence-end notices.</p></div>
+<div class="emailCard"><h4>Morning report recipients</h4><p class="emailHint">Current saved list</p><p id="emailCurrentMorning" class="emailCurrent">No saved recipients.</p><label for="morning_report_recipients">Replace the list with</label><textarea id="morning_report_recipients" rows="4" spellcheck="false" placeholder="Smith, John &lt;john.smith@example.com&gt;; Green, Joe &lt;joe.green@example.com&gt;"></textarea><p class="emailHint">Morning report recipients receive the scheduled daily report.</p></div></div>
+<div class="emailPageActions"><button type="button" data-email-save="recipients">Save recipients</button><button type="button" data-email-back>Cancel</button></div>
+</section>
+<section id="emailSenderPage" data-email-page="sender" aria-labelledby="emailSenderTitle" hidden>
+<button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailSenderTitle">Edit sending account</h3>
+<p>Owner authorization is required to read or change the sending account. These settings affect every device using this service. Gmail and compatible SMTP providers use an encrypted connection on port 465. The current sending service stays in place until you save an authorized change.</p>
+<div class="emailSenderLayout"><div class="emailCard"><h4>Owner authorization</h4><label for="sender_owner_key">Owner access code</label><input id="sender_owner_key" type="password" autocomplete="off" aria-describedby="senderOwnerHelp"><p id="senderOwnerHelp" class="emailHint">Use the separate owner access code supplied by the service owner. It is used for this session and is not saved in this Windows browser.</p><button id="loadSenderConfig" type="button">Read sending account settings</button><p id="sender_config_status" role="status" aria-live="polite">Enter the owner access code to read the current service settings.</p></div>
+<div class="emailGrid emailSection"><div class="emailCard emailAccountFields"><h4>Sending account</h4>
+<div class="emailField"><label for="sender_provider">Email provider</label><select id="sender_provider"><option value="gmail">Gmail</option><option value="smtp">Other SMTP provider</option></select></div>
+<div class="emailField"><label for="sender_user">Account username</label><input id="sender_user" type="text" autocomplete="off"></div>
+<div class="emailField"><label for="sender_from">Sending email address</label><input id="sender_from" type="email" autocomplete="off"></div>
+<div class="emailField"><label for="sender_name">Sender name shown on messages</label><input id="sender_name" type="text" autocomplete="off"></div>
+<label class="emailCheck"><input id="sender_replace_password" type="checkbox">Replace the saved password</label>
+<div class="emailField emailWide"><label for="sender_password">New app password or provider credential</label><input id="sender_password" type="password" autocomplete="new-password" disabled></div>
+<p class="emailHint">The saved password is never displayed. Keep it unless replacing it. A different account needs its own matching credential; Gmail uses an app password.</p></div>
+<div class="emailCard emailConnectionFields"><h4>Connection details</h4>
+<div class="emailField emailWide"><label for="sender_host">Mail server</label><input id="sender_host" type="text" value="smtp.gmail.com" readonly></div>
+<div class="emailField"><label for="sender_port">SMTP port number</label><input id="sender_port" type="number" value="465" readonly></div>
+<div class="emailField"><label for="sender_auth">Authentication method</label><select id="sender_auth"><option value="plain" class="notranslate" translate="no">PLAIN</option><option value="login" class="notranslate" translate="no">LOGIN</option></select></div>
+<div class="emailField emailWide"><label for="sender_security">Connection security</label><input id="sender_security" type="text" value="TLS from connection start" readonly></div>
+
+<p class="emailHint">For another SMTP provider, use its supplied mail server, username, sending address and authentication method. The provider must support encrypted SMTP on port 465 with a password. Port 587, STARTTLS and OAuth sign-in are not supported.</p>
+<p class="emailHint">Changing the sending account leaves the service address and this browser's connection key in place.</p></div></div>
+</div><div class="emailPageActions"><button id="saveSenderConfig" type="button">Save sending account</button><button type="button" data-email-back>Cancel</button></div>
+</section>
+<section id="emailTestPage" data-email-page="test" aria-labelledby="emailTestTitle" hidden>
+<button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailTestTitle">Send test email</h3><p>Choose the message and destination, then review the complete recipient list before confirming a real test.</p>
+<div id="emailMoreOptions" class="emailGrid"><div class="emailCard"><h4>Test details</h4><label for="emailTestKind">Message to test</label><select id="emailTestKind"><option value="test">Short test message</option><option value="morning">Morning report</option></select><label for="emailTestSource">Send to</label><select id="emailTestSource"><option value="saved">Saved test recipient, or normal recipients</option><option value="alerts">Alert recipients</option><option value="morning">Morning report recipients</option><option value="custom">Recipient address for the test email</option></select><label for="test_recipient">Recipient address for the test email</label><input id="test_recipient" type="text" autocomplete="off" aria-describedby="emailTestHelp"><p id="emailTestHelp" class="emailHint">Use a complete address. Names can be included, such as Smith, John &lt;john.smith@example.com&gt;. Separate people with semicolons.</p></div>
+<div class="emailCard"><h4>Complete destination list</h4><label for="emailTestDestination">Destination addresses for the test email</label><textarea id="emailTestDestination" rows="5" readonly aria-describedby="emailTestDestinationHelp"></textarea><p id="emailTestDestinationHelp" class="emailHint">The confirmation will show the addresses selected here. Reports are sent as email text, without a report attachment.</p><p id="composeInfo" role="status" aria-live="polite"></p></div></div>
+<div class="emailPageActions"><button id="testEmail" type="button">Review test email…</button><button id="testMorning" type="button" hidden>Send test morning report…</button><button type="button" data-email-back>Cancel</button></div>
+</section>
+</div></section>
+<section id="clockPanel" hidden><canvas id="clockFace" width="1680" height="864" role="img" aria-label="Clock"></canvas></section>
+<section id="handsPanel" role="tabpanel" aria-labelledby="tab-handsPanel" hidden><div class="handColumns"><div id="handGallery" aria-label="Clock hand styles"></div><div><h3 id="handName"></h3><div class="faceCrop"><canvas id="handPreview" width="1680" height="864" aria-label="Preview on the Carillon clock face"></canvas></div></div></div></section>
+<section id="databasePanel" role="tabpanel" aria-labelledby="tab-databasePanel" hidden>
+<div class="databaseSettings"><div id="relinkSongFolders" class="settingsCard"><h3>Relink song folders</h3>
+<p>Pause the schedule before relinking. Choose a parent music folder on this computer or a connected drive; its subfolders are included. Repeat with other folders as needed. Matching MP3s are copied into this Windows browser for offline playback. The original files and existing links are kept, and no playlist entries are added.</p>
+<button id="chooseRelinkFolder" class="primary" type="button">Choose folders to relink…</button>
+<button id="chooseRelinkFiles" type="button">Select individual MP3 files</button>
+<input id="relinkFolder" type="file" webkitdirectory hidden>
+<input id="relinkFiles" type="file" accept=".mp3,audio/mpeg" multiple hidden>
+<p id="relinkMessage" role="status"></p><div id="relinkChoices" hidden></div>
+<details id="relinkMissing" hidden><summary id="relinkMissingSummary"></summary><ul id="relinkMissingPaths"></ul></details></div><div class="settingsCard">
+<h3>Import a database copy</h3><button id="analyzeDb">Analyze source database</button> <button id="chooseImport">Choose and import a database copy</button> <button id="saveAnalysis">Save report</button><input type="file" hidden id="analysisFile" accept=".db,.sqlite,.sqlite3"><pre id="sourceReport"></pre>
+<label>Import v9 database<input type="file" id="databaseFile" accept=".db,.sqlite,.sqlite3,application/octet-stream"></label>
+<p>Choose the .db file from your computer or a connected drive. For an email attachment, save the database file on this computer first. Each import creates a separate local database.</p>
+<div id="dbPreview" hidden><p id="dbSummary"></p><button id="useImported" class="primary">Open imported database</button> <button id="discardImport">Cancel import</button></div>
+</div><div class="settingsCard"><h3>Saved schedules</h3><label>Saved databases on this device<select id="databaseList"></select></label><button id="switchDb">Open selected database</button><form id="createDb"><label>New database · church or organization<input id="dbName" maxlength="100" required></label><button>Create new database</button></form>
+<button id="exportDb">Save schedule copy (.db)</button><p>The copy contains schedule data. Keep the MP3s separately.</p>
+
+</div><div class="settingsCard"><h3>Link one recording</h3><label>Link a recording to the selected playlist song<input id="linkSelected" type="file" accept=".mp3,audio/mpeg"></label><p id="linkHint"></p><p role="status" id="dbMessage"></p></div></div></section><section id="systemPanel" role="tabpanel" aria-labelledby="tab-systemPanel" hidden><div id="systemFields"><div class="pair"><label>Organization name<input id="orgName" type="text" maxlength="100" required></label><label>Fallback random directory (legacy)<input id="fallbackFolder" type="text" maxlength="150"></label></div><div class="pair"><label class="check"><input type="checkbox" id="logPlayback"> Playback logging</label><label class="check"><input type="checkbox" id="specialOn"> Enable liturgical and funeral silence</label></div><div class="adminColumns"><div><h3>Liturgical dates</h3><label>Ash Wednesday<input id="ash_wed_begin" type="date" ></label><div class="pair"><label>Holy Thursday<input id="holy_thu_begin" type="date" ></label><label>Holy Saturday<input id="holy_sat_end" type="date" ></label></div><label>All Souls Day<input id="all_souls_day" type="date" ></label><button id="calcHoly">Recalculate Easter / All Souls</button></div><div><h3>Funeral silence</h3><div class="pair"><label>Begin date<input id="other_silence_begin_date" type="date" ></label><label>End date<input id="other_silence_end_date" type="date" ></label></div><div class="pair"><label>Begin time<input id="other_silence_begin_time" type="time" step="1"></label><label>End time<input id="other_silence_end_time" type="time" step="1"></label></div><button id="clearFuneral">Remove funeral silence dates</button></div></div></div><button id="openFontTab">Font settings…</button> <button id="openReportTab">View daily report</button></section>
+<section id="themePanel" role="tabpanel" aria-labelledby="tab-themePanel" hidden><label>Color palette<select id="theme"><option value="Porcelain Blue" data-canvas="#EFF3F6" data-ink="#173650" data-card="#E3EDF5" data-surface="#FFFFFF" data-accent="#D87732">Porcelain Blue</option><option value="Warm Parchment" data-canvas="#F4EEDF" data-ink="#4D3825" data-card="#EFE3CC" data-surface="#FFFCF6" data-accent="#D87732">Warm Parchment</option><option value="Cobalt Harbor" data-canvas="#BBD1F3" data-ink="#183560" data-card="#E4EDF9" data-surface="#FFFFFF" data-accent="#2E6DD4">Cobalt Harbor</option><option value="Royal Current" data-canvas="#223A63" data-ink="#EEF5F7" data-card="#34527D" data-surface="#3A5B8A" data-accent="#3FA4F4">Royal Current</option><option value="Emerald Glass" data-canvas="#B6E0D3" data-ink="#114639" data-card="#E4F5EE" data-surface="#FAFFFD" data-accent="#13916E">Emerald Glass</option><option value="Copper Dawn" data-canvas="#EBCBB8" data-ink="#60301C" data-card="#F8E9DF" data-surface="#FFF8F4" data-accent="#B8582E">Copper Dawn</option><option value="Indigo Velvet" data-canvas="#CDC6F0" data-ink="#2D2463" data-card="#EEE9F9" data-surface="#FFFCFF" data-accent="#604EC9">Indigo Velvet</option><option value="Cranberry Silk" data-canvas="#EBBFD0" data-ink="#601F3A" data-card="#F9E8EF" data-surface="#FFFAFC" data-accent="#B53666">Cranberry Silk</option><option value="Atlantic Teal" data-canvas="#B4D7E2" data-ink="#143F4E" data-card="#E2F1F6" data-surface="#FAFEFF" data-accent="#187696">Atlantic Teal</option><option value="Midnight Copper" data-canvas="#2C2D36" data-ink="#F5F0EA" data-card="#3D4556" data-surface="#334059" data-accent="#E59A47">Midnight Copper</option><option value="Pine Gold" data-canvas="#DEDBBF" data-ink="#2D482C" data-card="#F0ECD9" data-surface="#FAFDF8" data-accent="#BC9235">Pine Gold</option><option value="Graphite Ice" data-canvas="#29374D" data-ink="#F1F6FA" data-card="#394A61" data-surface="#3B4A63" data-accent="#5C8EE2">Graphite Ice</option><option value="Verdant Slate" data-canvas="#B8D5C7" data-ink="#1D3D2F" data-card="#E5F0E9" data-surface="#F9FDFA" data-accent="#267854">Verdant Slate</option></select></label>
+<form id="customColors"><div class="pair"><label>Custom background (#RRGGBB)<input type="text" maxlength="7" id="customBg"></label><label>Custom text (#RRGGBB)<input type="text" maxlength="7" id="customInk"></label></div><button>Apply custom colors</button> <button id="resetColors" type="button">Restore palette colors</button></form></section>
+<section id="fontsPanel" role="tabpanel" aria-labelledby="tab-fontsPanel" hidden>
+<div class="pair"><label>Font family<select id="fontFamily" class="notranslate" translate="no"></select></label><label>Font size (pixels)<select id="fontSize"></select></label></div>
+<p id="fontSample" class="notranslate" translate="no">Morning Chimes — 10/1 — 12:00:00</p>
+<p>Sizes 6–20 are available. Choices marked “system fallback” use the system font when the named font is unavailable. Fit warnings do not prevent saving your choice.</p>
+<button id="checkFont">Check fit on this screen</button> <button id="applyFont">Apply checked font</button> <button id="defaultFont">Restore default font settings</button>
+<p id="fontResult" role="status"></p></section>
+<section id="helpPanel" hidden><div class="helpSettings"><div class="settingsCard"><h3>Background playback on Windows</h3><p>The schedule stays enabled when you minimize this window, switch tabs, or Windows turns off the display. Keep the browser running and prevent Windows from sleeping. A sleeping or discarded browser tab cannot run the schedule, and browser timer limits can delay background songs and email.</p></div><div class="settingsCard"><h3>Browser settings</h3><p>In Chrome, open Settings, choose Performance, and add this app under Always keep these sites active. In Edge, open Settings, choose System and performance, then Performance, and add this app under Always keep these sites active. Turn off browser Energy Saver for unattended scheduling; the active-site exception prevents tab deactivation but does not promise exact background timing.</p></div><div class="settingsCard"><h3>Prevent the computer from sleeping</h3><p>In Windows power settings, set sleep to Never while plugged in. The display may turn off independently. Use speakers that remain powered when the display is off.</p></div><div class="settingsCard"><h3>Playing and scheduling songs</h3><p>Select a song and tap Play song. To schedule it, choose its days and play times, tap Save, then turn on Schedule enabled. Enabling the schedule sounds a short confirmation chime.</p><p>Use Add files to choose MP3s. Added MP3s are saved in this Windows browser for playback after reopening. After a restart, tap Resume bells if the schedule was on. Prevent the computer from sleeping and the app open while the schedule runs. Playback can continue behind another tab or window, but browser power-saving features may delay scheduled songs. Keeping the playlist visible gives the most reliable timing.</p></div></div></section>
+<div id="gridNav" hidden><button data-move="first">First</button> <button data-move="previous">Previous</button> <button data-move="next">Next</button> <button data-move="last">Last</button> <button id="addGroup">Add group</button> <button id="deleteGroup">Delete group</button></div>
+<p id="toolsMessage" role="status" tabindex="-1" hidden></p>
+<div id="pendingClose" hidden role="group" aria-label="Pending changes"><p>Save administration changes before closing?</p><button id="saveAndClose" type="button">Save and close</button> <button id="discardAndClose" type="button">Discard and close</button> <button id="keepEditing" type="button">Keep editing</button></div><div id="adminFooter" class="adminFooter"><span id="pendingChanges"></span><button id="cancelAdmin" type="button" hidden>Cancel changes</button><button class="primary" id="saveAdmin" type="button" hidden>Save</button><button id="closePanel" type="button">Close</button></div></div></div>
+<section id="exited" hidden><h1 class="notranslate" translate="no">Westminster Chimes and Carillon Bells</h1><p>Playback and scheduling are stopped.</p><button id="return">Return to playlist</button></section>
+<section id="overnight" hidden><h2>Test unattended ringing</h2>
+<p>The test sounds a confirmation chime now and another about 15 seconds later. It then rings hourly from 8 AM through 7 PM on the next full test day, and once more at 8 AM the following day. All times are local.</p>
+<p>Connect power and keep the computer awake with this page open. You can walk away after hearing the first scheduled chime. Results are saved in this Windows browser. The check can continue behind another tab or window, but keeping it visible gives the most reliable timing because browser power-saving features can delay background timers. Use the computer’s speakers during the check.</p>
+<button id="runCheck" disabled>Start overnight check</button> <button id="stopCheck" hidden>Stop check</button>
+<p id="checkState" role="status"></p><p id="checkSummary"></p><ol id="checkResults"></ol>
+<p><a href="./">Return to church system</a></p></section>
+
+<button id="blackoutScreen" type="button" hidden aria-label="Exit blackout and show app controls"></button>
+<audio id="player" preload="auto"></audio><noscript>Enable JavaScript to use Westminster Chimes and Carillon Bells.</noscript><script src="assets/translation-selector.js"></script><script src="schedule.js"></script><script src="overnight.js"></script><script src="library-store.js"></script><script src="database.js"></script><script src="calendar.js"></script><script src="clock.js"></script><script src="report.js"></script><script src="email.js"></script><script src="v9-editor.js"></script><script src="operator-tools.js"></script><script src="administration.js"></script><script src="song-scroll.js"></script><script src="music-relink.js"></script><script src="app.js"></script></body></html>

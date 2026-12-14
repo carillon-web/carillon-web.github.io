@@ -1,0 +1,67 @@
+/* Windows email pages: retain readable controls and scroll only when needed. */
+#reportsPanel .emailPages {max-width:none;}
+#reportsPanel [data-email-page] {margin:0;}
+#reportsPanel [data-email-page]>h3 {margin:.25rem 0 .5rem;}
+#reportsPanel p {line-height:1.4;margin:.45rem 0;}
+#reportsPanel h4 {margin:0 0 .55rem;}
+#reportsPanel .emailCard {padding:.8rem;}
+#reportsPanel .emailGrid {gap:.8rem;}
+#reportsPanel .emailSection {margin-top:.75rem;}
+#reportsPanel label {margin:.4rem 0 .25rem;}
+#reportsPanel input:not([type=checkbox]),#reportsPanel select,#reportsPanel textarea {
+  min-height:36px;padding:.4rem .5rem;
+}
+#reportsPanel button {min-height:36px;margin-top:0;}
+#reportsPanel .emailHint {font-size:inherit;line-height:1.4;margin:.4rem 0 0;}
+#reportsPanel .emailBack {margin:0 0 .25rem;padding:.25rem 0;}
+#reportsPanel .emailPageActions {margin-top:.65rem;padding-top:.65rem;gap:.55rem;}
+#reportsPanel .emailGuideLink {min-height:36px;padding:.4rem 0;}
+#reportsPanel .emailCurrent {margin:.35rem 0 .55rem;padding:.55rem;min-height:2.5rem;max-height:7rem;overflow:auto;}
+#reportsPanel textarea {line-height:1.4;}
+#reportsPanel .emailOperating {gap:.7rem;}
+#reportsPanel .emailOperating .morningReportTime {flex-basis:17rem;}
+#reportsPanel .emailOperating label.check,#reportsPanel label.emailCheck {min-height:36px;}
+#reportsPanel #morning_time {min-height:36px;}
+#reportsPanel .emailActions {gap:.65rem;margin-top:0;}
+#reportsPanel .emailActions button {padding:.65rem;gap:.25rem;}
+#reportsPanel .emailActions span {font-size:inherit;line-height:1.4;}
+#reportsPanel #emailDeliveryList {margin:.4rem 0;max-height:15rem;min-height:0;overflow:auto;}
+#reportsPanel #emailDeliveryList li {padding:.45rem 0;line-height:1.4;}
+#reportsPanel #emailMoreOptions,#reportsPanel #emailConnectionSetup {margin:0;}
+#reportsPanel .emailField {min-width:0;}
+#reportsPanel .emailField label {margin-top:0;}
+/* Translated words and injected wrappers must grow within their own column. */
+#reportsPanel :is(label,button,summary,legend,h3,h4,p,a) {overflow-wrap:anywhere;word-break:normal;}
+#reportsPanel button {min-width:0;max-width:100%;white-space:normal;height:auto;}
+#reportsPanel .emailGrid>*,#reportsPanel .emailOperating>* {min-width:0;}
+#reportsPanel .emailActions :is(strong,span),#reportsPanel label :is(span,font) {min-width:0;max-width:100%;}
+
+@media (min-width:1000px) {
+  #emailHomePage {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:.7rem .8rem;align-items:start;}
+  #emailHomePage>h3,#emailConnectionStatus,#emailHomePage>#reportPreview {grid-column:1/-1;margin:0;}
+  #emailHomePage>.emailAutomatic {grid-column:1;grid-row:3;}
+  #emailHomePage>.emailActions {grid-column:1;grid-row:4;}
+  #emailHomePage>.emailRecent {grid-column:2;grid-row:3/span 2;align-self:stretch;display:flex;flex-direction:column;margin:0;}
+  #emailHomePage>.emailRecent #retryEmail {align-self:flex-start;margin-top:auto;}
+  #reportsPanel .emailSetupGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start;}
+  #reportsPanel .emailSetupGrid>.emailSection {margin-top:0;}
+  #reportsPanel .emailSenderLayout {display:grid;grid-template-columns:minmax(14rem,.8fr) minmax(0,2.5fr);gap:.8rem;align-items:start;}
+  #reportsPanel .emailSenderLayout>.emailGrid {margin:0;align-items:start;}
+  #reportsPanel .emailSenderLayout .emailAccountFields,#reportsPanel .emailSenderLayout .emailConnectionFields {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem .65rem;align-items:start;
+  }
+  #reportsPanel .emailSenderLayout h4,#reportsPanel .emailSenderLayout .emailWide,
+  #reportsPanel .emailSenderLayout .emailCheck,#reportsPanel .emailSenderLayout .emailHint {grid-column:1/-1;margin:0;}
+}
+
+@media (max-width:999px) {
+  #reportsPanel .emailSenderLayout>.emailGrid {margin-top:.8rem;}
+  #reportsPanel .emailSetupGrid>.emailSection {margin-top:.8rem;}
+  #reportsPanel .emailRecent {margin-top:.8rem;}
+  #reportsPanel .emailActions {margin-top:.8rem;}
+}
+
+@media (pointer:coarse) {
+  #reportsPanel input:not([type=checkbox]),#reportsPanel select,#reportsPanel textarea,
+  #reportsPanel button,#reportsPanel .emailGuideLink,#reportsPanel #morning_time {min-height:44px;}
+}

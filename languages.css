@@ -1,0 +1,66 @@
+/* Keep the language choice in the sidebar, outside the scrolling navigation. */
+aside {
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+}
+aside > strong,.languagePicker {overflow-wrap:anywhere;}
+.languagePicker {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:4px;
+  border-top:1px solid #45607a;
+  padding-top:6px;
+  margin-top:4px;
+  font-size:clamp(12px,.8rem,14px);
+  font-weight:600;
+}
+#languagePicker {
+  background:#fff;
+  color:#173650;
+  border-radius:6px;
+  padding:.35em;
+  min-height:34px;
+  font:400 clamp(13px,.9rem,15px)/1.25 "Segoe UI",Arial,sans-serif;
+  text-overflow:ellipsis;
+}
+#languagePicker:focus-visible {outline:2px solid #ffac53;}
+
+/* Allow translated labels to wrap inside their own column. */
+#pageHeader .menubar details:not([open]) {max-width:100%;}
+#pageHeader .menubar,.headerDetails,.cards small,.listLabels small,
+#overlay :is(h2,button,legend) {overflow-wrap:anywhere;}
+#pageHeader .topActions {max-width:100%;}
+html:not(:lang(en)) .cards>section:first-child {grid-template-columns:fit-content(45%) minmax(0,1fr);}
+html:not(:lang(en)) .lastPlayback small {white-space:normal;}
+#fields .pair {align-items:end;}
+#overlay :is(#adminTabs,#adminFooter,#pendingClose) button {max-width:100%;}
+@media (min-width:1101px) {
+  #pageHeader .headerActions {max-width:48vw;}
+}
+@media (max-width:710px) {
+  .layout {grid-template-columns:minmax(0,1fr);}
+  .languagePicker {grid-template-columns:fit-content(40%) minmax(0,1fr);align-items:center;gap:.6rem;}
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .cards>section:first-child {grid-column:1/-1;}
+  #pageHeader {grid-template-columns:5rem minmax(0,1fr);}
+  #pageHeader .headerActions {grid-column:1/-1;}
+  #fields .pair:not(.groupPair) {grid-template-columns:repeat(auto-fit,minmax(min(100%,9.25rem),1fr));}
+  #fields .timeGrid {grid-template-columns:repeat(auto-fit,minmax(max(5.8rem,22%),1fr));}
+}
+
+/* Mirror the interface while keeping typed times, addresses and codes readable. */
+html[dir=rtl] #pageHeader .menubar details[open] {left:auto;right:0;}
+html[dir=rtl] #pageHeader .topActions {margin-left:0;margin-right:auto;}
+html[dir=rtl] :is(.editGrid,.listLabels,.songRow,#reportsPanel .emailActions button) {text-align:start;}
+html[dir=rtl] #reportsPanel .emailActions button {border-left:1px solid var(--line);border-right:4px solid var(--accent);}
+html[dir=rtl] #pendingChanges {margin-right:0;margin-left:auto;}
+html[dir=rtl] #offline {text-align:end;}
+html[dir=rtl] :is(.timeGrid input,input[type=time],input[type=url],input[type=email],
+    input[type=password],#uptimeValue,#sender_host,#sender_user,#test_recipient,#reportsPanel textarea) {
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+@media (min-width:711px) {
+  html[dir=rtl] .layout {padding-left:0;padding-right:.45rem;}
+  html[dir=rtl] .volume {border-left:0;border-right:1px solid #c4d0d7;}
+}

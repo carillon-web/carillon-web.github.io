@@ -1,0 +1,74 @@
+/* Windows settings pages: compact groups, readable controls, scrollable long lists. */
+:is(#silencePanel,#randomPanel,#clockPanel,#databasePanel,#helpPanel) :is(label,button,summary,legend,h3,p,th) {overflow-wrap:anywhere;word-break:normal;}
+:is(#silencePanel,#randomPanel,#databasePanel,#helpPanel) button {min-width:0;max-width:100%;height:auto;white-space:normal;}
+:is(#silencePanel,#randomPanel,#databasePanel,#helpPanel) label :is(span,font) {min-width:0;max-width:100%;}
+#silencePanel #silenceEditor {max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;}
+#silenceEditor .silenceFields,#silenceEditor .silenceGuide {display:grid;gap:.65rem;min-width:0;}
+#silenceEditor .silenceIdentity {gap:.65rem;}
+#silenceEditor .silenceTimes {gap:.65rem;}
+#silenceEditor label {font-size:1rem;}
+#silenceEditor input:not([type=checkbox]),#silenceWindow {margin-top:.2rem;min-height:2.2em;padding:.35em .5em;}
+#silenceEditor .silenceEnable {display:flex;align-items:center;gap:.4rem;margin:0;}
+#silenceEditor .silenceDays {padding:.5rem;margin:0;}
+#silenceEditor .silenceDays>div {display:flex;flex-wrap:wrap;gap:.25rem;}
+#silenceEditor .silenceDays button {flex:1 1 4.5em;min-width:min-content;min-height:2.4em;font-size:1rem;padding:.3em .35em;overflow-wrap:normal;}
+#silenceEditor #silenceSummary {padding:.65rem;margin:0;}
+#silenceEditor .hint {line-height:1.4;}
+#silenceEditor #clearRule {min-height:2.2em;}
+#randomPanel {display:flex;flex-direction:column;min-height:0;}
+#randomPanel>p {flex:none;margin:.35rem 0 .65rem;line-height:1.4;}
+#randomPanel .randomTable {flex:1 1 auto;max-height:calc(100dvh - 16rem);min-height:0;overflow:auto;margin:.4rem 0;}
+#randomPanel .editGrid {table-layout:fixed;width:100%;}
+#randomPanel .editGrid th,#randomPanel .editGrid td {padding:.3rem;overflow-wrap:anywhere;}
+#randomPanel .editGrid th:first-child {width:10%;}
+#randomPanel .editGrid th:nth-child(2) {width:29%;}
+#randomPanel .editGrid th:nth-child(3) {width:23%;}
+#randomPanel .editGrid th:nth-child(4),#randomPanel .editGrid th:nth-child(5) {width:19%;}
+#randomPanel .editGrid input {min-width:0;width:100%;padding:.35em;}
+#randomPanel .editGrid button {max-width:100%;margin:.15rem 0;padding:.35em .5em;}
+#randomPanel .randomActions {flex:none;display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;}
+#randomPanel .randomActions p {margin:0;}
+.dialog:has(>#helpPanel:not([hidden])) {width:min(86rem,97vw);}
+#clockPanel {text-align:center;}
+#clockPanel #clockFace {width:100%;height:auto;max-width:min(100%,calc((100dvh - 12rem)*1.944444));margin:0 auto;object-fit:contain;}
+
+/* The dial occupies the center 864px square of the 1680 × 864 artwork.
+   Scale hands and face together and crop only the plain side bands. */
+.ipad-layout #overlay>.dialog.wideClock {
+  position:absolute;inset:0;width:100%;height:100%;max-height:none;
+  padding:0;gap:0;border-radius:0;
+}
+.ipad-layout #overlay>.wideClock #panelTitle {
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;
+}
+.ipad-layout #overlay>.wideClock #clockPanel {
+  display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;
+  overflow:hidden;background:#a52a2a;
+}
+.ipad-layout #overlay>.wideClock #clockFace {
+  width:calc(min(100dvw,100dvh) * 35 / 18);max-width:none;margin:0;
+}
+.ipad-layout #overlay>.wideClock #adminFooter {
+  position:absolute;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  right:calc(10px + env(safe-area-inset-right,0px));margin:0;padding:0;
+}
+.ipad-layout #overlay>.wideClock #closePanel {min-height:44px;padding-inline:1.2em;}
+.databaseSettings,.helpSettings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start;}
+.settingsCard {min-width:0;border:1px solid var(--line);border-radius:.5rem;padding:.7rem;background:var(--surface);}
+#databasePanel .settingsCard h3,#helpPanel .settingsCard h3 {margin:0 0 .5rem;font-size:1.12rem;}
+#databasePanel .settingsCard p,#helpPanel .settingsCard p {font-size:1rem;line-height:1.4;margin:.5rem 0;}
+#databasePanel .settingsCard label {display:block;margin:.55rem 0;}
+#databasePanel .settingsCard input,#databasePanel .settingsCard select {display:block;width:100%;margin-top:.25rem;}
+#databasePanel .settingsCard button {margin:.25rem .2rem .25rem 0;max-width:100%;}
+#databasePanel #createDb {margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--line);}
+#databasePanel #sourceReport:empty,#databasePanel #relinkMessage:empty,#databasePanel #dbMessage:empty {display:none;}
+#databasePanel #sourceReport,#databasePanel #relinkChoices,#databasePanel #relinkMissingPaths {max-height:12rem;overflow:auto;}
+#helpPanel .settingsCard {height:100%;}
+@media (min-width:1400px) {
+  .databaseSettings {grid-template-columns:repeat(3,minmax(0,1fr));}
+  #databasePanel .settingsCard:last-child {grid-column:1/-1;}
+}
+@media (max-width:850px) {
+  #silencePanel #silenceEditor,.databaseSettings,.helpSettings {grid-template-columns:1fr;}
+  #randomPanel .editGrid {min-width:43rem;}
+}
