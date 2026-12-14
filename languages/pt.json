@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Armazenamento estimado do navegador · {used} de {quota} · {free} disponíveis",
+  "Storage estimate unavailable.": "Estimativa de armazenamento indisponível.",
+  "No recordings changed. Select fewer files or free up space.": "As gravações não foram alteradas. Selecione menos arquivos ou libere espaço.",
   "Language": "Linguagem",
   "Play time": "Hora de início da música",
   "Clock": "Relógio",

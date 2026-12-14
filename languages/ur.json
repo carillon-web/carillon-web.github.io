@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "براؤزر کی تخمینی گنجائش · {quota} میں سے {used} استعمال میں · {free} خالی",
+  "Storage estimate unavailable.": "اسٹوریج کا تخمینہ دستیاب نہیں۔",
+  "No recordings changed. Select fewer files or free up space.": "ریکارڈنگز تبدیل نہیں ہوئیں۔ کم فائلیں منتخب کریں یا جگہ خالی کریں۔",
   "Language": "زبان",
   "Play time": "گانا شروع ہونے کا وقت",
   "Clock": "گھڑی",

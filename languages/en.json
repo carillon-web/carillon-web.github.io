@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Estimated browser storage · {used} / {quota} · {free} available",
+  "Storage estimate unavailable.": "Storage estimate unavailable.",
+  "No recordings changed. Select fewer files or free up space.": "No recordings changed. Select fewer files or free up space.",
   "Language": "Language",
   "Play time": "Play time",
   "Clock": "Clock",

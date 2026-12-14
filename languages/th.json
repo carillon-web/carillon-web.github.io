@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "พื้นที่จัดเก็บของเบราว์เซอร์โดยประมาณ · ใช้ไป {used} จาก {quota} · ว่าง {free}",
+  "Storage estimate unavailable.": "ไม่สามารถประเมินพื้นที่จัดเก็บได้",
+  "No recordings changed. Select fewer files or free up space.": "ไม่มีการเปลี่ยนแปลงไฟล์เสียง โปรดเลือกไฟล์ให้น้อยลงหรือเพิ่มพื้นที่ว่าง",
   "Language": "ภาษา",
   "Play time": "เวลาเริ่มเพลง",
   "Clock": "นาฬิกา",

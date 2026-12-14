@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "د براوزر د زېرمتون اټکل · له {quota} څخه {used} کارول شوي · {free} خالي",
+  "Storage estimate unavailable.": "د زېرمتون اټکل نشته.",
+  "No recordings changed. Select fewer files or free up space.": "ثبتونه نه دي بدل شوي. لږ فایلونه وټاکئ یا ځای خالي کړئ.",
   "Language": "ژبه",
   "Play time": "د سندرې د پیل وخت",
   "Clock": "ساعت",

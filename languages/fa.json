@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "فضای تخمینی مرورگر · {used} از {quota} · {free} آزاد",
+  "Storage estimate unavailable.": "برآورد فضای ذخیره‌سازی در دسترس نیست.",
+  "No recordings changed. Select fewer files or free up space.": "ضبط‌ها تغییر نکردند. فایل‌های کمتری انتخاب کنید یا فضا آزاد کنید.",
   "Language": "زبان",
   "Play time": "زمان شروع آهنگ",
   "Clock": "ساعت",

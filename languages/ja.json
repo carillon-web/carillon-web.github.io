@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "ブラウザーの推定保存容量 · 使用中 {used} / {quota} · 空き {free}",
+  "Storage estimate unavailable.": "保存容量を推定できません。",
+  "No recordings changed. Select fewer files or free up space.": "録音は変更されていません。選択するファイルを減らすか、空き容量を増やしてください。",
   "Language": "言語",
   "Play time": "曲の開始時間",
   "Clock": "クロック",

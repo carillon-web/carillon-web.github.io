@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Selaimen arvioitu tallennustila · {used} / {quota} · vapaana {free}",
+  "Storage estimate unavailable.": "Tallennustilan arviota ei ole saatavilla.",
+  "No recordings changed. Select fewer files or free up space.": "Tallenteita ei muutettu. Valitse vähemmän tiedostoja tai vapauta tilaa.",
   "Language": "Kieli",
   "Play time": "Kappaleen alkamisaika",
   "Clock": "Kello",

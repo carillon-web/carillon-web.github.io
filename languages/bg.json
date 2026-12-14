@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Приблизително място в браузъра · {used} от {quota} · свободно {free}",
+  "Storage estimate unavailable.": "Няма оценка за мястото за съхранение.",
+  "No recordings changed. Select fewer files or free up space.": "Записите не са променени. Изберете по-малко файлове или освободете място.",
   "Language": "Език",
   "Play time": "Време за начало на песента",
   "Clock": "Часовник",

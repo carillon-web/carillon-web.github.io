@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "瀏覽器儲存空間估算 · 已用 {used} / {quota} · 可用 {free}",
+  "Storage estimate unavailable.": "無法估算儲存空間。",
+  "No recordings changed. Select fewer files or free up space.": "錄音未變更。請減少選取的檔案或釋放空間。",
   "Language": "語言",
   "Play time": "歌曲開始時間",
   "Clock": "鐘",

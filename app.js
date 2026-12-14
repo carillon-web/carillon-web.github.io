@@ -67,34 +67,52 @@
       req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);
     });
   }
-  async function save(next,replace=false,administrationEntry='',pools=[]){
-    // Read one file at a time into independent browser blobs. A slice of
-    // the picker file can still depend on the original drive after saving.
-    const imports=new Map(),removals=new Set(),replaced=new Set();
-    const total=pools.reduce((n,pool)=>n+pool.files.length,0);
-    let processed=0;
-    for(const pool of pools){
-      const prefix=poolPrefix(pool.folder);
-      if(!pool.files.length||!pool.folder.trim())throw Error('Choose an MP3 recording.');
-      if(pool.replace){
-        replaced.add(prefix);
-        for(const key of poolKeys(pool.folder))if(key.startsWith('pool:'))removals.add(key);
-      }
-      for(const file of pool.files){
-        processed++;
-        if(processed===1||processed%5===0||processed===total)
-          $('toolsMessage').textContent=Language.text('Saving MP3')+' '+processed+' / '+total;
-        const key=prefix+filename(file.name).normalize('NFC');
-        if(imports.has(key)){
-          const old=imports.get(key).file;
-          if(old.size===file.size&&old.lastModified===file.lastModified&&
-            (!old.webkitRelativePath||!file.webkitRelativePath||old.webkitRelativePath===file.webkitRelativePath))continue;
-          throw Error(Language.text('More than one recording uses this filename: {file}',{file:file.name}));
+  async function save(next,replace=false,administrationEntry='',pools=[],locked=false){
+    // Serialize folder imports across tabs. Regular playback and edits still
+    // use the existing revision check.
+    if(pools.length&&!locked&&navigator.locks){
+      return navigator.locks.request('random-music:'+db.name,()=>save(next,replace,administrationEntry,pools,true));
+    }
+    const imports=new Map(),removals=new Set(),staged=new Set(),obsolete=new Set();
+    const connection=!checkMode&&next.mail?{gateway_url:String(next.mail.gateway_url||'').trim(),gateway_key:String(next.mail.gateway_key||'').trim()}:null;
+    const connectionChanged=connection&&JSON.stringify(connection)!==JSON.stringify(emailConnection||{gateway_url:'',gateway_key:''});
+    const pendingConnection=connectionChanged?{value:connection,previous:emailConnection??null}:null;
+    try{
+      if(pools.length){
+        const previous=await ChurchStore.info(db);
+        if(((await read('profile','current'))?.revision||0)!==revision)
+          throw Error('This schedule changed in another window. Reopen this page before editing.');
+        const existing=await new Promise((resolve,reject)=>{
+          const range=IDBKeyRange.bound(['pool-audio',''],['pool-audio',[]]);
+          const request=db.transaction('profile').objectStore('profile').getAllKeys(range);
+          request.onsuccess=()=>resolve(new Set(request.result.map(key=>key[1])));
+          request.onerror=()=>reject(request.error);
+        });
+        const byHash=new Map();
+        for(const {contentId} of previous)if(contentId&&existing.has(contentId)){
+          byHash.set(contentId.split(':')[0],contentId);
+          existing.delete(contentId);
         }
-        let recording;
-        if(file.size&&/\.mp3$/i.test(file.name)){
-          try{
-            const data=await file.arrayBuffer();
+        // A crash may have left unlinked recordings. Only the sole writer
+        // can safely reclaim these, and only in this database.
+        if(locked&&existing.size)await ChurchStore.write(db,['profile'],tx=>{
+          for(const id of existing)tx.objectStore('profile').delete(['pool-audio',id]);
+        });
+        const total=pools.reduce((n,pool)=>n+pool.files.length,0),batch=new Map();
+        let processed=0,batchBytes=0;
+        for(const pool of pools){
+          const prefix=poolPrefix(pool.folder);
+          if(!pool.files.length||!pool.folder.trim())throw Error('Choose an MP3 recording.');
+          if(pool.replace)for(const key of poolKeys(pool.folder))if(key.startsWith('pool:'))removals.add(key);
+          for(const file of pool.files){
+            processed++;
+            if(processed===1||processed%5===0||processed===total)
+              $('toolsMessage').textContent=Language.text('Saving MP3')+' '+processed+' / '+total;
+            const key=prefix+filename(file.name).normalize('NFC');
+            if(!file.size||!/\.mp3$/i.test(file.name))throw Error('Choose an MP3 recording.');
+            let data;
+            try{data=await file.arrayBuffer();}
+            catch(error){throw Error(copyFailure(file,error));}
             let bytes=new Uint8Array(data,0,Math.min(8192,data.byteLength));
             if(bytes[0]===73&&bytes[1]===68&&bytes[2]===51){
               const offset=10+bytes.slice(6,10).reduce((n,b)=>128*n+(b&127),0);
@@ -102,47 +120,73 @@
             }
             const valid=bytes.some((byte,i)=>i+3<bytes.length&&byte===255&&(bytes[i+1]&230)===226&&
               (bytes[i+1]&24)!==8&&(bytes[i+2]&240)!==240&&(bytes[i+2]&12)!==12);
-            if(valid)recording=new Blob([data],{type:'audio/mpeg'});
-          }catch(error){throw Error(copyFailure(file,error));}
+            if(!valid)throw Error(file.name+' — '+Language.text('Choose an MP3 recording.'));
+            const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+            let contentId=byHash.get(hash);
+            if(!contentId){
+              // Without Web Locks give each writer its own staging keys.
+              contentId=locked?hash:hash+':'+crypto.getRandomValues(new Uint32Array(4)).join('-');
+              byHash.set(hash,contentId);
+              batch.set(contentId,new Blob([data],{type:'audio/mpeg'}));
+              batchBytes+=data.byteLength;
+            }
+            if(imports.has(key)&&imports.get(key).contentId!==contentId)
+              throw Error(Language.text('More than one recording uses this filename: {file}',{file:file.name}));
+            const info={key,name:file.name,size:file.size,modified:file.lastModified,contentId};
+            if(pool.replace||savedAudio.get(key)?.exclusive)info.exclusive=true;
+            imports.set(key,info);
+            if(batch.size&&(batch.size>=16||batchBytes>=4*1024*1024||processed===total)){
+              await ChurchStore.write(db,['profile'],tx=>{
+                const store=tx.objectStore('profile');
+                for(const [id,blob] of batch)store.add(blob,['pool-audio',id]);
+              });
+              for(const id of batch.keys())staged.add(id);
+              batch.clear();batchBytes=0;
+            }
+          }
         }
-        if(!recording)throw Error(file.name+' — '+Language.text('Choose an MP3 recording.'));
-        imports.set(key,{file,recording,prefix,info:{key,name:file.name,size:file.size,modified:file.lastModified}});
+        // Replacing one collection must preserve music shared with another.
+        for(const {contentId} of previous)if(contentId)obsolete.add(contentId);
+        for(const {key,contentId} of previous)if(!removals.has(key)&&!imports.has(key))obsolete.delete(contentId);
+        for(const {contentId} of imports.values())obsolete.delete(contentId);
       }
+      await new Promise((ok,no)=>{
+        const tx=db.transaction(replace?['profile','played','history']:['profile'],'readwrite'),store=tx.objectStore('profile');
+        const get=store.get('current');let conflict=false;
+        get.onsuccess=()=>{
+          if((get.result?get.result.revision:0)!==revision){conflict=true;tx.abort();return;}
+          if(replace){store.delete('checkGaps');tx.objectStore('history').clear();tx.objectStore('played').clear();}
+          // Only switch the links once all the bytes have been written.
+          for(const key of removals){
+            store.delete(['audio',key]);store.delete(['audio-info',key]);
+          }
+          for(const [key,info] of imports){
+            if(!savedAudio.get(key)?.contentId&&savedAudio.has(key))store.delete(['audio',key]);
+            store.put(info,['audio-info',key]);
+          }
+          for(const id of obsolete)store.delete(['pool-audio',id]);
+          store.put({revision:revision+1,plan:next},'current');
+          if(pendingConnection)store.put(pendingConnection,'emailConnectionPending');
+          if(administrationEntry&&!checkMode){
+            const previous=store.get('administrationHistory');
+            previous.onsuccess=()=>{
+              const at=Date.now(),entry={at,text:new Date(at).toLocaleString()+' · '+administrationEntry};
+              store.put([entry,...(Array.isArray(previous.result)?previous.result:[])].slice(0,10),'administrationHistory');
+            };
+          }
+        };
+        tx.oncomplete=ok;tx.onabort=()=>no(Error(conflict?'This schedule changed in another window. Reopen this page before editing.':
+          tx.error?.name==='QuotaExceededError'?'Browser storage is full':imports.size?'Storage write was interrupted.':'Unable to save the schedule in this Windows browser.'));
+      });
+    }catch(error){
+      if(staged.size)await ChurchStore.write(db,['profile'],tx=>{
+        const store=tx.objectStore('profile');
+        for(const id of staged)store.delete(['pool-audio',id]);
+      }).catch(()=>{}); // A later import reclaims any abandoned bytes.
+      throw error;
     }
-    const connection=!checkMode&&next.mail?{gateway_url:String(next.mail.gateway_url||'').trim(),gateway_key:String(next.mail.gateway_key||'').trim()}:null;
-    const connectionChanged=connection&&JSON.stringify(connection)!==JSON.stringify(emailConnection||{gateway_url:'',gateway_key:''});
-    const pendingConnection=connectionChanged?{value:connection,previous:emailConnection??null}:null;
-    await new Promise((ok,no)=>{
-      const tx=db.transaction(replace?['profile','played','history']:['profile'],'readwrite'),store=tx.objectStore('profile');
-      const get=store.get('current');let conflict=false;
-      get.onsuccess=()=>{
-        if((get.result?get.result.revision:0)!==revision){conflict=true;tx.abort();return;}
-        if(replace){store.delete('checkGaps');tx.objectStore('history').clear();tx.objectStore('played').clear();}
-        // Store recordings, their index and the rotation together. An abort
-        // (including a quota failure) leaves the previous collection playable.
-        for(const key of removals){
-          store.delete(['audio',key]);store.delete(['audio-info',key]);
-        }
-        for(const [key,{recording,prefix,info}] of imports){
-          if(replaced.has(prefix)||savedAudio.get(key)?.exclusive)info.exclusive=true;
-          store.put(recording,['audio',key]);
-          store.put(info,['audio-info',key]);
-        }
-        store.put({revision:revision+1,plan:next},'current');
-        if(pendingConnection)store.put(pendingConnection,'emailConnectionPending');
-        if(administrationEntry&&!checkMode){
-          const previous=store.get('administrationHistory');
-          previous.onsuccess=()=>{
-            const at=Date.now(),entry={at,text:new Date(at).toLocaleString()+' · '+administrationEntry};
-            store.put([entry,...(Array.isArray(previous.result)?previous.result:[])].slice(0,10),'administrationHistory');
-          };
-        }
-      };
-      tx.oncomplete=ok;tx.onabort=()=>no(Error(conflict?'This schedule changed in another window. Reopen this page before editing.':
-        tx.error?.name==='QuotaExceededError'?'Browser storage is full':imports.size?'Storage write was interrupted.':'Unable to save the schedule in this Windows browser.'));
-    });
     for(const key of removals){savedAudio.delete(key);media.delete(key);restored.delete(key);}
-    for(const [key,{info}] of imports){savedAudio.set(key,info);media.delete(key);restored.delete(key);}
+    for(const [key,info] of imports){savedAudio.set(key,info);media.delete(key);restored.delete(key);}
     if(replace)$('log').replaceChildren();
     revision++;plan=next;
     if(pendingConnection){
@@ -1155,7 +1199,7 @@
   async function restoreFile(key){
     if(media.has(key)||!savedAudio.has(key))return;
     const info=savedAudio.get(key);
-    let file=await read('profile',['audio',key]);
+    let file=await read('profile',info.contentId?['pool-audio',info.contentId]:['audio',key]);
     if(file instanceof Blob){
       if(media.has(key)||info!==savedAudio.get(key))return;
       // Some older mono MPEG-2 Layer III encoders request scale factors even

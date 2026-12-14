@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Dung lượng lưu trữ ước tính của trình duyệt · {used} / {quota} · còn trống {free}",
+  "Storage estimate unavailable.": "Không thể ước tính dung lượng lưu trữ.",
+  "No recordings changed. Select fewer files or free up space.": "Các bản ghi không thay đổi. Hãy chọn ít tệp hơn hoặc giải phóng dung lượng.",
   "Language": "Ngôn ngữ",
   "Play time": "Thời gian bắt đầu bài hát",
   "Clock": "Cái đồng hồ",

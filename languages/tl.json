@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Tinatayang imbakan ng browser · {used} sa {quota} · {free} ang bakante",
+  "Storage estimate unavailable.": "Walang available na tantiya sa imbakan.",
+  "No recordings changed. Select fewer files or free up space.": "Walang nabagong recording. Pumili ng mas kaunting file o magbakante ng espasyo.",
   "Language": "Wika",
   "Play time": "Oras ng pagsisimula ng kanta",
   "Clock": "Orasan",

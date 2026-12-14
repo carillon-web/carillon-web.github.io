@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Spațiu estimat în browser · {used} din {quota} · {free} disponibili",
+  "Storage estimate unavailable.": "Estimarea spațiului nu este disponibilă.",
+  "No recordings changed. Select fewer files or free up space.": "Înregistrările nu au fost modificate. Selectați mai puține fișiere sau eliberați spațiu.",
   "Language": "Limbă",
   "Play time": "Ora de începere a melodiei",
   "Clock": "Ceas",

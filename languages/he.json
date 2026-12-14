@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "אומדן האחסון בדפדפן · {used} מתוך {quota} · {free} פנויים",
+  "Storage estimate unavailable.": "אומדן האחסון אינו זמין.",
+  "No recordings changed. Select fewer files or free up space.": "ההקלטות לא השתנו. בחרו פחות קבצים או פנו מקום.",
   "Language": "שָׂפָה",
   "Play time": "שעת תחילת השיר",
   "Clock": "שָׁעוֹן",

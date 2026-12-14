@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Becsült böngészőtárhely · {used} / {quota} · {free} szabad",
+  "Storage estimate unavailable.": "A tárhely becslése nem érhető el.",
+  "No recordings changed. Select fewer files or free up space.": "A felvételek nem változtak. Válasszon kevesebb fájlt, vagy szabadítson fel helyet.",
   "Language": "Nyelv",
   "Play time": "Dal kezdési időpontja",
   "Clock": "Óra",

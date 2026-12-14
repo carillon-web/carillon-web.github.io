@@ -41,6 +41,29 @@ const V9Editor=(()=>{
       if(attention){notice.focus();notice.scrollIntoView({block:'nearest'});}
     };
     function mark(panel){dirty.add(panel);$('pendingChanges').textContent=Language.text('Changes remain pending until Save.');}
+    let storageRequest=0;
+    async function showPoolStorage(){
+      const request=++storageRequest;
+      const size=bytes=>{
+        const n=bytes>=1e9?3:bytes>=1e6?2:bytes>=1e3?1:0;
+        return new Intl.NumberFormat(document.documentElement.lang,{style:'unit',unit:['byte','kilobyte','megabyte','gigabyte'][n],maximumFractionDigits:2}).format(bytes/1000**n);
+      };
+      let selected=0;
+      for(const files of pendingFiles.values())for(const file of files)selected+=file.size;
+      $('poolSelected').textContent=selected?size(selected)+' '+Language.text('selected for Save'):'';
+      $('poolStorage').classList.remove('tight');
+      // Estimates can be unavailable or delayed. Only the storage transaction determines whether a save fits.
+      let estimate;
+      try{estimate=await navigator.storage?.estimate?.();}catch{}
+      if(request!==storageRequest)return;
+      const {usage,quota}=estimate||{};
+      if(!Number.isFinite(usage)||!Number.isFinite(quota)){
+        $('poolEstimate').textContent=Language.text('Storage estimate unavailable.');return;
+      }
+      const free=Math.max(0,quota-usage);
+      $('poolEstimate').textContent=Language.text('Estimated browser storage · {used} / {quota} · {free} available',{used:size(usage),quota:size(quota),free:size(free)});
+      $('poolStorage').classList.toggle('tight',selected>free);
+    }
     function begin(){
       dirty.clear();loaded.clear();selection.clear();pendingFiles.clear();browseRow=null;$('pendingChanges').textContent='';
       silenceRules=[];
@@ -229,7 +252,13 @@ const V9Editor=(()=>{
         });
         if(!saved){message('Settings were not saved. Finish or cancel the unsaved song edits, then try again.',true);return false;}
         return true;
-      }catch(error){message(error.message,true);return false;}
+      }catch(error){
+        if(pendingFiles.size&&(error.name==='QuotaExceededError'||error.message==='Browser storage is full')){
+          showPoolStorage();
+          message(Language.text('Browser storage is full')+' — '+$('poolSelected').textContent+'. '+Language.text('No recordings changed. Select fewer files or free up space.'),true);
+        }else message(error.message,true);
+        return false;
+      }
       finally{saving=false;}
     }
     $('saveAndClose').onclick=async()=>{if(await commit())$('closePanel').click();};
@@ -380,6 +409,7 @@ const V9Editor=(()=>{
       }
       for(const label of $('randomRows').querySelectorAll('[data-caption]:not(input)'))label.textContent=Language.text(label.dataset.caption);
       if(selection.has('randomRows'))pick(selection.get('randomRows'));
+      if(active==='randomPanel')showPoolStorage();
       if(dirty.size)$('pendingChanges').textContent=Language.text('Changes remain pending until Save.');
       if(silenceRules.length){
         silenceRules.forEach((rule,i)=>$('silenceWindow').options[i].textContent=Language.text('Silence period')+' '+rule.id+' — '+(rule.label.trim()||Language.text('Not in use')));
@@ -429,7 +459,7 @@ const V9Editor=(()=>{
       if(browseRow.dataset.slot==='1')$('fallbackFolder').value=name.value;
       browseRow.querySelector('.poolReplace').hidden=false;
       message('');
-      pick(browseRow);mark('randomPanel');
+      pick(browseRow);mark('randomPanel');showPoolStorage();
     };
     $('addGenerator').addEventListener('click',event=>{
       if(!dirty.has('randomPanel'))return;
@@ -509,6 +539,7 @@ const V9Editor=(()=>{
       $('gridNav').hidden=!grids[panel];$('addGroup').hidden=$('deleteGroup').hidden=panel!=='groupsPanel';$('clearRule').hidden=panel!=='silencePanel';
       if(editable.includes(panel)&&!loaded.has(panel)){load(panel);loaded.add(panel);}
       if(panel==='randomPanel'){
+        showPoolStorage();
         const row=selection.get('randomRows');pick(row);row.scrollIntoView({block:'nearest'});
       }
       if(panel==='reportsPanel')showEmailPage(emailPage);

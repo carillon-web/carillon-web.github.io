@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "ब्राउज़र का अनुमानित स्टोरेज · {quota} में से {used} उपयोग में · {free} खाली",
+  "Storage estimate unavailable.": "स्टोरेज का अनुमान उपलब्ध नहीं है।",
+  "No recordings changed. Select fewer files or free up space.": "रिकॉर्डिंग में कोई बदलाव नहीं हुआ। कम फ़ाइलें चुनें या जगह खाली करें।",
   "Language": "भाषा",
   "Play time": "गाने का प्रारंभ समय",
   "Clock": "घड़ी",

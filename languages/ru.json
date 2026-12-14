@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Оценка хранилища браузера · {used} из {quota} · свободно {free}",
+  "Storage estimate unavailable.": "Не удалось оценить объём хранилища.",
+  "No recordings changed. Select fewer files or free up space.": "Записи не изменены. Выберите меньше файлов или освободите место.",
   "Language": "Язык",
   "Play time": "время начала песни",
   "Clock": "Часы",

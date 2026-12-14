@@ -1,7 +1,7 @@
 'use strict';
 var base = self.registration.scope;
 var prefix = 'carillon-windows-web:' + base + ':';
-var name = prefix + '22';
+var name = prefix + '23';
 var page = new URL('index.html', base).href;
 var chime = new URL('test-chime.mp3', base).href;
 var manifest = new URL('manifest.webmanifest', base).href;

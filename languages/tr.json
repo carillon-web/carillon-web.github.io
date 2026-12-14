@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Tahmini tarayıcı depolama alanı · {used} / {quota} · {free} boş",
+  "Storage estimate unavailable.": "Depolama alanı tahmini yapılamıyor.",
+  "No recordings changed. Select fewer files or free up space.": "Kayıtlar değişmedi. Daha az dosya seçin veya yer açın.",
   "Language": "Dil",
   "Play time": "Şarkının başlama zamanı",
   "Clock": "Saat",

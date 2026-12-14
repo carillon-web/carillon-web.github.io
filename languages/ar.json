@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "مساحة تخزين المتصفح التقديرية · {used} من {quota} · المتاح {free}",
+  "Storage estimate unavailable.": "تعذر تقدير مساحة التخزين.",
+  "No recordings changed. Select fewer files or free up space.": "لم تتغير التسجيلات. اختر ملفات أقل أو وفر مساحة تخزين.",
   "Language": "لغة",
   "Play time": "وقت بدء الأغنية",
   "Clock": "ساعة",

@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Εκτίμηση χώρου στο πρόγραμμα περιήγησης · {used} από {quota} · {free} διαθέσιμα",
+  "Storage estimate unavailable.": "Δεν υπάρχει εκτίμηση χώρου αποθήκευσης.",
+  "No recordings changed. Select fewer files or free up space.": "Οι ηχογραφήσεις δεν άλλαξαν. Επιλέξτε λιγότερα αρχεία ή ελευθερώστε χώρο.",
   "Language": "Γλώσσα",
   "Play time": "Ώρα έναρξης τραγουδιού",
   "Clock": "Ρολόι",

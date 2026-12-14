@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Odhad úložiště prohlížeče · {used} z {quota} · volné místo {free}",
+  "Storage estimate unavailable.": "Odhad úložiště není k dispozici.",
+  "No recordings changed. Select fewer files or free up space.": "Nahrávky se nezměnily. Vyberte méně souborů nebo uvolněte místo.",
   "Language": "Jazyk",
   "Play time": "Čas začátku skladby",
   "Clock": "Hodiny",

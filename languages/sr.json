@@ -1,4 +1,7 @@
 {
+  "Estimated browser storage · {used} / {quota} · {free} available": "Процена простора у прегледачу · {used} од {quota} · слободно {free}",
+  "Storage estimate unavailable.": "Процена простора није доступна.",
+  "No recordings changed. Select fewer files or free up space.": "Снимци нису промењени. Изаберите мање датотека или ослободите простор.",
   "Language": "Језик",
   "Play time": "Време почетка песме",
   "Clock": "Сат",

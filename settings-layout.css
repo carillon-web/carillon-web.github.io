@@ -18,6 +18,9 @@
 #randomPanel {display:flex;flex-direction:column;min-height:0;}
 #randomPanel>p {flex:none;margin:0 0 .3rem;line-height:1.3;}
 #randomPanel #randomStatus {font-weight:600;}
+#randomPanel #poolStorage {display:flex;flex-wrap:wrap;gap:.15em 1.2em;font-size:.94rem;font-variant-numeric:tabular-nums;}
+#poolSelected:empty {display:none;}
+#poolStorage.tight #poolSelected {border-inline-start:4px solid var(--accent);padding-inline-start:.45em;}
 #randomPanel .randomTable {flex:1 1 auto;min-height:8rem;overflow:auto;margin:.35rem 0;scroll-padding-top:3rem;}
 #randomPanel .editGrid {table-layout:fixed;width:100%;}
 #randomPanel .editGrid th,#randomPanel .editGrid td {padding:.3rem;overflow-wrap:anywhere;}
