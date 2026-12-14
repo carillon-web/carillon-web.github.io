@@ -16,16 +16,27 @@
 #silenceEditor .hint {line-height:1.4;}
 #silenceEditor #clearRule {min-height:2.2em;}
 #randomPanel {display:flex;flex-direction:column;min-height:0;}
-#randomPanel>p {flex:none;margin:.35rem 0 .65rem;line-height:1.4;}
-#randomPanel .randomTable {flex:1 1 auto;max-height:calc(100dvh - 16rem);min-height:0;overflow:auto;margin:.4rem 0;}
+#randomPanel>p {flex:none;margin:0 0 .3rem;line-height:1.3;}
+#randomPanel #randomStatus {font-weight:600;}
+#randomPanel .randomTable {flex:1 1 auto;min-height:8rem;overflow:auto;margin:.35rem 0;scroll-padding-top:3rem;}
 #randomPanel .editGrid {table-layout:fixed;width:100%;}
 #randomPanel .editGrid th,#randomPanel .editGrid td {padding:.3rem;overflow-wrap:anywhere;}
-#randomPanel .editGrid th:first-child {width:10%;}
-#randomPanel .editGrid th:nth-child(2) {width:29%;}
-#randomPanel .editGrid th:nth-child(3) {width:23%;}
-#randomPanel .editGrid th:nth-child(4),#randomPanel .editGrid th:nth-child(5) {width:19%;}
-#randomPanel .editGrid input {min-width:0;width:100%;padding:.35em;}
-#randomPanel .editGrid button {max-width:100%;margin:.15rem 0;padding:.35em .5em;}
+#randomPanel .editGrid th:first-child {width:6%;}
+#randomPanel .editGrid th:nth-child(2) {width:30%;}
+#randomPanel .editGrid th:nth-child(3) {width:10%;}
+#randomPanel .editGrid th:nth-child(4) {width:28%;}
+#randomPanel .editGrid th:nth-child(n+5) {width:13%;}
+#randomPanel .editGrid :is(th,td):is(:first-child,:nth-child(3),:nth-child(5)[colspan]) {text-align:center;}
+#randomPanel .editGrid input[type=text] {min-width:0;width:100%;padding:.35em;}
+#randomPanel .editGrid button {max-width:100%;margin:0;padding:.35em .5em;}
+#randomRows .currentPool td:first-child {background:var(--ink);color:var(--surface);font-weight:bold;}
+#randomRows .poolButtons {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;}
+#randomRows .poolReplace {display:inline-flex;gap:.3rem;align-items:center;text-transform:none;font:inherit;}
+#randomRows .poolReady {font-variant-numeric:tabular-nums;}
+#overlay .dialog:has(#randomPanel:not([hidden])) #toolsMessage:not([hidden]) {
+  padding:.45rem .65rem;background:var(--card);border-inline-start:4px solid var(--accent);overflow-wrap:anywhere;
+  max-height:18vh;overflow:auto;
+}
 #randomPanel .randomActions {flex:none;display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;}
 #randomPanel .randomActions p {margin:0;}
 .dialog:has(>#helpPanel:not([hidden])) {width:min(86rem,97vw);}

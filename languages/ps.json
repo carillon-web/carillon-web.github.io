@@ -779,5 +779,11 @@
   "Exit full screen": "له بشپړې پردې ووځئ",
   "Expand playlist": "د سندرو لېست پراخ کړئ",
   "Show song schedule": "د سندرې مهالوېش وښایئ",
-  "Use iPad volume buttons": "د iPad د غږ تڼۍ وکاروئ"
+  "Use iPad volume buttons": "د iPad د غږ تڼۍ وکاروئ",
+  "Select folder": "پوښۍ وټاکئ",
+  "Replace": "بدلول",
+  "Replace the recordings in {folder} when you save?": "د خوندي کولو پر مهال د {folder} ثبت شوي غږونه بدل شي؟",
+  "Saving…": "خوندي کېږي…",
+  "No changes to save.": "د خوندي کولو لپاره بدلون نشته.",
+  "{folder} has no linked MP3s.": "له {folder} سره د MP3 هېڅ دوتنه نه ده تړل شوې."
 }

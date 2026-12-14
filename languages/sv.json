@@ -779,5 +779,11 @@
   "Exit full screen": "Avsluta helskärm",
   "Expand playlist": "Förstora spellistan",
   "Show song schedule": "Visa spelschemat för låten",
-  "Use iPad volume buttons": "Använd volymknapparna på iPad"
+  "Use iPad volume buttons": "Använd volymknapparna på iPad",
+  "Select folder": "Välj mapp",
+  "Replace": "Ersätt",
+  "Replace the recordings in {folder} when you save?": "Ersätt inspelningarna i {folder} när du sparar?",
+  "Saving…": "Sparar…",
+  "No changes to save.": "Det finns inga ändringar att spara.",
+  "{folder} has no linked MP3s.": "Inga MP3-filer är kopplade till {folder}."
 }

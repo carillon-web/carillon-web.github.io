@@ -779,5 +779,11 @@
   "Exit full screen": "Wyjdź z pełnego ekranu",
   "Expand playlist": "Powiększ listę odtwarzania",
   "Show song schedule": "Pokaż harmonogram utworu",
-  "Use iPad volume buttons": "Użyj przycisków głośności iPada"
+  "Use iPad volume buttons": "Użyj przycisków głośności iPada",
+  "Select folder": "Wybierz folder",
+  "Replace": "Zastąp",
+  "Replace the recordings in {folder} when you save?": "Zastąpić nagrania w folderze {folder} podczas zapisywania?",
+  "Saving…": "Zapisywanie…",
+  "No changes to save.": "Brak zmian do zapisania.",
+  "{folder} has no linked MP3s.": "Brak plików MP3 powiązanych z folderem {folder}."
 }

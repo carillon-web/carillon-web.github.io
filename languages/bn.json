@@ -779,5 +779,11 @@
   "Exit full screen": "পূর্ণ পর্দা থেকে বের হন",
   "Expand playlist": "প্লেলিস্ট বড় করুন",
   "Show song schedule": "গানের সময়সূচি দেখান",
-  "Use iPad volume buttons": "iPad-এর ভলিউম বোতাম ব্যবহার করুন"
+  "Use iPad volume buttons": "iPad-এর ভলিউম বোতাম ব্যবহার করুন",
+  "Select folder": "ফোল্ডার বাছুন",
+  "Replace": "প্রতিস্থাপন",
+  "Replace the recordings in {folder} when you save?": "সংরক্ষণের সময় {folder} ফোল্ডারের রেকর্ডিংগুলো প্রতিস্থাপন করবেন?",
+  "Saving…": "সংরক্ষণ করা হচ্ছে…",
+  "No changes to save.": "সংরক্ষণ করার মতো কোনো পরিবর্তন নেই।",
+  "{folder} has no linked MP3s.": "{folder} ফোল্ডারে কোনো MP3 সংযুক্ত নেই।"
 }

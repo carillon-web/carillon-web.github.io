@@ -779,5 +779,11 @@
   "Exit full screen": "Изађи из режима целог екрана",
   "Expand playlist": "Прошири плејлисту",
   "Show song schedule": "Прикажи распоред песме",
-  "Use iPad volume buttons": "Користите тастере за звук на iPad-у"
+  "Use iPad volume buttons": "Користите тастере за звук на iPad-у",
+  "Select folder": "Изабери фасциклу",
+  "Replace": "Замени",
+  "Replace the recordings in {folder} when you save?": "Заменити снимке у фасцикли {folder} приликом чувања?",
+  "Saving…": "Чување…",
+  "No changes to save.": "Нема измена за чување.",
+  "{folder} has no linked MP3s.": "Нема MP3 датотека повезаних са фасциклом {folder}."
 }

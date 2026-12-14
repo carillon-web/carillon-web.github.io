@@ -779,5 +779,11 @@
   "Exit full screen": "Thoát chế độ toàn màn hình",
   "Expand playlist": "Mở rộng danh sách phát",
   "Show song schedule": "Hiện lịch phát bài hát",
-  "Use iPad volume buttons": "Dùng nút âm lượng trên iPad"
+  "Use iPad volume buttons": "Dùng nút âm lượng trên iPad",
+  "Select folder": "Chọn thư mục",
+  "Replace": "Thay thế",
+  "Replace the recordings in {folder} when you save?": "Thay thế bản ghi trong {folder} khi lưu?",
+  "Saving…": "Đang lưu…",
+  "No changes to save.": "Không có thay đổi cần lưu.",
+  "{folder} has no linked MP3s.": "Không có tệp MP3 nào được liên kết với {folder}."
 }

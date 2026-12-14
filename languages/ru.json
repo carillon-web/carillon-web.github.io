@@ -779,5 +779,11 @@
   "Exit full screen": "Выйти из полноэкранного режима",
   "Expand playlist": "Увеличить плейлист",
   "Show song schedule": "Показать расписание песни",
-  "Use iPad volume buttons": "Используйте кнопки громкости iPad"
+  "Use iPad volume buttons": "Используйте кнопки громкости iPad",
+  "Select folder": "Выбрать папку",
+  "Replace": "Заменить",
+  "Replace the recordings in {folder} when you save?": "Заменить записи в папке {folder} при сохранении?",
+  "Saving…": "Сохранение…",
+  "No changes to save.": "Нет изменений для сохранения.",
+  "{folder} has no linked MP3s.": "С папкой {folder} не связано ни одного файла MP3."
 }

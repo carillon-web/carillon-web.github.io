@@ -779,5 +779,11 @@
   "Exit full screen": "ออกจากโหมดเต็มหน้าจอ",
   "Expand playlist": "ขยายเพลย์ลิสต์",
   "Show song schedule": "แสดงกำหนดการเล่นเพลง",
-  "Use iPad volume buttons": "ใช้ปุ่มปรับเสียงของ iPad"
+  "Use iPad volume buttons": "ใช้ปุ่มปรับเสียงของ iPad",
+  "Select folder": "เลือกโฟลเดอร์",
+  "Replace": "แทนที่",
+  "Replace the recordings in {folder} when you save?": "แทนที่ไฟล์เสียงใน {folder} เมื่อบันทึกหรือไม่",
+  "Saving…": "กำลังบันทึก…",
+  "No changes to save.": "ไม่มีการเปลี่ยนแปลงให้บันทึก",
+  "{folder} has no linked MP3s.": "ไม่มีไฟล์ MP3 ที่เชื่อมโยงกับ {folder}"
 }

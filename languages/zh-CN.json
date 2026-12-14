@@ -779,5 +779,11 @@
   "Exit full screen": "退出全屏",
   "Expand playlist": "放大播放列表",
   "Show song schedule": "显示歌曲播放计划",
-  "Use iPad volume buttons": "使用 iPad 音量键"
+  "Use iPad volume buttons": "使用 iPad 音量键",
+  "Select folder": "选择文件夹",
+  "Replace": "替换",
+  "Replace the recordings in {folder} when you save?": "保存时替换 {folder} 中的录音吗？",
+  "Saving…": "正在保存…",
+  "No changes to save.": "没有需要保存的更改。",
+  "{folder} has no linked MP3s.": "{folder} 未关联任何 MP3 文件。"
 }

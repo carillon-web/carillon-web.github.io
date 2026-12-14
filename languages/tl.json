@@ -779,5 +779,11 @@
   "Exit full screen": "Lumabas sa full screen",
   "Expand playlist": "Palakihin ang playlist",
   "Show song schedule": "Ipakita ang iskedyul ng kanta",
-  "Use iPad volume buttons": "Gamitin ang mga volume button ng iPad"
+  "Use iPad volume buttons": "Gamitin ang mga volume button ng iPad",
+  "Select folder": "Pumili ng folder",
+  "Replace": "Palitan",
+  "Replace the recordings in {folder} when you save?": "Palitan ang mga recording sa {folder} kapag nag-save?",
+  "Saving…": "Sine-save…",
+  "No changes to save.": "Walang pagbabagong ise-save.",
+  "{folder} has no linked MP3s.": "Walang naka-link na MP3 sa {folder}."
 }

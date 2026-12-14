@@ -779,5 +779,11 @@
   "Exit full screen": "Poistu koko näytön tilasta",
   "Expand playlist": "Suurenna soittolistaa",
   "Show song schedule": "Näytä kappaleen aikataulu",
-  "Use iPad volume buttons": "Säädä ääntä iPadin painikkeilla"
+  "Use iPad volume buttons": "Säädä ääntä iPadin painikkeilla",
+  "Select folder": "Valitse kansio",
+  "Replace": "Korvaa",
+  "Replace the recordings in {folder} when you save?": "Korvataanko kansion {folder} äänitteet tallennettaessa?",
+  "Saving…": "Tallennetaan…",
+  "No changes to save.": "Ei tallennettavia muutoksia.",
+  "{folder} has no linked MP3s.": "Kansioon {folder} ei ole linkitetty MP3-tiedostoja."
 }

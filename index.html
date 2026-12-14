@@ -95,7 +95,15 @@
 </div></div>
 </section>
 
-<section id="randomPanel" role="tabpanel" aria-labelledby="tab-randomPanel" hidden><p>Slot 1 is the fallback. Slots 2–7 repeat every year. The first matching slot wins. Scheduled recordings in the matching folder are reused automatically.</p><p id="randomStatus" role="status"></p><div class="gridScroll randomTable"><table class="editGrid"><thead><tr><th scope="col">Music selection</th><th scope="col">Collection / folder</th><th scope="col">Add recordings</th><th scope="col">From (month/day)</th><th scope="col">Until (month/day)</th></tr></thead><tbody id="randomRows"></tbody></table></div><input hidden id="poolFiles" type="file" multiple accept=".mp3,audio/mpeg"><div class="randomActions"><p id="poolCount"></p><button id="addGenerator">Add Random Music Generator to playlist</button></div></section>
+<section id="randomPanel" role="tabpanel" aria-labelledby="tab-randomPanel" hidden>
+<p>Slot 1 is the fallback. Slots 2–7 repeat every year. The first matching slot wins. Scheduled recordings in the matching folder are reused automatically.</p>
+<p id="randomStatus" role="status"></p>
+<div class="gridScroll randomTable"><table class="editGrid"><thead><tr><th scope="col">Slot</th><th scope="col">Collection / folder</th><th scope="col">linked MP3s</th><th scope="col">Add recordings</th><th scope="col">From (month/day)</th><th scope="col">Until (month/day)</th></tr></thead><tbody id="randomRows"></tbody></table></div>
+<template id="poolControls"><div class="poolButtons"><button type="button" class="poolAdd" data-caption="Add files"></button><button type="button" class="poolChoose" data-caption="Select folder"></button><label class="poolReplace" hidden><input type="checkbox"><span data-caption="Replace"></span></label></div></template>
+<input hidden id="poolFiles" type="file" multiple accept=".mp3,audio/mpeg">
+<input hidden id="poolFolder" type="file" multiple webkitdirectory>
+<div class="randomActions"><p id="poolCount" role="status"></p><button id="addGenerator">Add Random Music Generator to playlist</button></div>
+</section>
 <section id="reportsPanel" role="tabpanel" aria-labelledby="tab-reportsPanel" hidden>
 <div id="emailFields" class="emailPages">
 <section id="emailHomePage" data-email-page="home" aria-labelledby="emailHomeTitle">

@@ -779,5 +779,11 @@
   "Exit full screen": "پوری اسکرین سے باہر نکلیں",
   "Expand playlist": "پلے لسٹ بڑی کریں",
   "Show song schedule": "گانے کا شیڈول دکھائیں",
-  "Use iPad volume buttons": "iPad کے والیوم بٹن استعمال کریں"
+  "Use iPad volume buttons": "iPad کے والیوم بٹن استعمال کریں",
+  "Select folder": "فولڈر منتخب کریں",
+  "Replace": "تبدیل کریں",
+  "Replace the recordings in {folder} when you save?": "محفوظ کرتے وقت {folder} کی ریکارڈنگز تبدیل کریں؟",
+  "Saving…": "محفوظ کیا جا رہا ہے…",
+  "No changes to save.": "محفوظ کرنے کے لیے کوئی تبدیلی نہیں ہے۔",
+  "{folder} has no linked MP3s.": "{folder} سے کوئی MP3 فائل منسلک نہیں ہے۔"
 }

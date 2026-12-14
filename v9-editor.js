@@ -34,7 +34,7 @@ const V9Editor=(()=>{
   function init(api,refreshReport){
     const dirty=new Set(),loaded=new Set(),pendingFiles=new Map(),selection=new Map();
     let active='',style=0,locked=false,browseRow=null,emailPage='home',senderDirty=false,senderConfig=null,senderBusy=false;
-    let silenceRules=[],silenceIndex=0;
+    let silenceRules=[],silenceIndex=0,saving=false;
     const message=(text,attention=false)=>{
       const notice=$('toolsMessage');notice.textContent=Language.text(text);notice.hidden=!text;
       notice.setAttribute('role',attention?'alert':'status');
@@ -42,7 +42,7 @@ const V9Editor=(()=>{
     };
     function mark(panel){dirty.add(panel);$('pendingChanges').textContent=Language.text('Changes remain pending until Save.');}
     function begin(){
-      dirty.clear();loaded.clear();selection.clear();pendingFiles.clear();$('pendingChanges').textContent='';
+      dirty.clear();loaded.clear();selection.clear();pendingFiles.clear();browseRow=null;$('pendingChanges').textContent='';
       silenceRules=[];
       $('pendingClose').hidden=true;$('adminFooter').hidden=false;$('composeInfo').textContent='';$('reportPreview').open=false;
       senderDirty=false;senderConfig=null;
@@ -54,8 +54,9 @@ const V9Editor=(()=>{
       for(const r of body.rows)r.classList.toggle('selected',r===row);
       selection.set(body.id,row);
       if(body.id==='randomRows'){
-        const folder=val(row,'folder'),files=pendingFiles.get(row);
-        $('poolCount').textContent=api.poolKeys(folder).length+' '+Language.text('linked MP3s')+(files?' · '+files.length+' '+Language.text('selected for Save'):'');
+        const count=api.poolKeys(val(row,'folder')).length,files=pendingFiles.get(row);
+        row.querySelector('.poolReady').textContent=count;
+        $('poolCount').textContent=Language.text('Slot')+' '+row.dataset.slot+' · '+count+' '+Language.text('linked MP3s')+(files?' · '+files.length+' '+Language.text('selected for Save'):'');
       }
     }
     function addRow(body){const row=body.insertRow();row.onclick=row.onfocusin=()=>pick(row);return row;}
@@ -68,9 +69,16 @@ const V9Editor=(()=>{
     function randomRow(i,r){
       const row=addRow($('randomRows'));row.dataset.slot=i;cell(row,String(i));
       field(row,'folder','Music directory','text',r.folder).maxLength=150;
-      const button=document.createElement('button');button.textContent=Language.text('Browse…');
-      button.onclick=()=>{browseRow=row;$('poolFiles').click();};cell(row,button);
-      field(row,'start','From month/day','text',monthDay(r.start));field(row,'end','Until month/day','text',monthDay(r.end));
+      const ready=row.insertCell();ready.className='poolReady';ready.textContent=api.poolKeys(r.folder).length;
+      const controls=$('poolControls').content.firstElementChild.cloneNode(true);
+      for(const label of controls.querySelectorAll('[data-caption]'))label.textContent=Language.text(label.dataset.caption);
+      controls.querySelector('.poolAdd').onclick=()=>{browseRow=row;$('poolFiles').click();};
+      const choose=controls.querySelector('.poolChoose');
+      choose.hidden=!('webkitdirectory' in $('poolFolder'));
+      choose.onclick=()=>{browseRow=row;$('poolFolder').click();};
+      cell(row,controls);
+      if(i===1){const fallback=row.insertCell();fallback.colSpan=2;fallback.dataset.caption='(system fallback)';fallback.textContent=Language.text(fallback.dataset.caption);}
+      else{field(row,'start','From month/day','text',monthDay(r.start));field(row,'end','Until month/day','text',monthDay(r.end));}
     }
     function captureSilence(){
       const rule=silenceRules[silenceIndex];if(!rule)return;
@@ -97,7 +105,9 @@ const V9Editor=(()=>{
     function load(panel){
       const plan=api.plan();
       if(panel==='systemPanel'){
-        $('orgName').value=plan.name;$('fallbackFolder').value=plan.fallbackFolder||'';$('logPlayback').checked=plan.logging!==false;
+        $('orgName').value=plan.name;
+        $('fallbackFolder').value=loaded.has('randomPanel')?val($('randomRows').rows[0],'folder'):plan.rotation?.find(r=>Number(r.slot)===1)?.folder||plan.fallbackFolder||'';
+        $('logPlayback').checked=plan.logging!==false;
         const s=plan.special||{};$('specialOn').checked=!!Number(s.silence_enabled);
         for(const id of dates)$(id).value=id.endsWith('time')?BellSchedule.timeValue(s[id]):ChurchDatabase.dateValue(s[id]);
       }
@@ -123,7 +133,14 @@ const V9Editor=(()=>{
       const body=$(grids[panel]);if(!body)return;
       body.replaceChildren();
       if(panel==='groupsPanel')for(const g of plan.groups||[])groupRow(g);
-      if(panel==='randomPanel')for(let i=1;i<=7;i++)randomRow(i,(plan.rotation||[]).find(r=>Number(r.slot)===i)||{folder:i===1?plan.fallbackFolder:''});
+      if(panel==='randomPanel'){
+        for(let i=1;i<=7;i++){
+          const slot=plan.rotation?.find(r=>Number(r.slot)===i)||{};
+          randomRow(i,i===1?{folder:loaded.has('systemPanel')?$('fallbackFolder').value:slot.folder||plan.fallbackFolder||''}:slot);
+        }
+        const current=body.rows[Number(api.randomCollection(new Date()).row.slot)-1]||body.rows[0];
+        current.classList.add('currentPool');pick(current);return;
+      }
       if(body.rows.length)pick(body.rows[0]);
     }
     function collect(changes=dirty){
@@ -131,6 +148,7 @@ const V9Editor=(()=>{
       if(changes.has('systemPanel')){
         next.name=$('orgName').value.trim();if(!next.name)throw Error('Enter an organization name.');
         next.logging=$('logPlayback').checked;next.fallbackFolder=$('fallbackFolder').value.trim();
+        if(plan.rotation?.some(r=>Number(r.slot)===1))next.rotation=plan.rotation.map(r=>Number(r.slot)===1?{...r,folder:next.fallbackFolder}:r);
         const s={...plan.special,silence_enabled:Number($('specialOn').checked)};
         for(const k of dates)s[k]=$(k).value;
         if(s.holy_thu_begin&&s.holy_sat_end&&s.holy_thu_begin>s.holy_sat_end)throw Error('Holy Thursday must precede Holy Saturday.');
@@ -158,11 +176,16 @@ const V9Editor=(()=>{
         next.songs=ChurchCalendar.sync(next).songs;
       }
       if(changes.has('randomPanel'))next.rotation=Array.from($('randomRows').rows,row=>{
-        const start=annual(val(row,'start')),end=annual(val(row,'end')),folder=val(row,'folder');
-        if(Number(row.dataset.slot)>1&&Boolean(start)!==Boolean(end))throw Error('Enter both From and Until for a seasonal override.');
-        if(Number(row.dataset.slot)>1&&folder&&(!start||!end))throw Error(Language.text('Enter From and Until dates for {folder} so its season can be selected.',{folder}));
-        if(Number(row.dataset.slot)>1&&(start||end)&&!folder)throw Error('Enter a collection name for the seasonal dates.');
+        const folder=val(row,'folder');
         if(pendingFiles.has(row)&&!folder)throw Error('Enter a collection name for the selected MP3s.');
+        if(row.dataset.slot==='1'){
+          next.fallbackFolder=folder;
+          return {...plan.rotation?.find(r=>Number(r.slot)===1),slot:1,folder};
+        }
+        const start=annual(val(row,'start')),end=annual(val(row,'end'));
+        if(Boolean(start)!==Boolean(end))throw Error('Enter both From and Until for a seasonal override.');
+        if(folder&&(!start||!end))throw Error(Language.text('Enter From and Until dates for {folder} so its season can be selected.',{folder}));
+        if((start||end)&&!folder)throw Error('Enter a collection name for the seasonal dates.');
         return {slot:Number(row.dataset.slot),folder,start,end};
       });
       if(changes.has('silencePanel')){
@@ -177,31 +200,43 @@ const V9Editor=(()=>{
       return next;
     }
     async function commit(onlyPanel){
+      if(saving)return false;
       if(senderBusy){message('Wait for the sending-account request to finish before saving other settings.',true);return false;}
       if(senderDirty&&(!onlyPanel||onlyPanel==='reportsPanel'))return saveSender();
       const changes=onlyPanel?new Set(dirty.has(onlyPanel)?[onlyPanel]:[]):new Set(dirty);
-      if(!changes.size)return true;
-      const savedEmailPage=emailPage;
-      try{const next=collect(changes);const saved=await api.edit(async()=>{
-        const notes=[];
-        if(changes.has('randomPanel'))for(const [row,files] of pendingFiles){notes.push(await api.addPool(val(row,'folder'),files));}
-        await api.save(next,false,'Administration settings saved: '+[...changes].map(panel=>logNames[panel]||panel).join(', ')+'.');
-        await api.email.show().catch(error=>{$('emailDeliveryStatus').textContent=Language.text(error.message);});
-        if(onlyPanel){
-          for(const panel of changes){dirty.delete(panel);loaded.delete(panel);}
-          $('pendingChanges').textContent=dirty.size?Language.text('Changes remain pending until Save.'):'';
-          $('pendingClose').hidden=true;$('adminFooter').hidden=false;open(active);
-        }else{begin();open(active);if(active==='reportsPanel')showEmailPage(savedEmailPage);}
-        message([Language.text('Administration settings saved.'),...notes].join(' '));return true;
-      });
+      if(!changes.size){if(active==='randomPanel')message('No changes to save.');return true;}
+      const savedEmailPage=emailPage,slot=selection.get('randomRows')?.dataset.slot;
+      try{
+        const next=collect(changes),pools=[];
+        if(changes.has('randomPanel'))for(const [row,files] of pendingFiles){
+          const folder=val(row,'folder'),replace=row.querySelector('.poolReplace input').checked;
+          if(replace&&!confirm(Language.text('Replace the recordings in {folder} when you save?',{folder})))return false;
+          pools.push({slot:Number(row.dataset.slot),folder,files,replace});
+        }
+        saving=true;message('Saving…');
+        const saved=await api.edit(async()=>{
+          const count=await api.save(next,false,'Administration settings saved: '+[...changes].map(panel=>logNames[panel]||panel).join(', ')+'.',pools);
+          await api.email.show().catch(error=>{$('emailDeliveryStatus').textContent=Language.text(error.message);});
+          if(onlyPanel){
+            for(const panel of changes){dirty.delete(panel);loaded.delete(panel);}
+            $('pendingChanges').textContent=dirty.size?Language.text('Changes remain pending until Save.'):'';
+            $('pendingClose').hidden=true;$('adminFooter').hidden=false;open(active);
+          }else{begin();open(active);if(active==='reportsPanel')showEmailPage(savedEmailPage);}
+          if(active==='randomPanel'&&slot){
+            const row=$('randomRows').rows[Number(slot)-1];pick(row);row.scrollIntoView({block:'nearest'});
+          }
+          message(Language.text('Administration settings saved.')+(count?' '+Language.text('{count} recordings kept.',{count}):''));return true;
+        });
         if(!saved){message('Settings were not saved. Finish or cancel the unsaved song edits, then try again.',true);return false;}
         return true;
       }catch(error){message(error.message,true);return false;}
+      finally{saving=false;}
     }
     $('saveAndClose').onclick=async()=>{if(await commit())$('closePanel').click();};
-    $('discardAndClose').onclick=()=>{if(senderBusy)return;begin();$('closePanel').click();};
+    $('discardAndClose').onclick=()=>{if(senderBusy||saving)return;begin();$('closePanel').click();};
     $('keepEditing').onclick=()=>{$('pendingClose').hidden=true;$('adminFooter').hidden=false;$('saveAdmin').focus();};
     function canClose(){
+      if(saving)return false;
       if(senderBusy){message('Wait for the sending-account request to finish before leaving this page.',true);return false;}
       if(!dirty.size&&!senderDirty){clearSender();return true;}
       $('pendingClose').hidden=false;$('adminFooter').hidden=true;$('keepEditing').focus();return false;
@@ -212,6 +247,7 @@ const V9Editor=(()=>{
       if($('sender_replace_password'))$('sender_replace_password').checked=false;
     }
     function canNavigate(panel){
+      if(saving)return false;
       if(senderBusy){message('Wait for the sending-account request to finish before leaving this page.',true);return false;}
       if(active==='reportsPanel'&&emailPage==='sender'&&panel!=='reportsPanel'){
         if(senderDirty&&!confirm(Language.text('Discard the unsaved sending-account changes and open the other Administration tab?')))return false;
@@ -338,11 +374,11 @@ const V9Editor=(()=>{
     document.addEventListener('app-language',()=>{
       for(const b of $('handGallery').children)b.querySelector('span').textContent=Language.text(BellClock.names[b.value]);
       if(loaded.has('handsPanel'))$('handName').textContent=Language.text(BellClock.names[style]);
-      for(const input of document.querySelectorAll('#groupRows [data-caption],#randomRows [data-caption]')){
+      for(const input of document.querySelectorAll('#groupRows input[data-caption],#randomRows input[data-caption]')){
         const slot=input.dataset.key==='folder'?' '+input.closest('tr').dataset.slot:'';
         input.setAttribute('aria-label',Language.text(input.dataset.caption)+slot);
       }
-      for(const b of $('randomRows').querySelectorAll('button'))b.textContent=Language.text('Browse…');
+      for(const label of $('randomRows').querySelectorAll('[data-caption]:not(input)'))label.textContent=Language.text(label.dataset.caption);
       if(selection.has('randomRows'))pick(selection.get('randomRows'));
       if(dirty.size)$('pendingChanges').textContent=Language.text('Changes remain pending until Save.');
       if(silenceRules.length){
@@ -352,7 +388,18 @@ const V9Editor=(()=>{
     });
     for(const panel of editable){
       $(panel).addEventListener('input',e=>{
-        if(e.target.closest('#reportPreview')||e.target.id==='silenceWindow')return;
+        if(e.target.closest('#reportPreview')||e.target.id==='silenceWindow'||e.target.type==='file')return;
+        if(panel==='randomPanel'){
+          message('');
+          if(e.target.dataset.key==='folder'){
+            const row=e.target.closest('tr');pick(row);
+            if(row.dataset.slot==='1')$('fallbackFolder').value=e.target.value;
+          }
+        }
+        if(e.target.id==='fallbackFolder'&&loaded.has('randomPanel')){
+          const row=$('randomRows').rows[0];row.querySelector('[data-key=folder]').value=e.target.value;
+          row.querySelector('.poolReady').textContent=api.poolKeys(e.target.value.trim()).length;
+        }
         if(panel==='reportsPanel'){
           if(e.target.closest('#emailSenderPage')){if(e.target.id!=='sender_owner_key')senderDirty=true;return;}
           if(['emailTestSource','emailTestKind'].includes(e.target.id))return;
@@ -365,12 +412,29 @@ const V9Editor=(()=>{
     for(const button of $('silenceEditor').querySelectorAll('[data-silence-day]'))button.onclick=()=>{
       button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));captureSilence();mark('silencePanel');
     };
-    $('poolFiles').onchange=e=>{
-      const files=Array.from(e.target.files);e.target.value='';if(!files.length||!browseRow)return;
-      pendingFiles.set(browseRow,files);const name=browseRow.querySelector('[data-key=folder]');
-      if(!name.value.trim())name.value='Slot '+browseRow.dataset.slot;
+    $('poolFolder').onchange=$('poolFiles').onchange=e=>{
+      const files=Array.from(e.target.files);e.target.value='';if(!files.length||!browseRow||locked)return;
+      if(e.target.id==='poolFolder'&&!files.some(file=>file.webkitRelativePath)){
+        message('The browser returned individual files instead of a folder. No recordings were changed.',true);return;
+      }
+      const mp3s=files.filter(file=>/\.mp3$/i.test(file.name));
+      if(!mp3s.length){message('No MP3 files were found in that selection.',true);return;}
+      const empty=mp3s.find(file=>!file.size);
+      if(empty){message(empty.name+' — '+Language.text('Choose an MP3 recording.'),true);return;}
+      const pending=pendingFiles.get(browseRow)||[];
+      const combined=new Map([...pending,...mp3s].map(file=>[JSON.stringify([file.webkitRelativePath||file.name,file.size,file.lastModified]),file]));
+      pendingFiles.set(browseRow,[...combined.values()]);
+      const name=browseRow.querySelector('[data-key=folder]');
+      if(!name.value.trim())name.value=mp3s[0].webkitRelativePath?.split('/')[0]||Language.text('Slot')+' '+browseRow.dataset.slot;
+      if(browseRow.dataset.slot==='1')$('fallbackFolder').value=name.value;
+      browseRow.querySelector('.poolReplace').hidden=false;
+      message('');
       pick(browseRow);mark('randomPanel');
     };
+    $('addGenerator').addEventListener('click',event=>{
+      if(!dirty.has('randomPanel'))return;
+      event.stopImmediatePropagation();message('Changes remain pending until Save.',true);$('saveAdmin').focus();
+    },true);
     $('addGroup').onclick=()=>{const r=groupRow();r.querySelector('input').focus();pick(r);mark('groupsPanel');};
     $('deleteGroup').onclick=()=>{
       const r=selection.get('groupRows');if(!r||!confirm(Language.text('Delete the selected group? Playlist songs are retained.')))return;
@@ -444,6 +508,9 @@ const V9Editor=(()=>{
       $('saveAdmin').hidden=$('cancelAdmin').hidden=!isAdmin;
       $('gridNav').hidden=!grids[panel];$('addGroup').hidden=$('deleteGroup').hidden=panel!=='groupsPanel';$('clearRule').hidden=panel!=='silencePanel';
       if(editable.includes(panel)&&!loaded.has(panel)){load(panel);loaded.add(panel);}
+      if(panel==='randomPanel'){
+        const row=selection.get('randomRows');pick(row);row.scrollIntoView({block:'nearest'});
+      }
       if(panel==='reportsPanel')showEmailPage(emailPage);
       lock(locked);
     }

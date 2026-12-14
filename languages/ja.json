@@ -779,5 +779,11 @@
   "Exit full screen": "全画面表示を終了",
   "Expand playlist": "プレイリストを拡大",
   "Show song schedule": "曲の再生スケジュールを表示",
-  "Use iPad volume buttons": "iPadの音量ボタンで調整"
+  "Use iPad volume buttons": "iPadの音量ボタンで調整",
+  "Select folder": "フォルダを選択",
+  "Replace": "置き換える",
+  "Replace the recordings in {folder} when you save?": "保存時に「{folder}」の録音を置き換えますか？",
+  "Saving…": "保存中…",
+  "No changes to save.": "保存する変更はありません。",
+  "{folder} has no linked MP3s.": "「{folder}」にリンクされた MP3 はありません。"
 }

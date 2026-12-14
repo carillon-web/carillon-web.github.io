@@ -779,5 +779,11 @@
   "Exit full screen": "Kilépés a teljes képernyőből",
   "Expand playlist": "Lejátszási lista nagyítása",
   "Show song schedule": "A dal ütemezésének megjelenítése",
-  "Use iPad volume buttons": "Használja az iPad hangerőgombjait"
+  "Use iPad volume buttons": "Használja az iPad hangerőgombjait",
+  "Select folder": "Mappa kiválasztása",
+  "Replace": "Csere",
+  "Replace the recordings in {folder} when you save?": "Lecseréli a(z) {folder} mappa felvételeit mentéskor?",
+  "Saving…": "Mentés…",
+  "No changes to save.": "Nincs mentendő módosítás.",
+  "{folder} has no linked MP3s.": "A(z) {folder} mappához nincs MP3-fájl társítva."
 }

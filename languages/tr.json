@@ -779,5 +779,11 @@
   "Exit full screen": "Tam ekrandan çık",
   "Expand playlist": "Çalma listesini genişlet",
   "Show song schedule": "Şarkı programını göster",
-  "Use iPad volume buttons": "iPad’in ses düğmelerini kullanın"
+  "Use iPad volume buttons": "iPad’in ses düğmelerini kullanın",
+  "Select folder": "Klasör seç",
+  "Replace": "Değiştir",
+  "Replace the recordings in {folder} when you save?": "Kaydederken {folder} klasöründeki kayıtlar değiştirilsin mi?",
+  "Saving…": "Kaydediliyor…",
+  "No changes to save.": "Kaydedilecek değişiklik yok.",
+  "{folder} has no linked MP3s.": "{folder} klasörüne bağlı MP3 dosyası yok."
 }

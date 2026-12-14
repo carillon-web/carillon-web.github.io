@@ -779,5 +779,11 @@
   "Exit full screen": "خروج از حالت تمام‌صفحه",
   "Expand playlist": "بزرگ کردن فهرست پخش",
   "Show song schedule": "نمایش برنامهٔ پخش آهنگ",
-  "Use iPad volume buttons": "از دکمه‌های صدای iPad استفاده کنید"
+  "Use iPad volume buttons": "از دکمه‌های صدای iPad استفاده کنید",
+  "Select folder": "انتخاب پوشه",
+  "Replace": "جایگزینی",
+  "Replace the recordings in {folder} when you save?": "هنگام ذخیره، ضبط‌های موجود در {folder} جایگزین شوند؟",
+  "Saving…": "در حال ذخیره…",
+  "No changes to save.": "تغییری برای ذخیره وجود ندارد.",
+  "{folder} has no linked MP3s.": "هیچ فایل MP3 به {folder} پیوند داده نشده است."
 }

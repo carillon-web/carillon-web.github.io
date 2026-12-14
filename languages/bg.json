@@ -779,5 +779,11 @@
   "Exit full screen": "Изход от цял екран",
   "Expand playlist": "Разшири плейлиста",
   "Show song schedule": "Покажи графика на песента",
-  "Use iPad volume buttons": "Използвай бутоните за звук на iPad"
+  "Use iPad volume buttons": "Използвай бутоните за звук на iPad",
+  "Select folder": "Избор на папка",
+  "Replace": "Замяна",
+  "Replace the recordings in {folder} when you save?": "Да се заменят ли записите в {folder} при запазване?",
+  "Saving…": "Запазване…",
+  "No changes to save.": "Няма промени за запазване.",
+  "{folder} has no linked MP3s.": "В {folder} няма свързани MP3 файлове."
 }

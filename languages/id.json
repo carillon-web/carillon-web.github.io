@@ -779,5 +779,11 @@
   "Exit full screen": "Keluar dari layar penuh",
   "Expand playlist": "Perbesar daftar putar",
   "Show song schedule": "Tampilkan jadwal lagu",
-  "Use iPad volume buttons": "Gunakan tombol volume iPad"
+  "Use iPad volume buttons": "Gunakan tombol volume iPad",
+  "Select folder": "Pilih folder",
+  "Replace": "Ganti",
+  "Replace the recordings in {folder} when you save?": "Ganti rekaman di {folder} saat menyimpan?",
+  "Saving…": "Menyimpan…",
+  "No changes to save.": "Tidak ada perubahan untuk disimpan.",
+  "{folder} has no linked MP3s.": "Tidak ada berkas MP3 yang ditautkan ke {folder}."
 }

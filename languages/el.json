@@ -779,5 +779,11 @@
   "Exit full screen": "Έξοδος από πλήρη οθόνη",
   "Expand playlist": "Μεγέθυνση λίστας αναπαραγωγής",
   "Show song schedule": "Εμφάνιση προγράμματος τραγουδιού",
-  "Use iPad volume buttons": "Χρησιμοποιήστε τα κουμπιά έντασης του iPad"
+  "Use iPad volume buttons": "Χρησιμοποιήστε τα κουμπιά έντασης του iPad",
+  "Select folder": "Επιλογή φακέλου",
+  "Replace": "Αντικατάσταση",
+  "Replace the recordings in {folder} when you save?": "Να αντικατασταθούν οι ηχογραφήσεις του φακέλου {folder} κατά την αποθήκευση;",
+  "Saving…": "Αποθήκευση…",
+  "No changes to save.": "Δεν υπάρχουν αλλαγές για αποθήκευση.",
+  "{folder} has no linked MP3s.": "Δεν έχουν συνδεθεί αρχεία MP3 με τον φάκελο {folder}."
 }

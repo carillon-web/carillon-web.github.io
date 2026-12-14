@@ -779,5 +779,11 @@
   "Exit full screen": "पूरी स्क्रीन से बाहर निकलें",
   "Expand playlist": "प्लेलिस्ट बड़ी करें",
   "Show song schedule": "गाने की समय-सारणी दिखाएँ",
-  "Use iPad volume buttons": "iPad के वॉल्यूम बटन दबाएँ"
+  "Use iPad volume buttons": "iPad के वॉल्यूम बटन दबाएँ",
+  "Select folder": "फ़ोल्डर चुनें",
+  "Replace": "बदलें",
+  "Replace the recordings in {folder} when you save?": "सहेजते समय {folder} की रिकॉर्डिंग बदलें?",
+  "Saving…": "सहेजा जा रहा है…",
+  "No changes to save.": "सहेजने के लिए कोई बदलाव नहीं है।",
+  "{folder} has no linked MP3s.": "{folder} में कोई MP3 फ़ाइल लिंक नहीं है।"
 }

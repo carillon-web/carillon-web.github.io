@@ -779,5 +779,11 @@
   "Exit full screen": "전체 화면 종료",
   "Expand playlist": "재생 목록 확대",
   "Show song schedule": "곡 재생 일정 표시",
-  "Use iPad volume buttons": "iPad 음량 버튼으로 조절하세요"
+  "Use iPad volume buttons": "iPad 음량 버튼으로 조절하세요",
+  "Select folder": "폴더 선택",
+  "Replace": "교체",
+  "Replace the recordings in {folder} when you save?": "저장할 때 {folder}의 녹음 파일을 교체할까요?",
+  "Saving…": "저장 중…",
+  "No changes to save.": "저장할 변경 사항이 없습니다.",
+  "{folder} has no linked MP3s.": "{folder}에 연결된 MP3 파일이 없습니다."
 }

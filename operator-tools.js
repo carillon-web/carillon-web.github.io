@@ -15,7 +15,10 @@ const OperatorTools=(()=>{
       return start<=end?day>=start&&day<=end:day>=start||day<=end;
     });
     if(matched)return matched;
-    const first=slots.find(r=>Number(r.slot)===1);
+    return fallbackSlot(plan);
+  }
+  function fallbackSlot(plan){
+    const first=(plan.rotation||[]).find(r=>Number(r.slot)===1);
     return first?.folder?first:{slot:1,folder:plan.fallbackFolder||''};
   }
   function init(api){
@@ -32,11 +35,15 @@ const OperatorTools=(()=>{
     function draw(){
       if(!$('overlay').hidden&&!$('clockPanel').hidden)BellClock.draw($('clockFace'),get().handStyle||0,new Date());
       if(!$('overlay').hidden&&!$('randomPanel').hidden){
-        const row=activeSlot(get(),new Date()),count=api.poolKeys(row.folder).length;
-        const text=Language.text('Active today: {folder} (slot {slot}).',{folder:row.folder||Language.text('No collection configured'),slot:row.slot})+' '+
+        const {row,keys,emptySeason}=api.randomCollection(new Date()),count=keys.length;
+        const text=(emptySeason?Language.text('{folder} has no linked MP3s.',{folder:emptySeason.folder})+' ':'')+
+          Language.text('Active today: {folder} (slot {slot}).',{folder:row.folder||Language.text('No collection configured'),slot:row.slot})+' '+
           Language.text(count===1?'{count} recording ready.':'{count} recordings ready.',{count})+
           (count?'':' '+Language.text('Choose MP3s for this collection, or link its scheduled recordings.'));
-        if(text!==lastRandomStatus){$('randomStatus').textContent=text;lastRandomStatus=text;}
+        if(text!==lastRandomStatus){
+          $('randomStatus').textContent=text;lastRandomStatus=text;
+          for(const line of $('randomRows').rows)line.classList.toggle('currentPool',Number(line.dataset.slot)===Number(row.slot));
+        }
       }
     }
     document.addEventListener('app-language',draw);
@@ -46,5 +53,5 @@ const OperatorTools=(()=>{
     }
     return {open,draw,lock:editor.lock,begin:editor.begin,prepareFontCheck:editor.prepareFontCheck,canClose:editor.canClose,pending:editor.pending,emailBusy:editor.emailBusy,canNavigate:editor.canNavigate};
   }
-  return {init,activeSlot,randomSong};
+  return {init,activeSlot,fallbackSlot,randomSong};
 })();

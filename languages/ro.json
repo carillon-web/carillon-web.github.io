@@ -779,5 +779,11 @@
   "Exit full screen": "Ieși din modul ecran complet",
   "Expand playlist": "Mărește lista de redare",
   "Show song schedule": "Arată programul melodiei",
-  "Use iPad volume buttons": "Folosește butoanele de volum de pe iPad"
+  "Use iPad volume buttons": "Folosește butoanele de volum de pe iPad",
+  "Select folder": "Alege dosarul",
+  "Replace": "Înlocuiește",
+  "Replace the recordings in {folder} when you save?": "Înlocuiți înregistrările din {folder} la salvare?",
+  "Saving…": "Se salvează…",
+  "No changes to save.": "Nu există modificări de salvat.",
+  "{folder} has no linked MP3s.": "Nu există fișiere MP3 asociate cu {folder}."
 }

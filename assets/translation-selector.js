@@ -120,7 +120,11 @@ const Language=(()=>{
         const match=pattern.exec(source);
         if(match)return translate(key,{[field]:match[1]});
       }
-      let match=/^Stopped (.+) during silence: (.+)$/.exec(source);
+      let match=/^Scheduled playback time (\d\d:\d\d:\d\d) · (\d+) ms after scheduled time$/.exec(source);
+      if(match)return translate('Scheduled playback time')+' '+match[1]+' · '+match[2]+' '+translate('ms after scheduled time');
+      match=/^(Add MP3s to the active Random music collection\.) Active random collection: (.+)\.$/.exec(source);
+      if(match)return translate(match[1])+' '+translate('Active random collection: {folder}.',{folder:match[2]==='(not configured)'?translate(match[2]):match[2]});
+      match=/^Stopped (.+) during silence: (.+)$/.exec(source);
       if(match)return translate('Stopped {song} during silence: {reason}',{song:match[1],reason:match[2]});
       match=/^Administration settings saved: (.+)\.$/.exec(source);
       if(match)return translate('Administration settings saved: {panels}.',{panels:match[1].split(', ').map(key=>translate(key)).join(', ')});

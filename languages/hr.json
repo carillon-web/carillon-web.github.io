@@ -779,5 +779,11 @@
   "Exit full screen": "Izađi iz cijelog zaslona",
   "Expand playlist": "Proširi popis za reprodukciju",
   "Show song schedule": "Prikaži raspored pjesme",
-  "Use iPad volume buttons": "Koristi tipke za glasnoću na iPadu"
+  "Use iPad volume buttons": "Koristi tipke za glasnoću na iPadu",
+  "Select folder": "Odaberi mapu",
+  "Replace": "Zamijeni",
+  "Replace the recordings in {folder} when you save?": "Zamijeniti snimke u mapi {folder} pri spremanju?",
+  "Saving…": "Spremanje…",
+  "No changes to save.": "Nema promjena za spremanje.",
+  "{folder} has no linked MP3s.": "Mapa {folder} nema povezanih MP3 datoteka."
 }

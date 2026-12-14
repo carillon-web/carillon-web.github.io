@@ -779,5 +779,11 @@
   "Exit full screen": "יציאה ממסך מלא",
   "Expand playlist": "הרחבת רשימת ההשמעה",
   "Show song schedule": "הצגת לוח ההשמעה לשיר",
-  "Use iPad volume buttons": "השתמשו בכפתורי עוצמת הקול ב‑iPad"
+  "Use iPad volume buttons": "השתמשו בכפתורי עוצמת הקול ב‑iPad",
+  "Select folder": "בחירת תיקייה",
+  "Replace": "החלפה",
+  "Replace the recordings in {folder} when you save?": "להחליף את ההקלטות בתיקייה {folder} בעת השמירה?",
+  "Saving…": "מתבצעת שמירה…",
+  "No changes to save.": "אין שינויים לשמירה.",
+  "{folder} has no linked MP3s.": "אין קובצי MP3 מקושרים לתיקייה {folder}."
 }

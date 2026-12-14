@@ -779,5 +779,11 @@
   "Exit full screen": "Exit full screen",
   "Expand playlist": "Expand playlist",
   "Show song schedule": "Show song schedule",
-  "Use iPad volume buttons": "Use iPad volume buttons"
+  "Use iPad volume buttons": "Use iPad volume buttons",
+  "Select folder": "Select folder",
+  "Replace": "Replace",
+  "Replace the recordings in {folder} when you save?": "Replace the recordings in {folder} when you save?",
+  "Saving…": "Saving…",
+  "No changes to save.": "No changes to save.",
+  "{folder} has no linked MP3s.": "{folder} has no linked MP3s."
 }

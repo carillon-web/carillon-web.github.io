@@ -779,5 +779,11 @@
   "Exit full screen": "Ukončit režim celé obrazovky",
   "Expand playlist": "Zvětšit seznam skladeb",
   "Show song schedule": "Zobrazit plán přehrávání skladby",
-  "Use iPad volume buttons": "Použijte tlačítka hlasitosti na iPadu"
+  "Use iPad volume buttons": "Použijte tlačítka hlasitosti na iPadu",
+  "Select folder": "Vybrat složku",
+  "Replace": "Nahradit",
+  "Replace the recordings in {folder} when you save?": "Nahradit při uložení nahrávky ve složce {folder}?",
+  "Saving…": "Ukládání…",
+  "No changes to save.": "Nejsou žádné změny k uložení.",
+  "{folder} has no linked MP3s.": "Složka {folder} nemá žádné propojené soubory MP3."
 }
