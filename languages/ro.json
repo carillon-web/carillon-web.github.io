@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Golește jurnalul de activitate",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Ștergeți toate înregistrările din jurnalul de activitate al acestui program? Această acțiune nu poate fi anulată.",
+  "Activity log cleared.": "Jurnalul de activitate a fost golit.",
+  "Could not clear the activity log. Please try again.": "Jurnalul de activitate nu a putut fi golit. Încercați din nou.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Spațiu estimat în browser · {used} din {quota} · {free} disponibili",
   "Storage estimate unavailable.": "Estimarea spațiului nu este disponibilă.",
   "No recordings changed. Select fewer files or free up space.": "Înregistrările nu au fost modificate. Selectați mai puține fișiere sau eliberați spațiu.",

@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Tyhjennä tapahtumaloki",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Poistetaanko tämän aikataulun kaikki tapahtumalokin merkinnät? Tätä toimintoa ei voi kumota.",
+  "Activity log cleared.": "Tapahtumaloki tyhjennettiin.",
+  "Could not clear the activity log. Please try again.": "Tapahtumalokin tyhjentäminen epäonnistui. Yritä uudelleen.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Selaimen arvioitu tallennustila · {used} / {quota} · vapaana {free}",
   "Storage estimate unavailable.": "Tallennustilan arviota ei ole saatavilla.",
   "No recordings changed. Select fewer files or free up space.": "Tallenteita ei muutettu. Valitse vähemmän tiedostoja tai vapauta tilaa.",

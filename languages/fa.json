@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "پاک کردن گزارش فعالیت‌ها",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "همهٔ موارد ثبت‌شده در گزارش فعالیت‌های این برنامه پاک شوند؟ این کار برگشت‌پذیر نیست.",
+  "Activity log cleared.": "گزارش فعالیت‌ها پاک شد.",
+  "Could not clear the activity log. Please try again.": "گزارش فعالیت‌ها پاک نشد. لطفاً دوباره تلاش کنید.",
   "Estimated browser storage · {used} / {quota} · {free} available": "فضای تخمینی مرورگر · {used} از {quota} · {free} آزاد",
   "Storage estimate unavailable.": "برآورد فضای ذخیره‌سازی در دسترس نیست.",
   "No recordings changed. Select fewer files or free up space.": "ضبط‌ها تغییر نکردند. فایل‌های کمتری انتخاب کنید یا فضا آزاد کنید.",

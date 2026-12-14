@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "ניקוי יומן הפעילות",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "למחוק את כל הרשומות ביומן הפעילות של לוח זמנים זה? לא ניתן לבטל פעולה זו.",
+  "Activity log cleared.": "יומן הפעילות נוקה.",
+  "Could not clear the activity log. Please try again.": "לא ניתן היה לנקות את יומן הפעילות. נא לנסות שוב.",
   "Estimated browser storage · {used} / {quota} · {free} available": "אומדן האחסון בדפדפן · {used} מתוך {quota} · {free} פנויים",
   "Storage estimate unavailable.": "אומדן האחסון אינו זמין.",
   "No recordings changed. Select fewer files or free up space.": "ההקלטות לא השתנו. בחרו פחות קבצים או פנו מקום.",

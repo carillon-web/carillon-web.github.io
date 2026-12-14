@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Vider le journal d’activité",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Voulez-vous effacer toutes les entrées du journal d’activité de ce programme ? Cette opération est irréversible.",
+  "Activity log cleared.": "Le journal d’activité a été vidé.",
+  "Could not clear the activity log. Please try again.": "Impossible de vider le journal d’activité. Veuillez réessayer.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Stockage estimé du navigateur · {used} sur {quota} · {free} disponibles",
   "Storage estimate unavailable.": "Estimation du stockage indisponible.",
   "No recordings changed. Select fewer files or free up space.": "Aucun enregistrement modifié. Sélectionnez moins de fichiers ou libérez de l’espace.",

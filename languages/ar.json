@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "مسح سجل النشاط",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "هل تريد مسح جميع إدخالات سجل النشاط لهذا الجدول؟ لا يمكن التراجع عن هذا الإجراء.",
+  "Activity log cleared.": "تم مسح سجل النشاط.",
+  "Could not clear the activity log. Please try again.": "تعذّر مسح سجل النشاط. يُرجى المحاولة مرة أخرى.",
   "Estimated browser storage · {used} / {quota} · {free} available": "مساحة تخزين المتصفح التقديرية · {used} من {quota} · المتاح {free}",
   "Storage estimate unavailable.": "تعذر تقدير مساحة التخزين.",
   "No recordings changed. Select fewer files or free up space.": "لم تتغير التسجيلات. اختر ملفات أقل أو وفر مساحة تخزين.",

@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "清空活動紀錄",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "確定要清空此日程的所有活動紀錄嗎？此操作無法復原。",
+  "Activity log cleared.": "已清空活動紀錄。",
+  "Could not clear the activity log. Please try again.": "無法清空活動紀錄。請再試一次。",
   "Estimated browser storage · {used} / {quota} · {free} available": "瀏覽器儲存空間估算 · 已用 {used} / {quota} · 可用 {free}",
   "Storage estimate unavailable.": "無法估算儲存空間。",
   "No recordings changed. Select fewer files or free up space.": "錄音未變更。請減少選取的檔案或釋放空間。",

@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "アクティビティログを消去",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "このスケジュールのアクティビティログをすべて消去しますか？この操作は元に戻せません。",
+  "Activity log cleared.": "アクティビティログを消去しました。",
+  "Could not clear the activity log. Please try again.": "アクティビティログを消去できませんでした。もう一度お試しください。",
   "Estimated browser storage · {used} / {quota} · {free} available": "ブラウザーの推定保存容量 · 使用中 {used} / {quota} · 空き {free}",
   "Storage estimate unavailable.": "保存容量を推定できません。",
   "No recordings changed. Select fewer files or free up space.": "録音は変更されていません。選択するファイルを減らすか、空き容量を増やしてください。",

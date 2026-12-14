@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Aktivitätsprotokoll leeren",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Alle Einträge im Aktivitätsprotokoll für diesen Zeitplan löschen? Dieser Vorgang lässt sich nicht rückgängig machen.",
+  "Activity log cleared.": "Das Aktivitätsprotokoll wurde geleert.",
+  "Could not clear the activity log. Please try again.": "Das Aktivitätsprotokoll konnte nicht geleert werden. Bitte versuchen Sie es erneut.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Geschätzter Browserspeicher · {used} von {quota} · {free} frei",
   "Storage estimate unavailable.": "Speicherschätzung nicht verfügbar.",
   "No recordings changed. Select fewer files or free up space.": "Keine Aufnahmen geändert. Wählen Sie weniger Dateien aus oder geben Sie Speicherplatz frei.",

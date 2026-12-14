@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Etkinlik günlüğünü temizle",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Bu programa ait tüm etkinlik günlüğü kayıtları silinsin mi? Bu işlem geri alınamaz.",
+  "Activity log cleared.": "Etkinlik günlüğü temizlendi.",
+  "Could not clear the activity log. Please try again.": "Etkinlik günlüğü temizlenemedi. Lütfen tekrar deneyin.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Tahmini tarayıcı depolama alanı · {used} / {quota} · {free} boş",
   "Storage estimate unavailable.": "Depolama alanı tahmini yapılamıyor.",
   "No recordings changed. Select fewer files or free up space.": "Kayıtlar değişmedi. Daha az dosya seçin veya yer açın.",

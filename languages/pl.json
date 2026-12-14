@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Wyczyść dziennik aktywności",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Czy usunąć wszystkie wpisy z dziennika aktywności tego harmonogramu? Tej operacji nie można cofnąć.",
+  "Activity log cleared.": "Wyczyszczono dziennik aktywności.",
+  "Could not clear the activity log. Please try again.": "Nie udało się wyczyścić dziennika aktywności. Spróbuj ponownie.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Szacowana pamięć przeglądarki · {used} z {quota} · wolne {free}",
   "Storage estimate unavailable.": "Nie można oszacować miejsca.",
   "No recordings changed. Select fewer files or free up space.": "Nagrania nie zostały zmienione. Wybierz mniej plików lub zwolnij miejsce.",

@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Kosongkan log aktivitas",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Hapus semua entri log aktivitas untuk jadwal ini? Tindakan ini tidak dapat dibatalkan.",
+  "Activity log cleared.": "Log aktivitas telah dikosongkan.",
+  "Could not clear the activity log. Please try again.": "Log aktivitas tidak dapat dikosongkan. Silakan coba lagi.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Perkiraan penyimpanan peramban · {used} dari {quota} · {free} tersedia",
   "Storage estimate unavailable.": "Perkiraan penyimpanan tidak tersedia.",
   "No recordings changed. Select fewer files or free up space.": "Rekaman tidak berubah. Pilih lebih sedikit berkas atau kosongkan ruang.",

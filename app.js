@@ -902,6 +902,8 @@
     const tab=admin.select(panel);
     $('panelTitle').textContent=tab?Language.text('Administration'):label;
     if(panel==='databasePanel'){relinkRemaining();databaseList().catch(e=>$('dbMessage').textContent=e.message);}
+    $('clearActivityLog').hidden=$('clearActivityLogStatus').hidden=panel!=='history'||checkMode||!db;
+    $('clearActivityLogStatus').textContent='';
     if(panel==='schedulePanel')rebuildViewOnly();
     if(panel==='themePanel')applyTheme(plan.theme);
     $('overlay').hidden=false;operatorTools.open(panel);controls();(tab||$('closePanel')).focus();
@@ -924,6 +926,20 @@
   }
   $('scheduleView').onchange=()=>rebuildViewOnly(new Date(),scheduleViewRows);
   document.querySelectorAll('[data-panel]').forEach(btn=>btn.onclick=()=>{if(plan)openPanel(btn);});
+  $('clearActivityLog').onclick=async()=>{
+    const button=$('clearActivityLog'),notice=$('clearActivityLogStatus');
+    if(!db||checkMode||button.disabled)return;
+    notice.textContent='';
+    if(!confirm(Language.text('Clear all activity log entries for this schedule? This cannot be undone.')))return;
+    button.disabled=true;
+    try{
+      await ChurchStore.write(db,['history'],tx=>tx.objectStore('history').clear());
+      $('log').replaceChildren();
+      notice.textContent=Language.text('Activity log cleared.');
+    }catch{
+      notice.textContent=Language.text('Could not clear the activity log. Please try again.');
+    }finally{button.disabled=false;}
+  };
   $('closePanel').onclick=closePanel;
   $('overlay').onclick=e=>{if(e.target===$('overlay'))closePanel();};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden)closePanel();});

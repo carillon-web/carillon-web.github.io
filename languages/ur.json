@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "سرگرمیوں کا ریکارڈ صاف کریں",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "کیا آپ اس شیڈول کے لیے سرگرمیوں کے ریکارڈ سے تمام اندراجات حذف کرنا چاہتے ہیں؟ یہ عمل واپس نہیں لیا جا سکتا۔",
+  "Activity log cleared.": "سرگرمیوں کا ریکارڈ صاف کر دیا گیا ہے۔",
+  "Could not clear the activity log. Please try again.": "سرگرمیوں کا ریکارڈ صاف نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
   "Estimated browser storage · {used} / {quota} · {free} available": "براؤزر کی تخمینی گنجائش · {quota} میں سے {used} استعمال میں · {free} خالی",
   "Storage estimate unavailable.": "اسٹوریج کا تخمینہ دستیاب نہیں۔",
   "No recordings changed. Select fewer files or free up space.": "ریکارڈنگز تبدیل نہیں ہوئیں۔ کم فائلیں منتخب کریں یا جگہ خالی کریں۔",

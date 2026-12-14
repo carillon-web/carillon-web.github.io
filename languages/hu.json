@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Tevékenységnapló törlése",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Törli az ütemezéshez tartozó tevékenységnapló összes bejegyzését? A művelet nem vonható vissza.",
+  "Activity log cleared.": "A tevékenységnapló kiürült.",
+  "Could not clear the activity log. Please try again.": "Nem sikerült törölni a tevékenységnapló bejegyzéseit. Próbálja újra.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Becsült böngészőtárhely · {used} / {quota} · {free} szabad",
   "Storage estimate unavailable.": "A tárhely becslése nem érhető el.",
   "No recordings changed. Select fewer files or free up space.": "A felvételek nem változtak. Válasszon kevesebb fájlt, vagy szabadítson fel helyet.",

@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Vymazať denník aktivít",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Vymazať všetky záznamy v denníku aktivít pre tento rozvrh? Tento krok sa nedá vrátiť späť.",
+  "Activity log cleared.": "Denník aktivít bol vymazaný.",
+  "Could not clear the activity log. Please try again.": "Denník aktivít sa nepodarilo vymazať. Skúste to znova.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Odhad úložiska prehliadača · {used} z {quota} · voľné miesto {free}",
   "Storage estimate unavailable.": "Odhad úložiska nie je k dispozícii.",
   "No recordings changed. Select fewer files or free up space.": "Nahrávky sa nezmenili. Vyberte menej súborov alebo uvoľnite miesto.",

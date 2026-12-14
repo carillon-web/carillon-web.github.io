@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "কার্যকলাপের লগ মুছুন",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "এই সময়সূচীর কার্যকলাপের লগের সব এন্ট্রি মুছবেন? মুছে ফেললে আর ফিরিয়ে আনা যাবে না।",
+  "Activity log cleared.": "কার্যকলাপের লগ মুছে ফেলা হয়েছে।",
+  "Could not clear the activity log. Please try again.": "কার্যকলাপের লগ মোছা যায়নি। আবার চেষ্টা করুন।",
   "Estimated browser storage · {used} / {quota} · {free} available": "ব্রাউজারের আনুমানিক স্টোরেজ · {used} / {quota} · {free} খালি",
   "Storage estimate unavailable.": "স্টোরেজের আনুমানিক পরিমাণ জানা যায়নি।",
   "No recordings changed. Select fewer files or free up space.": "কোনো রেকর্ডিং পরিবর্তিত হয়নি। কম ফাইল নির্বাচন করুন বা জায়গা খালি করুন।",

@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Clear Activity Log",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Clear all activity log entries for this schedule? This cannot be undone.",
+  "Activity log cleared.": "Activity log cleared.",
+  "Could not clear the activity log. Please try again.": "Could not clear the activity log. Please try again.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Estimated browser storage · {used} / {quota} · {free} available",
   "Storage estimate unavailable.": "Storage estimate unavailable.",
   "No recordings changed. Select fewer files or free up space.": "No recordings changed. Select fewer files or free up space.",

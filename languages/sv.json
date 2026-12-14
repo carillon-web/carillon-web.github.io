@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Rensa aktivitetsloggen",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Vill du radera alla poster i aktivitetsloggen för det här schemat? Åtgärden går inte att ångra.",
+  "Activity log cleared.": "Aktivitetsloggen har rensats.",
+  "Could not clear the activity log. Please try again.": "Det gick inte att rensa aktivitetsloggen. Försök igen.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Uppskattat lagringsutrymme i webbläsaren · {used} av {quota} · {free} ledigt",
   "Storage estimate unavailable.": "Lagringsutrymmet kunde inte uppskattas.",
   "No recordings changed. Select fewer files or free up space.": "Inga inspelningar ändrades. Välj färre filer eller frigör utrymme.",

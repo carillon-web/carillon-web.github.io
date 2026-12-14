@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "I-clear ang talaan ng aktibidad",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Burahin ang lahat ng nakatala sa talaan ng aktibidad para sa iskedyul na ito? Hindi na ito maibabalik.",
+  "Activity log cleared.": "Na-clear na ang talaan ng aktibidad.",
+  "Could not clear the activity log. Please try again.": "Hindi ma-clear ang talaan ng aktibidad. Pakisubukang muli.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Tinatayang imbakan ng browser · {used} sa {quota} · {free} ang bakante",
   "Storage estimate unavailable.": "Walang available na tantiya sa imbakan.",
   "No recordings changed. Select fewer files or free up space.": "Walang nabagong recording. Pumili ng mas kaunting file o magbakante ng espasyo.",

@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "गतिविधि लॉग साफ़ करें",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "क्या आप इस कार्यक्रम के गतिविधि लॉग की सभी प्रविष्टियाँ मिटाना चाहते हैं? इन्हें वापस नहीं लाया जा सकेगा।",
+  "Activity log cleared.": "गतिविधि लॉग साफ़ कर दिया गया है।",
+  "Could not clear the activity log. Please try again.": "गतिविधि लॉग साफ़ नहीं किया जा सका। कृपया फिर से प्रयास करें।",
   "Estimated browser storage · {used} / {quota} · {free} available": "ब्राउज़र का अनुमानित स्टोरेज · {quota} में से {used} उपयोग में · {free} खाली",
   "Storage estimate unavailable.": "स्टोरेज का अनुमान उपलब्ध नहीं है।",
   "No recordings changed. Select fewer files or free up space.": "रिकॉर्डिंग में कोई बदलाव नहीं हुआ। कम फ़ाइलें चुनें या जगह खाली करें।",

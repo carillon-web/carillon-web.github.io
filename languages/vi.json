@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Xóa nhật ký hoạt động",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Bạn có muốn xóa tất cả các mục trong nhật ký hoạt động của lịch trình này không? Thao tác này không thể hoàn tác.",
+  "Activity log cleared.": "Đã xóa nhật ký hoạt động.",
+  "Could not clear the activity log. Please try again.": "Không thể xóa nhật ký hoạt động. Vui lòng thử lại.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Dung lượng lưu trữ ước tính của trình duyệt · {used} / {quota} · còn trống {free}",
   "Storage estimate unavailable.": "Không thể ước tính dung lượng lưu trữ.",
   "No recordings changed. Select fewer files or free up space.": "Các bản ghi không thay đổi. Hãy chọn ít tệp hơn hoặc giải phóng dung lượng.",

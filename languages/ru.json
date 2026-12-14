@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Очистить журнал действий",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Удалить все записи из журнала действий для этого расписания? Это действие нельзя отменить.",
+  "Activity log cleared.": "Журнал действий очищен.",
+  "Could not clear the activity log. Please try again.": "Не удалось очистить журнал действий. Повторите попытку.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Оценка хранилища браузера · {used} из {quota} · свободно {free}",
   "Storage estimate unavailable.": "Не удалось оценить объём хранилища.",
   "No recordings changed. Select fewer files or free up space.": "Записи не изменены. Выберите меньше файлов или освободите место.",

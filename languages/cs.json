@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Vymazat protokol aktivit",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Vymazat všechny záznamy v protokolu aktivit pro tento program? Tuto akci nelze vrátit zpět.",
+  "Activity log cleared.": "Protokol aktivit byl vymazán.",
+  "Could not clear the activity log. Please try again.": "Protokol aktivit se nepodařilo vymazat. Zkuste to prosím znovu.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Odhad úložiště prohlížeče · {used} z {quota} · volné místo {free}",
   "Storage estimate unavailable.": "Odhad úložiště není k dispozici.",
   "No recordings changed. Select fewer files or free up space.": "Nahrávky se nezměnily. Vyberte méně souborů nebo uvolněte místo.",

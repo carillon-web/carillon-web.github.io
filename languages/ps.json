@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "د فعالیتونو ثبت پاک کړئ",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "ایا غواړئ د دې مهالویش د فعالیتونو ټول ثبت شوي معلومات پاک کړئ؟ دا کار بېرته نه شي راګرځېدلی.",
+  "Activity log cleared.": "د فعالیتونو ثبت پاک شو.",
+  "Could not clear the activity log. Please try again.": "د فعالیتونو ثبت پاک نه شو. مهرباني وکړئ بیا هڅه وکړئ.",
   "Estimated browser storage · {used} / {quota} · {free} available": "د براوزر د زېرمتون اټکل · له {quota} څخه {used} کارول شوي · {free} خالي",
   "Storage estimate unavailable.": "د زېرمتون اټکل نشته.",
   "No recordings changed. Select fewer files or free up space.": "ثبتونه نه دي بدل شوي. لږ فایلونه وټاکئ یا ځای خالي کړئ.",

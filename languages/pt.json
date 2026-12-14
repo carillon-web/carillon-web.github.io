@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Limpar registro de atividades",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Deseja apagar todas as entradas do registro de atividades desta programação? Esta ação não pode ser desfeita.",
+  "Activity log cleared.": "O registro de atividades foi limpo.",
+  "Could not clear the activity log. Please try again.": "Não foi possível limpar o registro de atividades. Tente novamente.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Armazenamento estimado do navegador · {used} de {quota} · {free} disponíveis",
   "Storage estimate unavailable.": "Estimativa de armazenamento indisponível.",
   "No recordings changed. Select fewer files or free up space.": "As gravações não foram alteradas. Selecione menos arquivos ou libere espaço.",

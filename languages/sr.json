@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Очисти дневник активности",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Желите ли да избришете све ставке из дневника активности за овај распоред? Ова радња се не може опозвати.",
+  "Activity log cleared.": "Дневник активности је очишћен.",
+  "Could not clear the activity log. Please try again.": "Није могуће очистити дневник активности. Покушајте поново.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Процена простора у прегледачу · {used} од {quota} · слободно {free}",
   "Storage estimate unavailable.": "Процена простора није доступна.",
   "No recordings changed. Select fewer files or free up space.": "Снимци нису промењени. Изаберите мање датотека или ослободите простор.",

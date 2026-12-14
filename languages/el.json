@@ -1,4 +1,8 @@
 {
+  "Clear Activity Log": "Εκκαθάριση αρχείου δραστηριότητας",
+  "Clear all activity log entries for this schedule? This cannot be undone.": "Να διαγραφούν όλες οι καταχωρίσεις στο αρχείο δραστηριότητας για αυτό το πρόγραμμα; Η ενέργεια αυτή δεν αναιρείται.",
+  "Activity log cleared.": "Έγινε εκκαθάριση του αρχείου δραστηριότητας.",
+  "Could not clear the activity log. Please try again.": "Δεν ήταν δυνατή η εκκαθάριση του αρχείου δραστηριότητας. Δοκιμάστε ξανά.",
   "Estimated browser storage · {used} / {quota} · {free} available": "Εκτίμηση χώρου στο πρόγραμμα περιήγησης · {used} από {quota} · {free} διαθέσιμα",
   "Storage estimate unavailable.": "Δεν υπάρχει εκτίμηση χώρου αποθήκευσης.",
   "No recordings changed. Select fewer files or free up space.": "Οι ηχογραφήσεις δεν άλλαξαν. Επιλέξτε λιγότερα αρχεία ή ελευθερώστε χώρο.",
