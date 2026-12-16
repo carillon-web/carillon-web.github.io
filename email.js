@@ -27,7 +27,7 @@ const CarillonEmail=(()=>{
     return list;
   }
   function init(api){
-    let working=false,lastTick=-Infinity;
+    let working=false,checkingEmail=false,lastTick=-Infinity;
     let lastDeliveryMessage,lastConnection,lastSetupConnected,lastRecentRows;
     const message=text=>{if(text!==lastDeliveryMessage){document.getElementById('emailDeliveryStatus').textContent=text;lastDeliveryMessage=text;}};
     document.addEventListener('app-language',()=>{
@@ -344,62 +344,66 @@ const CarillonEmail=(()=>{
     }
     async function tick(now=new Date()){
       const elapsed=performance.now();
-      if(!api.emailEnabled()||!api.plan()||elapsed-lastTick<15000)return;
+      if(checkingEmail||!api.emailEnabled()||!api.plan()||elapsed-lastTick<15000)return;
       lastTick=elapsed;
-      const date=BellSchedule.dateKey(now);
-      let status='waiting',detail='',diagnosticNotice;
+      // A slow database or delivery can outlast the polling interval.
+      checkingEmail=true;
       try{
-        const revision=api.emailRevision(),mail=api.plan().mail||{},rawTime=String(mail.morning_time??'05:00').trim();
-        const validTime=/^([01]\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/.exec(rawTime),time=validTime?validTime[1]+':'+validTime[2]:'';
-        if(!Number(mail.email_enabled)){status='disabled';detail='Morning report is disabled because email is off.';}
-        else if(!rawTime){status='disabled';detail='Automatic morning reports are disabled because the morning time is blank.';}
-        else if(!validTime){status='invalid-time';detail='Morning report was not queued: enter a valid morning time.';}
-        else{
-          const current=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-          if(current<time)detail='Morning report is scheduled for '+time+' local time.';
+        const date=BellSchedule.dateKey(now);
+        let status='waiting',detail='',diagnosticNotice;
+        try{
+          const revision=api.emailRevision(),mail=api.plan().mail||{},rawTime=String(mail.morning_time??'05:00').trim();
+          const validTime=/^([01]\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/.exec(rawTime),time=validTime?validTime[1]+':'+validTime[2]:'';
+          if(!Number(mail.email_enabled)){status='disabled';detail='Morning report is disabled because email is off.';}
+          else if(!rawTime){status='disabled';detail='Automatic morning reports are disabled because the morning time is blank.';}
+          else if(!validTime){status='invalid-time';detail='Morning report was not queued: enter a valid morning time.';}
           else{
-            const saved=await update(state=>({job:state.jobs.find(job=>job.id===state.installation+':morning:'+date),
-              queued:state.lastMorning===date,sent:state.lastMorningSent===date}),false);
-            if(saved.job){
-              status=saved.job.status;
-              detail=saved.job.morningDetail||(status==='sent'?'Morning report accepted by mail server.':status==='unknown'?
-                'Morning report acceptance is uncertain. Check Sent Mail; automatic retry is stopped.':
-                status==='failed'?'Morning report failed. Check its delivery status and correct the problem before retrying.':'Morning report queued for automatic delivery.');
-              if(status==='queued'&&saved.job.endpoint&&saved.job.endpoint!==settings(mail).url){
-                status='held';detail='Morning report is held for its original gateway. It will not be redirected automatically.';
-              }
-              if(saved.job.status==='failed'&&saved.job.authRejected&&saved.job.nextAttempt<=Date.now()&&Date.now()-saved.job.createdAt<=7*86400000&&saved.job.endpoint===settings(mail).url){
-                await update(state=>{
-                  const job=state.jobs.find(item=>item.id===saved.job.id);
-                  if(job?.status==='failed'&&job.authRejected){job.status='queued';job.authRejected=false;}
-                },true,revision);
-                status='queued';detail='Morning report is retrying its original message after authentication was rejected.';
-              }
-            }else if(saved.sent){status='sent';detail='Morning report accepted by mail server.';}
-            else if(saved.queued){status='orphaned';detail='A morning report was recorded as queued, but its message record is unavailable. Check Sent Mail before preparing another copy.';}
-            else if(!String(mail.morning_report_recipients||'').trim()){status='missing-recipients';detail='Morning report was not queued: enter Morning report recipients and save.';}
+            const current=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+            if(current<time)detail='Morning report is scheduled for '+time+' local time.';
             else{
-              settings(mail);recipients(mail.morning_report_recipients);
-              const language=Language.snapshot();
-              await enqueue('morning',mail.morning_report_recipients,api.plan().name+' — Westminster Chimes and Carillon Bells — '+language.text('Morning Health Report'),
-                await SystemReport.text(api,api.reportState(),language),date,revision);
+              const saved=await update(state=>({job:state.jobs.find(job=>job.id===state.installation+':morning:'+date),
+                queued:state.lastMorning===date,sent:state.lastMorningSent===date}),false);
+              if(saved.job){
+                status=saved.job.status;
+                detail=saved.job.morningDetail||(status==='sent'?'Morning report accepted by mail server.':status==='unknown'?
+                  'Morning report acceptance is uncertain. Check Sent Mail; automatic retry is stopped.':
+                  status==='failed'?'Morning report failed. Check its delivery status and correct the problem before retrying.':'Morning report queued for automatic delivery.');
+                if(status==='queued'&&saved.job.endpoint&&saved.job.endpoint!==settings(mail).url){
+                  status='held';detail='Morning report is held for its original gateway. It will not be redirected automatically.';
+                }
+                if(saved.job.status==='failed'&&saved.job.authRejected&&saved.job.nextAttempt<=Date.now()&&Date.now()-saved.job.createdAt<=7*86400000&&saved.job.endpoint===settings(mail).url){
+                  await update(state=>{
+                    const job=state.jobs.find(item=>item.id===saved.job.id);
+                    if(job?.status==='failed'&&job.authRejected){job.status='queued';job.authRejected=false;}
+                  },true,revision);
+                  status='queued';detail='Morning report is retrying its original message after authentication was rejected.';
+                }
+              }else if(saved.sent){status='sent';detail='Morning report accepted by mail server.';}
+              else if(saved.queued){status='orphaned';detail='A morning report was recorded as queued, but its message record is unavailable. Check Sent Mail before preparing another copy.';}
+              else if(!String(mail.morning_report_recipients||'').trim()){status='missing-recipients';detail='Morning report was not queued: enter Morning report recipients and save.';}
+              else{
+                settings(mail);recipients(mail.morning_report_recipients);
+                const language=Language.snapshot();
+                await enqueue('morning',mail.morning_report_recipients,api.plan().name+' — Westminster Chimes and Carillon Bells — '+language.text('Morning Health Report'),
+                  await SystemReport.text(api,api.reportState(),language),date,revision);
+              }
             }
           }
-        }
-      }catch(error){status='needs-attention';detail='Morning report needs attention: '+error.message;}
-      try{
-        if(detail){
-          diagnosticNotice=await update(state=>{
-            const previous=state.morningStatus,notices=previous?.date===date?previous.notices||[previous.detail]:[];
-            if(previous?.date===date&&previous.status===status&&previous.detail===detail&&notices.includes(detail))return unchanged;
-            state.morningStatus={date,status,detail,notices:[...new Set([...notices,detail])].slice(-30)};
-            return notices.includes(detail)?null:detail;
-          },true,api.emailRevision());
-          if(diagnosticNotice)api.emailNotice?.(diagnosticNotice);
-        }
-      }catch(error){message(Language.text('Morning report status could not be saved:')+' '+Language.text(error.message));}
-      try{await flush();await show();}
-      catch(error){message(Language.text('Email delivery needs attention:')+' '+Language.text(error.message));}
+        }catch(error){status='needs-attention';detail='Morning report needs attention: '+error.message;}
+        try{
+          if(detail){
+            diagnosticNotice=await update(state=>{
+              const previous=state.morningStatus,notices=previous?.date===date?previous.notices||[previous.detail]:[];
+              if(previous?.date===date&&previous.status===status&&previous.detail===detail&&notices.includes(detail))return unchanged;
+              state.morningStatus={date,status,detail,notices:[...new Set([...notices,detail])].slice(-30)};
+              return notices.includes(detail)?null:detail;
+            },true,api.emailRevision());
+            if(diagnosticNotice)api.emailNotice?.(diagnosticNotice);
+          }
+        }catch(error){message(Language.text('Morning report status could not be saved:')+' '+Language.text(error.message));}
+        try{await flush();await show();}
+        catch(error){message(Language.text('Email delivery needs attention:')+' '+Language.text(error.message));}
+      }finally{checkingEmail=false;}
     }
     async function retry(){
       await update(state=>{for(const job of state.jobs)if(['failed','queued'].includes(job.status)&&(!job.leaseUntil||job.leaseUntil<=Date.now())){job.status='queued';job.nextAttempt=0;job.leaseUntil=0;}state.notice='Retry requested. Uncertain messages will not be resent automatically.';});
