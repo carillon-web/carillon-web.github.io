@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "replace-with-your-unique-bells-mail-name",
+  "main": "gateway.js",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "vars": {
+    "APP_ORIGIN": "https://carillon-web.github.io",
+    "RECIPIENT_POLICY": "operator-managed"
+  },
+  "durable_objects": {
+    "bindings": [{"name": "MAILBOX", "class_name": "EmailMailbox"}]
+  },
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["EmailMailbox"]}]
+}

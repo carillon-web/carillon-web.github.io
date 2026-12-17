@@ -1,0 +1,15 @@
+{
+  "name": "westminster-bells-email-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "test": "node --test gateway.test.js",
+    "check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {"@workermailer/smtp": "0.2.1"},
+  "devDependencies": {"wrangler": "4.172.1"}
+}
