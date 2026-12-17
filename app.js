@@ -306,10 +306,10 @@
       }while(completed>=0);
       uptimeDay=daysUp;
       uptimePrefix=[Math.floor(completed/12),completed%12,(today-boundary)/86400000]
-        .map((value,i)=>uptimeUnits[i].format(value).replaceAll(' ','\u00a0')).join('\u2002');
+        .map((value,i)=>uptimeUnits[i].format(value).replaceAll(' ','\u00a0')).join('\u2003');
     }
-    $('uptimeValue').textContent=uptimePrefix+'\u2002'+[Math.floor(up/3600)%24,Math.floor(up/60)%60,up%60]
-      .map((value,i)=>uptimeUnits[i+3].format(value).replaceAll(' ','\u00a0')).join('\u2002');
+    $('uptimeValue').textContent=uptimePrefix+'\u2003'+[Math.floor(up/3600)%24,Math.floor(up/60)%60,up%60]
+      .map((value,i)=>uptimeUnits[i+3].format(value).replaceAll(' ','\u00a0')).join('\u2003');
   }
   let selected=null, dirty=false, userMuted=false, editingLocked=false, modalTrigger=null;
   const collapsed=new Set(), openedAt=new Date();

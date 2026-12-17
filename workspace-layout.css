@@ -65,7 +65,9 @@
 #pageHeader .topActions .toggle:has(#arm:checked) {background:#ffac53;color:#122c43;border-color:var(--ink);}
 #pageHeader .topActions :is(#blackout,[data-panel="themePanel"]):focus-visible,
 #pageHeader .topActions .toggle:has(#arm:focus-visible) {outline:2px solid var(--ink);outline-offset:1px;}
-#pageHeader #uptime {display:flex;align-items:baseline;justify-content:flex-end;gap:.35rem;max-width:100%;overflow-wrap:anywhere;}
+#pageHeader #uptime {max-width:100%;overflow-wrap:anywhere;text-wrap:balance;}
+#uptimeLabel {margin-inline-end:.55em;}
+#uptimeLabel::after {content:":";}
 #uptimeValue {font-variant-numeric:tabular-nums;}
 
 /* Explicit groups keep translated labels separate without relying on spaces. */
