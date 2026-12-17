@@ -44,7 +44,6 @@
   #emailHomePage>.emailRecent {grid-column:2;grid-row:3/span 2;align-self:stretch;display:flex;flex-direction:column;margin:0;}
   #emailHomePage>.emailRecent #retryEmail {align-self:flex-start;margin-top:auto;}
   #reportsPanel .emailSetupGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start;}
-  #reportsPanel .emailSetupGrid>.emailSection {margin-top:0;}
   #reportsPanel .emailSenderLayout {display:grid;grid-template-columns:minmax(14rem,.8fr) minmax(0,2.5fr);gap:.8rem;align-items:start;}
   #reportsPanel .emailSenderLayout>.emailGrid {margin:0;align-items:start;}
   #reportsPanel .emailSenderLayout .emailAccountFields,#reportsPanel .emailSenderLayout .emailConnectionFields {
@@ -56,7 +55,7 @@
 
 @media (max-width:999px) {
   #reportsPanel .emailSenderLayout>.emailGrid {margin-top:.8rem;}
-  #reportsPanel .emailSetupGrid>.emailSection {margin-top:.8rem;}
+  #reportsPanel #emailConnectionSetup {margin-top:.8rem;}
   #reportsPanel .emailRecent {margin-top:.8rem;}
   #reportsPanel .emailActions {margin-top:.8rem;}
 }

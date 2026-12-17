@@ -18,7 +18,7 @@ const CarillonEmail=(()=>{
   function settings(mail){
     let url;try{url=new URL(mail.gateway_url||'');}catch(error){throw Error('Enter the HTTPS sending gateway URL before enabling email.');}
     if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Error('Enter the HTTPS sending gateway URL without a password or query string.');
-    if(String(mail.gateway_key||'').length<32)throw Error('Paste the gateway access key from your private email setup record (at least 32 characters). The sending account is configured in the email service.');
+    if(String(mail.gateway_key||'').length<32)throw Error('Paste the GATEWAY_KEY you created during setup. It must contain at least 32 characters.');
     return {url:url.href.replace(/\/$/,'')+'/send',key:mail.gateway_key};
   }
   function recipients(value){
@@ -96,13 +96,12 @@ const CarillonEmail=(()=>{
       const mail=api.plan()?.mail||{};
       let connection,transport;
       try{transport=settings(mail);connection=Language.text('Email connection saved.')+(Number(mail.email_enabled)?'':' '+Language.text('Email is off.'));}
-      catch(error){connection=Language.text('Setup required. Choose Set up email to connect this Windows computer.');}
+      catch(error){connection=Language.text('Cloudflare forwards morning reports and alerts to your email provider.');}
       const connectionStatus=document.getElementById('emailConnectionStatus');
       if(connectionStatus&&connection!==lastConnection){connectionStatus.textContent=connection;lastConnection=connection;}
       const setupButton=document.getElementById('emailOpenSetup');
       if(setupButton&&!!transport!==lastSetupConnected){
-        (setupButton.querySelector('strong')||setupButton).textContent=Language.text(transport?'Email connected':'Set up email');
-        const hint=setupButton.querySelector('span');if(hint)hint.textContent=Language.text(transport?'View or change this Windows computer’s saved service connection.':'Connect this Windows computer to the sending service.');
+        const hint=setupButton.querySelector('span');if(hint)hint.textContent=Language.text(transport?'View the address and key saved in this browser.':'Start with the guide to create a new Cloudflare service just for this app.');
         lastSetupConnected=!!transport;
       }
       const state=await update(state=>({notice:state.notice,pending:state.jobs.filter(job=>job.status==='queued').length,

@@ -135,7 +135,8 @@ const V9Editor=(()=>{
         for(const id of dates)$(id).value=id.endsWith('time')?BellSchedule.timeValue(s[id]):ChurchDatabase.dateValue(s[id]);
       }
       if(panel==='reportsPanel'){
-        const mail=plan.mail||{};for(const k of mailKeys)$(k).value=mail[k]??(k==='smtp_port'?'587':['gateway_url','morning_time'].includes(k)?$(k).defaultValue:'');
+        const mail=plan.mail||{};for(const k of mailKeys)$(k).value=mail[k]??(k==='smtp_port'?'587':k==='morning_time'?$(k).defaultValue:'');
+        $('emailImportedSettings').hidden=!(mail.smtp_host||mail.email_user||mail.from_address);
         $('email_enabled').checked=!!Number(mail.email_enabled);
         if($('emailCurrentAlerts'))$('emailCurrentAlerts').textContent=mail.email_recipients||Language.text('No alert recipients.');
         if($('emailCurrentMorning'))$('emailCurrentMorning').textContent=mail.morning_report_recipients||Language.text('No morning report recipients.');
@@ -288,7 +289,7 @@ const V9Editor=(()=>{
       emailPage=page;
       for(const section of $('reportsPanel').querySelectorAll('[data-email-page]'))section.hidden=section.dataset.emailPage!==page;
       if(page==='test')showTestDestination();
-      if(page==='sender'&&!senderConfig)$('sender_config_status').textContent=Language.text('Enter the service owner code, then choose Load current sending account. The existing sender continues working until an authorized change is saved.');
+      if(page==='sender'&&!senderConfig)$('sender_config_status').textContent='';
     }
     function leaveEmailPage(page='home'){
       if(senderBusy){message('Wait for the sending-account request to finish.',true);return false;}
@@ -305,7 +306,7 @@ const V9Editor=(()=>{
     }
     async function senderRequest(method,payload){
       const key=$('sender_owner_key').value.trim();
-      if(key.length<32)throw Error('Enter the separate service owner code. The computer connection key and Gmail app password do not authorize sending-account changes.');
+      if(key.length<32)throw Error('Enter the SENDER_OWNER_KEY you created during setup. This code is not saved in the browser.');
       const transport=CarillonEmail.settings(api.plan().mail||{}),revision=api.emailRevision();
       const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
       try{
@@ -339,7 +340,7 @@ const V9Editor=(()=>{
         $('sender_password').value='';$('sender_replace_password').checked=false;
         $('sender_host').readOnly=$('sender_provider').value==='gmail';
         $('sender_from').readOnly=$('sender_provider').value==='gmail';
-        $('sender_config_status').textContent=Language.text('Current sending account loaded. Its saved password is private and is not returned to this Windows computer.');
+        $('sender_config_status').textContent=Language.text('Ready');
         message('');
       }catch(error){message(error.message,true);$('sender_config_status').textContent=Language.text(error.message);}
       finally{senderBusy=false;lock(locked);}
@@ -347,7 +348,7 @@ const V9Editor=(()=>{
     async function saveSender(){
       if(locked||senderBusy)return false;
       try{
-        if(!senderConfig)throw Error('Load the current sending account before saving changes.');
+        if(!senderConfig)throw Error('Read the settings even the first time. Saving changes affects every device using this service.');
         const username=$('sender_user').value.trim(),displayName=$('sender_name').value.trim(),provider=$('sender_provider').value;
         const host=$('sender_host').value.trim().toLowerCase(),fromAddress=provider==='gmail'?username:$('sender_from').value.trim(),authType=$('sender_auth').value;
         if(!username||username.length>254||/[\r\n\u0000]/.test(username))throw Error('Enter the mail account username without line breaks.');
@@ -356,8 +357,8 @@ const V9Editor=(()=>{
         if(!host||host.length>253||!host.includes('.')||/[\s:/@\[\]\\]/.test(host))throw Error('Enter the public SMTP server name without a URL, port or IP address.');
         if(!displayName||displayName.length>100||/[\r\n]/.test(displayName))throw Error('Enter a sender name of at most 100 characters on one line.');
         const replace=$('sender_replace_password').checked,password=$('sender_password').value;
-        if(replace&&!password.trim())throw Error('Enter the new app password, or clear Replace saved app password to keep it.');
-        if((username!==senderConfig.username||host!==senderConfig.host.toLowerCase())&&!replace)throw Error('A different sending account or mail server requires its matching new password.');
+        if(replace&&!password.trim())throw Error('Enter the app password or the credential from your email provider.');
+        if((username!==senderConfig.username||host!==senderConfig.host.toLowerCase())&&!replace)throw Error(senderConfig.passwordSaved===false?Language.text('Replace the saved password')+' — '+Language.text('Enter the app password or the credential from your email provider.'):'A different sending account or mail server requires its matching new password.');
         if(!confirm(Language.text('Save the sending account {name} for every device using this email service? Finish pending messages on the other devices first. No test email will be sent automatically.',{name:username})))return false;
         const payload={revision:senderConfig.revision,username,displayName,provider,host,port:465,fromAddress,authType,...(replace?{password}:{})};
         senderBusy=true;

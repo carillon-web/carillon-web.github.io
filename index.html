@@ -112,12 +112,12 @@
 <p id="emailConnectionStatus" role="status">Checking email connection settings…</p>
 <div class="emailCard emailAutomatic"><h4>Automatic email</h4><div class="emailOperating">
 <label class="check"><input type="checkbox" id="email_enabled"> Enable email</label>
-<div class="morningReportTime"><label for="morning_time">Morning report time on this computer</label><input id="morning_time" type="time" step="60" value="05:00" aria-describedby="morningTimeHelp"><p id="morningTimeHelp">Leave the time blank to disable morning delivery.</p></div>
-<button type="button" data-email-save="home">Save email settings</button></div><p class="emailHint">Keep Westminster Chimes and Carillon Bells open and the computer awake when messages are due. Messages can send while another tab or window is in front, but browser power-saving features may delay delivery. Saved pending messages retry when the app is online.</p></div>
+<div class="morningReportTime"><label for="morning_time">Morning report time on this device</label><input id="morning_time" type="time" step="60" value="05:00" aria-describedby="morningTimeHelp"><p id="morningTimeHelp">Leave the time blank to disable morning delivery.</p></div>
+<button type="button" data-email-save="home">Save email settings</button></div><p class="emailHint">Keep the app open and the device awake. Pending messages retry when the app is online.</p></div>
 <div class="emailActions" aria-label="Email settings pages">
-<button id="emailOpenSetup" type="button" data-email-open="setup"><strong>Set up email</strong><span>Connect this Windows browser to the sending service.</span></button>
+<button id="emailOpenSetup" type="button" data-email-open="setup"><strong>Set up email</strong><span>Start with the guide to create a new Cloudflare service just for this app.</span></button>
 <button id="emailOpenRecipients" type="button" data-email-open="recipients"><strong>Edit email recipient addresses</strong><span>Add, remove or replace alert and morning report recipients.</span></button>
-<button id="emailOpenSender" type="button" data-email-open="sender"><strong>Edit sending account</strong><span>Review and update the sending account used by the service.</span></button>
+<button id="emailOpenSender" type="button" data-email-open="sender"><strong>Edit sending account</strong><span>Set up or change the account that sends your email.</span></button>
 <button id="emailOpenTest" type="button" data-email-open="test"><strong>Send test email</strong><span>Choose the message and review its destination before sending.</span></button>
 </div>
 <div class="emailCard emailSection emailRecent"><h4>Recent email delivery</h4><p id="emailDeliveryStatus" role="status">Email delivery is not configured.</p><ul id="emailDeliveryList" class="notranslate" translate="no" aria-label="Recent email delivery"></ul><button id="retryEmail" type="button">Retry pending email</button></div>
@@ -128,13 +128,15 @@
 </section>
 <section id="emailSetupPage" data-email-page="setup" aria-labelledby="emailSetupTitle" hidden>
 <button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailSetupTitle">Set up email</h3>
-<p>Connect this Windows browser to an existing sending service using the service address and private access key supplied by its owner. The connection is shared by song databases in this browser installation; recipients and morning settings belong to each database.</p>
-<div class="emailSetupGrid"><div id="emailConnectionSetup" class="emailCard"><h4>Existing service connection</h4>
-<label for="gateway_url">Sending gateway URL</label><input id="gateway_url" type="url" autocomplete="off" value="https://carillon-ipad-email.carillon-ipad-email-gateway.workers.dev">
-<label for="gateway_key">Gateway access key</label><input id="gateway_key" type="password" autocomplete="off" minlength="32">
-<p class="emailHint">Paste the private gateway access key supplied for this installation. The Gmail app password is stored in the sending service and is a different value.</p></div>
-<div class="emailCard emailSection"><h4>Creating a service for the first time</h4><p>The service owner first prepares the Cloudflare account and Gmail sender on a computer. Follow the illustrated setup guide, then return here with the service address and private connection key.</p><a class="emailGuideLink" href="./docs/pdf/Westminster-Chimes-and-Carillon-Bells-Cloudflare-Setup-Guide.pdf" target="_blank" rel="noopener">Open the shared Cloudflare Email Setup Guide</a></div>
-</div><details class="emailSection"><summary>Imported SMTP reference information</summary><p>These values came from the song database. They do not show the sending service's current configuration. Use Edit sending account to read the service settings with owner authorization.</p><div class="emailGrid"><div><label for="smtp_host">SMTP host</label><input id="smtp_host" type="text" readonly><label for="smtp_port">SMTP port (STARTTLS)</label><input id="smtp_port" type="number" readonly></div><div><label for="email_user">Sender email</label><input id="email_user" type="text" readonly><label for="from_address">Sender display name</label><input id="from_address" type="text" readonly></div></div></details>
+<div class="emailSetupGrid"><div class="emailCard"><h4>Creating a service for the first time</h4>
+<p>On a Windows 11 computer, follow the guide from step 1 to create a separate Cloudflare account and install the sending service, even if you play music on an iPad.</p><a class="emailGuideLink" href="./docs/pdf/Westminster-Chimes-and-Carillon-Bells-Cloudflare-Setup-Guide.pdf" target="_blank" rel="noopener">Open the shared Cloudflare Email Setup Guide</a></div>
+<div id="emailConnectionSetup" class="emailCard"><h4>Connection details</h4><p id="gatewayHelp">Enter the full HTTPS address Cloudflare gave you without adding /send. Paste the value of GATEWAY_KEY below it.</p>
+<label for="gateway_url">Sending gateway URL</label><input id="gateway_url" type="url" autocomplete="off" aria-describedby="gatewayHelp">
+<label for="gateway_key">Gateway access key</label><input id="gateway_key" type="password" autocomplete="off" minlength="32" aria-describedby="gatewayHelp">
+</div></div>
+<p class="emailHint">After saving, follow the guide to set up the sender and test delivery.</p>
+<p class="emailHint">All song databases in this browser share the connection. Each has its own recipients and report time.</p>
+<details class="emailSection" id="emailImportedSettings"><summary>Imported SMTP reference information</summary><p>These values came from the song database. They do not show the sending service's current configuration. Use Edit sending account to read the service settings with owner authorization.</p><div class="emailGrid"><div><label for="smtp_host">SMTP host</label><input id="smtp_host" type="text" readonly><label for="smtp_port">SMTP port (STARTTLS)</label><input id="smtp_port" type="number" readonly></div><div><label for="email_user">Sender email</label><input id="email_user" type="text" readonly><label for="from_address">Sender display name</label><input id="from_address" type="text" readonly></div></div></details>
 <div class="emailPageActions"><button type="button" data-email-save="setup">Save connection</button><button type="button" data-email-back>Cancel</button></div>
 </section>
 <section id="emailRecipientsPage" data-email-page="recipients" aria-labelledby="emailRecipientsTitle" hidden>
@@ -146,16 +148,17 @@
 </section>
 <section id="emailSenderPage" data-email-page="sender" aria-labelledby="emailSenderTitle" hidden>
 <button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailSenderTitle">Edit sending account</h3>
-<p>Owner authorization is required to read or change the sending account. These settings affect every device using this service. Gmail and compatible SMTP providers use an encrypted connection on port 465. The current sending service stays in place until you save an authorized change.</p>
-<div class="emailSenderLayout"><div class="emailCard"><h4>Owner authorization</h4><label for="sender_owner_key">Owner access code</label><input id="sender_owner_key" type="password" autocomplete="off" aria-describedby="senderOwnerHelp"><p id="senderOwnerHelp" class="emailHint">Use the separate owner access code supplied by the service owner. It is used for this session and is not saved in this Windows browser.</p><button id="loadSenderConfig" type="button">Read sending account settings</button><p id="sender_config_status" role="status" aria-live="polite">Enter the owner access code to read the current service settings.</p></div>
+<p>Read the settings even the first time. Saving changes affects every device using this service.</p>
+<div class="emailSenderLayout"><div class="emailCard"><h4>Owner authorization</h4><label for="sender_owner_key">Owner access code</label><input id="sender_owner_key" type="password" autocomplete="off" aria-describedby="senderOwnerHelp"><p id="senderOwnerHelp" class="emailHint">Enter the SENDER_OWNER_KEY you created during setup. This code is not saved in the browser.</p><button id="loadSenderConfig" type="button">Read sending account settings</button><p id="sender_config_status" role="status" aria-live="polite"></p></div>
 <div class="emailGrid emailSection"><div class="emailCard emailAccountFields"><h4>Sending account</h4>
 <div class="emailField"><label for="sender_provider">Email provider</label><select id="sender_provider"><option value="gmail">Gmail</option><option value="smtp">Other SMTP provider</option></select></div>
 <div class="emailField"><label for="sender_user">Account username</label><input id="sender_user" type="text" autocomplete="off"></div>
 <div class="emailField"><label for="sender_from">Sending email address</label><input id="sender_from" type="email" autocomplete="off"></div>
 <div class="emailField"><label for="sender_name">Sender name shown on messages</label><input id="sender_name" type="text" autocomplete="off"></div>
 <label class="emailCheck"><input id="sender_replace_password" type="checkbox">Replace the saved password</label>
+<p class="emailHint">Select this box to enter your first password or change it. For Gmail, use an app password.</p>
 <div class="emailField emailWide"><label for="sender_password">New app password or provider credential</label><input id="sender_password" type="password" autocomplete="new-password" disabled></div>
-<p class="emailHint">The saved password is never displayed. Keep it unless replacing it. A different account needs its own matching credential; Gmail uses an app password.</p></div>
+</div>
 <div class="emailCard emailConnectionFields"><h4>Connection details</h4>
 <div class="emailField emailWide"><label for="sender_host">Mail server</label><input id="sender_host" type="text" value="smtp.gmail.com" readonly></div>
 <div class="emailField"><label for="sender_port">SMTP port number</label><input id="sender_port" type="number" value="465" readonly></div>
@@ -167,7 +170,7 @@
 </div><div class="emailPageActions"><button id="saveSenderConfig" type="button">Save sending account</button><button type="button" data-email-back>Cancel</button></div>
 </section>
 <section id="emailTestPage" data-email-page="test" aria-labelledby="emailTestTitle" hidden>
-<button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailTestTitle">Send test email</h3><p>Choose the message and destination, then review the complete recipient list before confirming a real test.</p>
+<button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailTestTitle">Send test email</h3><p>For a private test, select the last destination option and confirm that only your address appears.</p>
 <div id="emailMoreOptions" class="emailGrid"><div class="emailCard"><h4>Test details</h4><label for="emailTestKind">Message to test</label><select id="emailTestKind"><option value="test">Short test message</option><option value="morning">Morning report</option></select><label for="emailTestSource">Send to</label><select id="emailTestSource"><option value="saved">Saved test recipient, or normal recipients</option><option value="alerts">Alert recipients</option><option value="morning">Morning report recipients</option><option value="custom">Recipient address for the test email</option></select><label for="test_recipient">Recipient address for the test email</label><input id="test_recipient" type="text" autocomplete="off" aria-describedby="emailTestHelp"><p id="emailTestHelp" class="emailHint">Use a complete address. Names can be included, such as Smith, John &lt;john.smith@example.com&gt;. Separate people with semicolons.</p></div>
 <div class="emailCard"><h4>Complete destination list</h4><label for="emailTestDestination">Destination addresses for the test email</label><textarea id="emailTestDestination" rows="5" readonly aria-describedby="emailTestDestinationHelp"></textarea><p id="emailTestDestinationHelp" class="emailHint">The confirmation will show the addresses selected here. Reports are sent as email text, without a report attachment.</p><p id="composeInfo" role="status" aria-live="polite"></p></div></div>
 <div class="emailPageActions"><button id="testEmail" type="button">Review test email…</button><button id="testMorning" type="button" hidden>Send test morning report…</button><button type="button" data-email-back>Cancel</button></div>
