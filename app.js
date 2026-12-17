@@ -8,7 +8,7 @@
   let armed=false, busy=false, generation=0, repeats=0, activeSong='', day='', events=[], cursor=0, todayEventCount=0;
   let silencePeriods=[],appliedSilence='',silenceSignature=null,silenceNoticePending=false,silenceRetryAfter=0;
   let previous=Date.now(), previousTick=performance.now(), lastSecond='',initializing=true;
-  let clockLanguage,clockDate,clockTime,clockOffset;
+  let clockLanguage,clockDate,clockTime,clockOffset,uptimeUnits,uptimeDay,uptimePrefix;
   let lastSilenceSource=null,lastNextSource=null,lastLibraryCountSource=null;
   let backgroundSinceTick=document.hidden;
   let scheduleAlarm=null,screenLock=null,requestingLock=false;
@@ -273,6 +273,9 @@
       const hour12=new Intl.DateTimeFormat(clockLanguage,{hour:'numeric'}).resolvedOptions().hour12;
       clockTime=new Intl.DateTimeFormat(hour12?clockLanguage:'en-GB',{hour:hour12?'numeric':'2-digit',minute:'2-digit',second:'2-digit',hour12});
       clockDate=new Intl.DateTimeFormat(clockLanguage,{weekday:'long',month:'numeric',day:'numeric',year:'numeric'});
+      uptimeUnits=['year','month','day','hour','minute','second'].map((unit,index)=>
+        new Intl.NumberFormat(clockLanguage,{style:'unit',unit,unitDisplay:index<3?'long':'short',minimumIntegerDigits:index<3?1:2}));
+      uptimeDay=undefined;
       showLastPlayback(clockLanguage);
     }
     $('clock').textContent=clockDate.format(now)+'  '+clockTime.format(now);
@@ -287,11 +290,29 @@
     const todayCount=String(todayEventCount),queuedCount=String(armed?Math.max(0,events.length-cursor):0);
     if($('todayCountValue').textContent!==todayCount)$('todayCountValue').textContent=todayCount;
     if($('queuedCountValue').textContent!==queuedCount)$('queuedCountValue').textContent=queuedCount;
-    const up=Math.max(0,Math.floor((Date.now()-openedAt)/1000));
-    $('uptimeValue').textContent=[Math.floor(up/3600),Math.floor(up/60)%60,up%60].map(n=>String(n).padStart(2,'0')).join(':');
+    const up=Math.max(0,Math.floor((now-openedAt)/1000)),daysUp=Math.floor(up/86400);
+    if(daysUp!==uptimeDay){
+      // Count whole 24-hour days from the local start date without daylight-saving jumps.
+      const start=Date.UTC(openedAt.getFullYear(),openedAt.getMonth(),openedAt.getDate());
+      const today=new Date(start+daysUp*86400000);
+      let completed=(today.getUTCFullYear()-openedAt.getFullYear())*12+today.getUTCMonth()-openedAt.getMonth();
+      // A start on the 29th, 30th or 31st reaches shorter months on their last day.
+      const boundary=new Date(start);
+      do{
+        boundary.setUTCFullYear(openedAt.getFullYear(),openedAt.getMonth()+completed+1,0);
+        boundary.setUTCDate(Math.min(openedAt.getDate(),boundary.getUTCDate()));
+        if(boundary<=today)break;
+        completed--;
+      }while(completed>=0);
+      uptimeDay=daysUp;
+      uptimePrefix=[Math.floor(completed/12),completed%12,(today-boundary)/86400000]
+        .map((value,i)=>uptimeUnits[i].format(value).replaceAll(' ','\u00a0')).join('\u2002');
+    }
+    $('uptimeValue').textContent=uptimePrefix+'\u2002'+[Math.floor(up/3600)%24,Math.floor(up/60)%60,up%60]
+      .map((value,i)=>uptimeUnits[i+3].format(value).replaceAll(' ','\u00a0')).join('\u2002');
   }
   let selected=null, dirty=false, userMuted=false, editingLocked=false, modalTrigger=null;
-  const collapsed=new Set(), openedAt=Date.now();
+  const collapsed=new Set(), openedAt=new Date();
   const days=Array.from(document.querySelectorAll('.week input'));
   const slots=Array.from(document.querySelectorAll('.timeGrid input'));
   function starterSong(){

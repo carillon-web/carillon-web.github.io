@@ -22,6 +22,7 @@
 #fields .week {margin-top:.4rem;}
 #fields .week label {gap:.4rem;}
 #fields .pair input {margin-top:.4rem;}
+#fields :is(#fromDate,#toDate) {width:clamp(min(100%,10em),calc(100% - 2cm),100%);}
 .groupControl {display:grid;grid-template-columns:minmax(0,1fr) 40px;min-width:0;}
 #groupLabel {grid-column:1/-1;}
 #fields #group {grid-area:2/1/3/-1;padding-inline-end:46px;}
@@ -53,7 +54,7 @@
   #overlay>.dialog {padding:.65rem;}
 }
 
-/* Keep the three header controls distinct on light and dark backgrounds. */
+/* Keep the header controls distinct on light and dark backgrounds. */
 #pageHeader #blackout {background:#122c43;color:#fff;border-color:var(--ink);}
 #pageHeader [data-panel="themePanel"] {background:#17669e;color:#fff;border-color:var(--ink);}
 #pageHeader .topActions .toggle {
@@ -64,7 +65,8 @@
 #pageHeader .topActions .toggle:has(#arm:checked) {background:#ffac53;color:#122c43;border-color:var(--ink);}
 #pageHeader .topActions :is(#blackout,[data-panel="themePanel"]):focus-visible,
 #pageHeader .topActions .toggle:has(#arm:focus-visible) {outline:2px solid var(--ink);outline-offset:1px;}
-#pageHeader #uptime {display:flex;align-items:baseline;justify-content:flex-end;gap:.35rem;}
+#pageHeader #uptime {display:flex;align-items:baseline;justify-content:flex-end;gap:.35rem;max-width:100%;overflow-wrap:anywhere;}
+#uptimeValue {font-variant-numeric:tabular-nums;}
 
 /* Explicit groups keep translated labels separate without relying on spaces. */
 #count {display:flex;align-items:baseline;flex-wrap:wrap;gap:.15em .4em;}
@@ -99,22 +101,9 @@ html:lang(en) .buttons button {text-transform:capitalize;}
 #operator .buttons button {flex:0 1 8em;width:8em;min-width:0;padding-inline:.2em;}
 #operator .songActions .editActions button {flex:0 1 7.5em;width:7.5em;max-width:100%;}
 #operator .volume button {flex:0 0 10em;width:10em;max-width:100%;}
-html:not(.ipad-layout) #pageHeader .topActions #tabletFullscreen {
-  font-size:clamp(12px,.85rem,14px);line-height:1.1;padding:.15em .55em;border-color:#6892b2;
-}
-@media (min-width:1101px) {
-  /* Use the space below File without taking width from the existing header controls. */
-  html:not(.ipad-layout) #pageHeader {position:relative;--full-screen-font:clamp(11px,.93vw,13px);}
-  html:not(.ipad-layout) #pageHeader:has(#tabletFullscreen:not([hidden])) .menubar {
-    margin-bottom:calc(2 * var(--full-screen-font) + 4px - .3rem);
-  }
-  html:not(.ipad-layout) #pageHeader:has(#tabletFullscreen:not([hidden])) #fileMenu:not([open]) summary {padding-bottom:0;}
-  html:not(.ipad-layout) #pageHeader .topActions #tabletFullscreen {
-    position:absolute;inset-inline-start:.65rem;bottom:2px;min-height:22px;
-    font-size:var(--full-screen-font);line-height:1;padding:0 .25em;
-    max-width:calc(clamp(142px,12.4vw,198px) - 4px);
-  }
-}
+#pageHeader #tabletFullscreen {border-color:#6892b2;}
+#pageHeader .headerDetails {column-gap:calc(1.2rem + clamp(0px,100vw - 1250px,2cm));}
+#pageHeader #clock {font-variant-numeric:tabular-nums;}
 
 /* Tablet overrides apply only to the Windows web player. The administration
    dialogs live outside #operator and retain their own responsive layout. */
@@ -126,7 +115,7 @@ html:not(.ipad-layout) #pageHeader .topActions #tabletFullscreen {
   border-color:#79afd1;font-weight:600;font-size:clamp(12px,.92rem,16px);overflow-wrap:anywhere;
 }
 .ipad-layout #tabletPlaylist[aria-expanded=false] {background:#fff0dc;color:#723408;border-color:#bc590e;}
-.ipad-layout #tabletFullscreen {border-color:#6892b2;min-height:32px;}
+.ipad-layout #tabletFullscreen {min-height:32px;}
 /* Leave the browser's full-screen exit control clear of the entire File menu. */
 .ipad-layout.ipad-fullscreen #pageHeader {padding-left:calc(72px + env(safe-area-inset-left,0px));}
 .ipad-layout #operator .work.playlistOnly {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);}
@@ -167,7 +156,7 @@ html:not(.ipad-layout) #pageHeader .topActions #tabletFullscreen {
   .ipad-layout #pageHeader .topActions {gap:4px;font-size:clamp(12px,.85rem,14px);}
   .ipad-layout #pageHeader .topActions :is(button,.toggle) {min-height:34px;padding:4px 6px;}
   .ipad-layout #pageHeader .menubar summary {padding:7px 3px;font-size:clamp(12px,.9rem,15px);}
-  .ipad-layout #pageHeader .headerDetails {column-gap:.7rem;}
+  .ipad-layout #pageHeader .headerDetails {column-gap:calc(.7rem + clamp(0px,100vw - 1050px,2cm));}
   .ipad-layout #pageHeader #heading,.ipad-layout #pageHeader #clock {font-size:clamp(12px,.84rem,15px);}
   .ipad-layout #operator aside {grid-template-rows:auto minmax(0,1fr) auto auto;row-gap:5px;}
   .ipad-layout #operator nav {gap:clamp(4px,.72dvh,8px);}
