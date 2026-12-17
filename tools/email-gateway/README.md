@@ -2,7 +2,7 @@
 
 This is the Cloudflare Worker that receives reports from the music app and hands them to your organization’s email provider. Install one copy for your organization. You can connect authorized Windows and iPad browsers to that copy. The public music website is [Westminster Chimes and Carillon Bells](https://carillon-web.github.io/).
 
-The [illustrated Email Setup Guide](https://carillon-web.github.io/docs/pdf/Westminster-Chimes-and-Carillon-Bells-iPad-Cloudflare-Setup-Guide.pdf) explains who needs each private value, how to set the mail provider and how to verify delivery. See the first-time sequence on pages 32–33.
+The [illustrated Email Setup Guide](https://carillon-web.github.io/docs/pdf/Westminster-Chimes-and-Carillon-Bells-Cloudflare-Setup-Guide.pdf) explains who needs each private value, how to set the mail provider and how to verify delivery. See the first-time sequence on pages 32–33.
 
 ## 1. Prepare your accounts
 
