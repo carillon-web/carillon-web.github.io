@@ -41,6 +41,16 @@ const V9Editor=(()=>{
       if(attention){notice.focus();notice.scrollIntoView({block:'nearest'});}
     };
     function mark(panel){dirty.add(panel);$('pendingChanges').textContent=Language.text('Changes remain pending until Save.');}
+    const emailWizard=CarillonEmailSetup.init(api,finished=>{
+      if(finished){
+        loaded.delete('reportsPanel');
+        load('reportsPanel');
+        loaded.add('reportsPanel');
+        api.email.show().catch(error=>message(error.message,true));
+      }
+      showEmailPage('home');
+      message(finished?'Email settings saved.':'');
+    });
     let storageRequest=0;
     async function showPoolStorage(){
       const request=++storageRequest;
@@ -65,6 +75,7 @@ const V9Editor=(()=>{
       $('poolStorage').classList.toggle('tight',selected>free);
     }
     function begin(){
+      emailWizard.clear();
       dirty.clear();loaded.clear();selection.clear();pendingFiles.clear();browseRow=null;$('pendingChanges').textContent='';
       silenceRules=[];
       $('pendingClose').hidden=true;$('adminFooter').hidden=false;$('composeInfo').textContent='';$('reportPreview').open=false;
@@ -224,7 +235,7 @@ const V9Editor=(()=>{
       return next;
     }
     async function commit(onlyPanel){
-      if(saving)return false;
+      if(saving||emailWizard.busy())return false;
       if(senderBusy){message('Wait for the sending-account request to finish before saving other settings.',true);return false;}
       if(senderDirty&&(!onlyPanel||onlyPanel==='reportsPanel'))return saveSender();
       const changes=onlyPanel?new Set(dirty.has(onlyPanel)?[onlyPanel]:[]):new Set(dirty);
@@ -266,7 +277,8 @@ const V9Editor=(()=>{
     $('discardAndClose').onclick=()=>{if(senderBusy||saving)return;begin();$('closePanel').click();};
     $('keepEditing').onclick=()=>{$('pendingClose').hidden=true;$('adminFooter').hidden=false;$('saveAdmin').focus();};
     function canClose(){
-      if(saving)return false;
+      if(saving||emailWizard.busy())return false;
+      if(emailPage==='wizard')emailWizard.clear();
       if(senderBusy){message('Wait for the sending-account request to finish before leaving this page.',true);return false;}
       if(!dirty.size&&!senderDirty){clearSender();return true;}
       $('pendingClose').hidden=false;$('adminFooter').hidden=true;$('keepEditing').focus();return false;
@@ -277,7 +289,11 @@ const V9Editor=(()=>{
       if($('sender_replace_password'))$('sender_replace_password').checked=false;
     }
     function canNavigate(panel){
-      if(saving)return false;
+      if(saving||emailWizard.busy())return false;
+      if(active==='reportsPanel'&&emailPage==='wizard'&&panel!=='reportsPanel'){
+        emailWizard.clear();
+        showEmailPage('home');
+      }
       if(senderBusy){message('Wait for the sending-account request to finish before leaving this page.',true);return false;}
       if(active==='reportsPanel'&&emailPage==='sender'&&panel!=='reportsPanel'){
         if(senderDirty&&!confirm(Language.text('Discard the unsaved sending-account changes and open the other Administration tab?')))return false;
@@ -287,12 +303,16 @@ const V9Editor=(()=>{
     }
     function showEmailPage(page){
       emailPage=page;
+      $('emailOpenWizard').hidden=!!api.plan()?.mail?.gateway_url;
       for(const section of $('reportsPanel').querySelectorAll('[data-email-page]'))section.hidden=section.dataset.emailPage!==page;
+      if(active==='reportsPanel'){
+        $('saveAdmin').hidden=$('cancelAdmin').hidden=page==='wizard';
+      }
       if(page==='test')showTestDestination();
       if(page==='sender'&&!senderConfig)$('sender_config_status').textContent='';
     }
     function leaveEmailPage(page='home'){
-      if(senderBusy){message('Wait for the sending-account request to finish.',true);return false;}
+      if(senderBusy||emailWizard.busy()){message('Wait for the sending-account request to finish.',true);return false;}
       if((dirty.has('reportsPanel')||senderDirty)&&!confirm(Language.text('Discard the unsaved email changes and return to Email / reports?')))return false;
       if(dirty.has('reportsPanel')){dirty.delete('reportsPanel');load('reportsPanel');}
       clearSender();$('pendingChanges').textContent=dirty.size?Language.text('Changes remain pending until Save.'):'';
@@ -379,8 +399,10 @@ const V9Editor=(()=>{
     $('sender_user').addEventListener('input',()=>{if($('sender_provider').value==='gmail')$('sender_from').value=$('sender_user').value;});
     $('sender_replace_password').onchange=()=>{$('sender_password').disabled=locked||!$('sender_replace_password').checked;if(!$('sender_replace_password').checked)$('sender_password').value='';senderDirty=true;};
     for(const button of $('reportsPanel').querySelectorAll('[data-email-open]'))button.onclick=()=>{
+      if(button.dataset.emailOpen==='wizard'&&(locked||api.plan()?.mail?.gateway_url))return;
       if(emailPage!==button.dataset.emailOpen&&!leaveEmailPage(button.dataset.emailOpen))return;
       showEmailPage(button.dataset.emailOpen);
+      if(emailPage==='wizard')emailWizard.start();
     };
     for(const button of $('reportsPanel').querySelectorAll('[data-email-back]'))button.onclick=()=>leaveEmailPage();
     for(const button of $('reportsPanel').querySelectorAll('[data-email-save]'))button.onclick=async()=>{
@@ -528,6 +550,7 @@ const V9Editor=(()=>{
       for(const e of $('reportsPanel').querySelectorAll('[data-email-open],[data-email-back]'))e.disabled=false;
       $('previewReport').disabled=false;
       $('sender_password').disabled=locked||senderBusy||!$('sender_replace_password').checked;
+      emailWizard.lock(locked);
       for(const id of ['saveAdmin','cancelAdmin','calcGroups','addGenerator'])$(id).disabled=locked;
     }
     function prepareFontCheck(){
@@ -546,7 +569,7 @@ const V9Editor=(()=>{
       if(panel==='reportsPanel')showEmailPage(emailPage);
       lock(locked);
     }
-    return {open,begin,lock,prepareFontCheck,pending:()=>dirty.size>0||senderDirty||senderBusy,emailBusy:()=>senderBusy,canNavigate,canClose};
+    return {open,begin,lock,prepareFontCheck,pending:()=>dirty.size>0||senderDirty||senderBusy||emailWizard.busy(),emailBusy:()=>senderBusy||emailWizard.busy(),canNavigate,canClose};
   }
   return {init};
 })();

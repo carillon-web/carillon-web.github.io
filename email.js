@@ -101,7 +101,7 @@ const CarillonEmail=(()=>{
       if(connectionStatus&&connection!==lastConnection){connectionStatus.textContent=connection;lastConnection=connection;}
       const setupButton=document.getElementById('emailOpenSetup');
       if(setupButton&&!!transport!==lastSetupConnected){
-        const hint=setupButton.querySelector('span');if(hint)hint.textContent=Language.text(transport?'View the address and key saved in this browser.':'Start with the guide to create a new Cloudflare service just for this app.');
+        const hint=setupButton.querySelector('span');if(hint)hint.textContent=Language.text(transport?'View the address and key saved in this browser.':'Use the address and access code for a service that has already been installed.');
         lastSetupConnected=!!transport;
       }
       const state=await update(state=>({notice:state.notice,pending:state.jobs.filter(job=>job.status==='queued').length,

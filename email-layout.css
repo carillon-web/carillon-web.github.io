@@ -1,4 +1,21 @@
-/* Windows email pages: retain readable controls and scroll only when needed. */
+/* Keep email controls readable in desktop and iPad layouts. */
+#emailWizardPage [hidden],#emailOpenWizard[hidden] {display:none;}
+#reportsPanel #emailWizardProgress {font-size:.9em;letter-spacing:.035em;}
+#emailWizardTitle:focus {outline:none;}
+#reportsPanel .emailWizardStep {margin:.5rem 0;}
+#reportsPanel .emailWizardStep .emailGrid {margin-top:.7rem;}
+#reportsPanel .emailWizardNote {background:var(--surface);}
+#emailWizardPage input[type=time] {max-width:12rem;}
+#emailWizardStatus:empty {display:none;}
+#reportsPanel #emailWizardStatus {padding:.5rem .7rem;background:var(--surface);border-left:3px solid var(--accent);}
+#emailWizardPage .emailPageActions {display:flex;flex-wrap:wrap;}
+#emailWizardNext {margin-inline-start:auto;}
+#reportsPanel .emailWizardReview {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:.5rem 1rem;overflow-wrap:anywhere;}
+.emailWizardReview dt {font-weight:600;}
+.emailWizardReview dd {margin:0;}
+@media(max-width:680px) {
+  #reportsPanel .emailWizardReview {grid-template-columns:minmax(0,1fr);}
+}
 #reportsPanel .emailPages {max-width:none;}
 #reportsPanel [data-email-page] {margin:0;}
 #reportsPanel [data-email-page]>h3 {margin:.25rem 0 .5rem;}

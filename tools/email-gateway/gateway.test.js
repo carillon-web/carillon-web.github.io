@@ -267,7 +267,10 @@ async function ownerSettings(env,storage,value,options={}){
 
 test('a new installation stays idle and can set its first sender using only the three gateway secrets',async()=>{
   const {vars}=JSON.parse(readFileSync(new URL('./wrangler.jsonc',import.meta.url),'utf8'));
-  assert.deepEqual(Object.keys(vars).sort(),['APP_ORIGIN','RECIPIENT_POLICY']);
+  assert.equal(vars.SMTP_PROVIDER,'gmail');
+  assert.equal(vars.SMTP_HOST,'smtp.gmail.com');
+  assert.equal(vars.SMTP_PORT,'465');
+  for(const key of ['GATEWAY_KEY','SENDER_OWNER_KEY','SENDER_STORAGE_KEY','SMTP_USER','SMTP_PASSWORD'])assert.equal(vars[key],undefined);
   const keys=ownerEnvironment();
   const env={...vars,GATEWAY_KEY:keys.GATEWAY_KEY,SENDER_OWNER_KEY:keys.SENDER_OWNER_KEY,SENDER_STORAGE_KEY:keys.SENDER_STORAGE_KEY};
   const storage=new Storage(),message=payload();
@@ -299,6 +302,27 @@ test('a new installation stays idle and can set its first sender using only the 
     assert.equal((await check(message,{env,storage,send})).response.status,200);
   }
   assert.equal(deliveries,1);
+});
+
+test('browser deployment prompts for three values and sends without owner or storage credentials',async()=>{
+  const {vars}=JSON.parse(readFileSync(new URL('./wrangler.jsonc',import.meta.url),'utf8'));
+  const example=readFileSync(new URL('./.dev.vars.example',import.meta.url),'utf8');
+  assert.deepEqual(example.trim().split(/\r?\n/),['SMTP_USER=','SMTP_PASSWORD=','GATEWAY_KEY=']);
+  const env={...vars,SMTP_USER:'sender@example.com',SMTP_PASSWORD:'abcdefghijklmnop',GATEWAY_KEY:environment().GATEWAY_KEY};
+  const storage=new Storage();
+  const headers={Origin:vars.APP_ORIGIN,Authorization:'Bearer '+env.GATEWAY_KEY};
+  const health=await handleEmail(new Request('https://gateway.example/health',{headers}),env,storage);
+  assert.equal(health.status,200);
+  assert.deepEqual(await health.json(),{status:'ready'});
+  let deliveries=0;
+  const result=await check(payload(),{env,storage,send:async(_message,settings)=>{
+    assert.equal(settings.SMTP_USER,'sender@example.com');
+    assert.equal(settings.SMTP_PASSWORD,'abcdefghijklmnop');
+    deliveries++;
+  }});
+  assert.equal(result.response.status,200);
+  assert.equal(deliveries,1);
+  assert.equal(await storage.get('sender:configuration'),undefined);
 });
 
 test('owner settings are disabled without new secrets while existing delivery remains unchanged',async()=>{
