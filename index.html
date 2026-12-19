@@ -115,8 +115,7 @@
 <div class="morningReportTime"><label for="morning_time">Morning report time on this device</label><input id="morning_time" type="time" step="60" value="05:00" aria-describedby="morningTimeHelp"><p id="morningTimeHelp">Leave the time blank to disable morning delivery.</p></div>
 <button type="button" data-email-save="home">Save email settings</button></div><p class="emailHint">Keep the app open and the device awake. Pending messages retry when the app is online.</p></div>
 <div class="emailActions" aria-label="Email settings pages">
-<button id="emailOpenWizard" type="button" data-email-open="wizard"><strong>Set up automatic email</strong><span>Create the sending service in Cloudflare, then check that Gmail can deliver.</span></button>
-<button id="emailOpenSetup" type="button" data-email-open="setup"><strong>Manual connection settings</strong><span>Enter or change the address and access code for a sending service.</span></button>
+<button id="emailOpenSetup" type="button" data-email-open="setup"><strong>Set up email</strong><span>Start with the guide to create a new Cloudflare service just for this app.</span></button>
 <button id="emailOpenRecipients" type="button" data-email-open="recipients"><strong>Edit email recipient addresses</strong><span>Add, remove or replace alert and morning report recipients.</span></button>
 <button id="emailOpenSender" type="button" data-email-open="sender"><strong>Edit sending account</strong><span>Set up or change the account that sends your email.</span></button>
 <button id="emailOpenTest" type="button" data-email-open="test"><strong>Send test email</strong><span>Choose the message and review its destination before sending.</span></button>
@@ -127,66 +126,15 @@
 <button id="htmlReport" disabled>Save HTML daily report</button> <button id="mailReport" type="button">Send report as email text…</button>
 <p id="reportNote">Today's schedule and recent activity are included in the email body. No attachment is needed.</p><pre id="reportText" class="notranslate" translate="no" style="font:20px/1.55 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 </section>
-<section id="emailWizardPage" data-email-page="wizard" aria-labelledby="emailWizardTitle" hidden>
-<div id="emailWizardProgress" role="status" class="emailHint"></div>
-<h3 id="emailWizardTitle" tabindex="-1">Set up automatic email</h3>
-<div id="emailWizardDeploy" class="emailWizardStep">
-<p>Your organization needs a Gmail account for sending and a Cloudflare account for running the service. Cloudflare will also ask you to connect a free account where it can copy the installation files.</p>
-<div class="emailGrid"><div class="emailCard">
-<h4>Prepare Gmail</h4><p>Sign in to the Gmail account you want to send from. Turn on 2-Step Verification, then make an app password named Westminster Chimes. Keep the 16-character code handy for Cloudflare.</p>
-<a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">Open Google App Passwords</a>
-<label for="wizardKey">Gateway access code</label><input id="wizardKey" type="password" autocomplete="off" spellcheck="false" aria-describedby="wizardKeyHelp">
-<button id="wizardCopyKey" type="button">Copy access code</button>
-<p id="wizardKeyHelp" class="emailHint">The app generated this private code for your new service. If you are connecting a service you already deployed, paste its access code here.</p>
-</div><div class="emailCard emailWizardNote">
-<h4>Install the service in Cloudflare</h4><p>Open the installer and follow the account prompts. Enter your sending Gmail address under <strong>SMTP_USER</strong>, the Google app password under <strong>SMTP_PASSWORD</strong>, and the access code from this screen under <strong>GATEWAY_KEY</strong>.</p>
-<p>When deployment finishes, copy the HTTPS address Cloudflare shows and return here.</p>
-<a class="emailGuideLink" href="https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2Fcarillon-web%2Fcarillon-web.github.io%2Ftree%2Fmain%2Ftools%2Femail-gateway" target="_blank" rel="noopener noreferrer">Deploy to Cloudflare</a>
-<a class="emailGuideLink" href="./docs/pdf/Westminster-Chimes-and-Carillon-Bells-Cloudflare-Setup-Guide.pdf" target="_blank" rel="noopener">Open the illustrated setup guide</a>
-</div></div></div>
-<div id="emailWizardService" class="emailWizardStep" hidden>
-<p>Use the HTTPS address Cloudflare shows after deployment. The app will check the service before saving anything.</p>
-<div class="emailCard">
-<label for="wizardURL">Sending gateway URL</label><input id="wizardURL" type="url" autocomplete="off" placeholder="https://">
-</div></div>
-<div id="emailWizardRecipients" class="emailWizardStep" hidden>
-<p>Separate addresses with semicolons. Leave a list empty to skip that type of email.</p>
-<div class="emailGrid"><div class="emailCard"><h4>Morning reports</h4><p>Recipients receive the day’s song schedule and recent activity.</p><label for="wizardReports">Morning report recipients</label><textarea id="wizardReports" rows="2" spellcheck="false"></textarea></div>
-<div class="emailCard"><h4>Alerts and silence notices</h4><p>Recipients receive playback alerts and notices when silence begins or ends.</p><label for="wizardAlerts">Alert recipients</label><textarea id="wizardAlerts" rows="2" spellcheck="false"></textarea></div></div></div>
-<div id="emailWizardTime" class="emailWizardStep" hidden>
-<p>Use one device for automatic email to avoid duplicate reports. The report time follows this device’s local clock.</p>
-<div class="emailCard"><label for="wizardTime">Morning report time</label><input id="wizardTime" type="time">
-<p class="emailHint">A blank time skips morning reports. If the chosen time has passed, the first report may send as soon as you finish.</p>
-<label class="emailCheck"><input id="wizardEnable" type="checkbox"> Use this device for automatic email</label></div></div>
-<div id="emailWizardTest" class="emailWizardStep" hidden>
-<p>Choose one inbox you can check now. A short message and a formatted sample report go only to this address.</p>
-<div class="emailCard"><label for="wizardTestTo">Test recipient</label><input id="wizardTestTo" type="email" autocomplete="off" maxlength="254"><p>The report uses sample songs and activity.</p></div></div>
-<div id="emailWizardInbox" class="emailWizardStep" hidden>
-<p>The mail provider accepted both messages. Open your inbox and look for the short connection test and the sample morning report.</p>
-<div class="emailCard"><label class="emailCheck"><input id="wizardShortReceived" type="checkbox"> I received the connection test</label>
-<label class="emailCheck"><input id="wizardReportReceived" type="checkbox"> I received the sample morning report</label>
-<details><summary>One or both messages are missing</summary><p>Check the address and look in spam or junk. Go back to correct the address if needed. Check Sent Mail before sending another copy.</p></details></div></div>
-<div id="emailWizardReview" class="emailWizardStep" hidden>
-<p>Check your settings before you save. You can update the recipients and report time later from Email / reports.</p>
-<dl class="emailCard emailWizardReview">
-<dt>Sending service</dt><dd id="wizardSummarySender" translate="no"></dd>
-<dt>Morning report recipients</dt><dd id="wizardSummaryReports" translate="no"></dd>
-<dt>Alert recipients</dt><dd id="wizardSummaryAlerts" translate="no"></dd>
-<dt>Morning report time</dt><dd id="wizardSummaryTime" translate="no"></dd>
-<dt>Automatic email on this device</dt><dd id="wizardSummaryEnabled"></dd>
-</dl></div>
-<p id="emailWizardStatus" role="status" aria-live="polite"></p>
-<div class="emailPageActions"><button id="emailWizardBack" type="button">Back</button><button id="emailWizardExit" type="button">Exit setup</button><button id="emailWizardNext" type="button">Continue</button></div>
-</section>
 <section id="emailSetupPage" data-email-page="setup" aria-labelledby="emailSetupTitle" hidden>
 <button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailSetupTitle">Set up email</h3>
-<div class="emailSetupGrid"><div class="emailCard"><h4>Connect to a prepared service</h4>
-<p>Ask the person who installed the service for its address and access code. To install a service on a device without a saved connection, start with Set up automatic email.</p><a class="emailGuideLink" href="./docs/pdf/Westminster-Chimes-and-Carillon-Bells-Cloudflare-Setup-Guide.pdf" target="_blank" rel="noopener">Open the shared Cloudflare Email Setup Guide</a></div>
+<div class="emailSetupGrid"><div class="emailCard"><h4>Creating a service for the first time</h4>
+<p>On a Windows 11 computer, follow the guide from step 1 to create a separate Cloudflare account and install the sending service, even if you play music on an iPad.</p><a class="emailGuideLink" href="./docs/pdf/Westminster-Chimes-and-Carillon-Bells-Cloudflare-Setup-Guide.pdf" target="_blank" rel="noopener">Open the shared Cloudflare Email Setup Guide</a></div>
 <div id="emailConnectionSetup" class="emailCard"><h4>Connection details</h4><p id="gatewayHelp">Enter the full HTTPS address Cloudflare gave you without adding /send. Paste the value of GATEWAY_KEY below it.</p>
 <label for="gateway_url">Sending gateway URL</label><input id="gateway_url" type="url" autocomplete="off" aria-describedby="gatewayHelp">
 <label for="gateway_key">Gateway access key</label><input id="gateway_key" type="password" autocomplete="off" minlength="32" aria-describedby="gatewayHelp">
 </div></div>
-<p class="emailHint">After saving, follow the guide to test delivery.</p>
+<p class="emailHint">After saving, follow the guide to set up the sender and test delivery.</p>
 <p class="emailHint">All song databases in this browser share the connection. Each has its own recipients and report time.</p>
 <details class="emailSection" id="emailImportedSettings"><summary>Imported SMTP reference information</summary><p>These values came from the song database. They do not show the sending service's current configuration. Use Edit sending account to read the service settings with owner authorization.</p><div class="emailGrid"><div><label for="smtp_host">SMTP host</label><input id="smtp_host" type="text" readonly><label for="smtp_port">SMTP port (STARTTLS)</label><input id="smtp_port" type="number" readonly></div><div><label for="email_user">Sender email</label><input id="email_user" type="text" readonly><label for="from_address">Sender display name</label><input id="from_address" type="text" readonly></div></div></details>
 <div class="emailPageActions"><button type="button" data-email-save="setup">Save connection</button><button type="button" data-email-back>Cancel</button></div>
@@ -201,7 +149,6 @@
 <section id="emailSenderPage" data-email-page="sender" aria-labelledby="emailSenderTitle" hidden>
 <button type="button" class="emailBack" data-email-back>← Back to Email / reports</button><h3 id="emailSenderTitle">Edit sending account</h3>
 <p>Read the settings even the first time. Saving changes affects every device using this service.</p>
-<p class="emailHint">If you installed your service using Deploy to Cloudflare, update its Gmail address or app password under Settings, Variables and Secrets in Cloudflare.</p>
 <div class="emailSenderLayout"><div class="emailCard"><h4>Owner authorization</h4><label for="sender_owner_key">Owner access code</label><input id="sender_owner_key" type="password" autocomplete="off" aria-describedby="senderOwnerHelp"><p id="senderOwnerHelp" class="emailHint">Enter the SENDER_OWNER_KEY you created during setup. This code is not saved in the browser.</p><button id="loadSenderConfig" type="button">Read sending account settings</button><p id="sender_config_status" role="status" aria-live="polite"></p></div>
 <div class="emailGrid emailSection"><div class="emailCard emailAccountFields"><h4>Sending account</h4>
 <div class="emailField"><label for="sender_provider">Email provider</label><select id="sender_provider"><option value="gmail">Gmail</option><option value="smtp">Other SMTP provider</option></select></div>
@@ -271,4 +218,4 @@
 <p><a href="./">Return to church system</a></p></section>
 
 <button id="blackoutScreen" type="button" hidden aria-label="Exit blackout and show app controls"></button>
-<audio id="player" preload="auto"></audio><noscript>Enable JavaScript to use Westminster Chimes and Carillon Bells.</noscript><script src="assets/translation-selector.js"></script><script src="schedule.js"></script><script src="overnight.js"></script><script src="library-store.js"></script><script src="database.js"></script><script src="calendar.js"></script><script src="clock.js"></script><script src="report.js"></script><script src="email.js"></script><script src="email-setup.js"></script><script src="v9-editor.js"></script><script src="operator-tools.js"></script><script src="administration.js"></script><script src="song-scroll.js"></script><script src="music-relink.js"></script><script src="app.js"></script></body></html>
+<audio id="player" preload="auto"></audio><noscript>Enable JavaScript to use Westminster Chimes and Carillon Bells.</noscript><script src="assets/translation-selector.js"></script><script src="schedule.js"></script><script src="overnight.js"></script><script src="library-store.js"></script><script src="database.js"></script><script src="calendar.js"></script><script src="clock.js"></script><script src="report.js"></script><script src="email.js"></script><script src="v9-editor.js"></script><script src="operator-tools.js"></script><script src="administration.js"></script><script src="song-scroll.js"></script><script src="music-relink.js"></script><script src="app.js"></script></body></html>

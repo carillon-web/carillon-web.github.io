@@ -5,13 +5,6 @@
   "type": "module",
   "engines": {"node": ">=24"},
   "packageManager": "pnpm@11.25.0",
-  "cloudflare": {
-    "bindings": {
-      "SMTP_USER": {"description": "Enter the full Gmail address that will send reports and alerts."},
-      "SMTP_PASSWORD": {"description": "Enter the 16-character app password from Google App Passwords."},
-      "GATEWAY_KEY": {"description": "Paste the private gateway access code generated in Email / reports."}
-    }
-  },
   "scripts": {
     "test": "node --test gateway.test.js",
     "check": "wrangler deploy --dry-run",

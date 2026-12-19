@@ -2,9 +2,7 @@
 
 This is the Cloudflare Worker that receives reports from the music app and hands them to your organization’s email provider. Install one copy for your organization. You can connect authorized Windows and iPad browsers to that copy. The public music website is [Westminster Chimes and Carillon Bells](https://carillon-web.github.io/).
 
-Use **Email / reports → Set up automatic email** in the web app for a new Gmail installation. It generates the access code and opens Cloudflare’s browser installer. Cloudflare copies the package into a repository you authorize, collects the three private values marked in `.dev.vars.example`, and builds and deploys the Worker. Return to the wizard with the HTTPS Worker address and confirm delivery to a private inbox.
-
-The [illustrated Email Setup Guide](https://carillon-web.github.io/docs/pdf/Westminster-Chimes-and-Carillon-Bells-Cloudflare-Setup-Guide.pdf) covers that browser workflow. Use the steps below for administrator deployments that configure the sender separately or use a compatible non-Gmail provider.
+The [illustrated Email Setup Guide](https://carillon-web.github.io/docs/pdf/Westminster-Chimes-and-Carillon-Bells-Cloudflare-Setup-Guide.pdf) explains who needs each private value, how to set the mail provider and how to verify delivery. Start at the beginning of the guide to create a new Cloudflare account and a separate sending service for your organization.
 
 ## 1. Prepare your accounts
 

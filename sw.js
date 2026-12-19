@@ -1,13 +1,13 @@
 'use strict';
 var base = self.registration.scope;
 var prefix = 'carillon-windows-web:' + base + ':';
-var name = prefix + '31';
+var name = prefix + '32';
 var page = new URL('index.html', base).href;
 var chime = new URL('test-chime.mp3', base).href;
 var manifest = new URL('manifest.webmanifest', base).href;
 var script = new URL('app.js', base).href;
 var css = new URL('style.css', base).href;
-var files = [page, chime, manifest, script, css].concat(['languages.css','workspace-layout.css','email-layout.css','settings-layout.css','assets/translation-selector.js','schedule.js','overnight.js','icon-192.png','overnight.html','playlist.html','database.html','library-store.js','database.js','schema.sql','sql-asm.js','clock-face.webp','clock.js','calendar.js','operator-tools.js','report.js','email.js','email-setup.js','administration.js','system.html','administration.html','v9-editor.js','song-scroll.js','songs.html','music-relink.js'].map(function(file){return new URL(file,base).href;}));
+var files = [page, chime, manifest, script, css].concat(['languages.css','workspace-layout.css','email-layout.css','settings-layout.css','assets/translation-selector.js','schedule.js','overnight.js','icon-192.png','overnight.html','playlist.html','database.html','library-store.js','database.js','schema.sql','sql-asm.js','clock-face.webp','clock.js','calendar.js','operator-tools.js','report.js','email.js','administration.js','system.html','administration.html','v9-editor.js','song-scroll.js','songs.html','music-relink.js'].map(function(file){return new URL(file,base).href;}));
 const languages='ar bg bn cs de el en es fa fi tl fr he hi hr hu id it ja ko pl ps pt ro ru sk sr sv th tr uk ur vi zh-CN zh-TW'.split(' ');
 files.push(new URL('schedule-alarm.js',base).href);
 for(const code of languages)files.push(new URL('languages/'+code+'.json',base).href);

@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "westminster-bells-email",
+  "name": "replace-with-your-unique-bells-mail-name",
   "main": "gateway.js",
   "compatibility_date": "2026-12-08",
   "compatibility_flags": ["nodejs_compat"],
@@ -9,12 +9,7 @@
   "observability": {"enabled": false},
   "vars": {
     "APP_ORIGIN": "https://carillon-web.github.io",
-    "RECIPIENT_POLICY": "operator-managed",
-    "SMTP_PROVIDER": "gmail",
-    "SMTP_HOST": "smtp.gmail.com",
-    "SMTP_PORT": "465",
-    "SMTP_AUTH_TYPE": "plain",
-    "SENDER_NAME": "Westminster Chimes and Carillon Bells"
+    "RECIPIENT_POLICY": "operator-managed"
   },
   "durable_objects": {
     "bindings": [{"name": "MAILBOX", "class_name": "EmailMailbox"}]
